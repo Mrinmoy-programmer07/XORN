@@ -4,13 +4,17 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Copy, ScanLine, Info } from "lucide-react";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import type { DecodedTransaction } from "@/core/transaction";
+import { useSimulation } from "@/hooks/use-simulation";
+import { SimulationResult } from "@/components/transactions/simulation-result";
 
 interface DecodeResponse {
   transaction: DecodedTransaction;
   warnings: string[];
   coverage: DecodedTransaction["coverage"];
+  simulation?: { eligible: boolean; reason: string | null };
 }
 export function TransactionInspector() {
+  const simulation = useSimulation();
   const [input, setInput] = useState("");
   const [result, setResult] = useState<DecodeResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -19,6 +23,7 @@ export function TransactionInspector() {
   const active = useRef<AbortController | null>(null);
   useEffect(() => () => active.current?.abort(), []);
   function invalidate() {
+    simulation.invalidate();
     active.current?.abort();
     active.current = null;
     setLoading(false);
@@ -89,9 +94,10 @@ export function TransactionInspector() {
         <Info size={22} aria-hidden="true" />
         <p>
           <strong>Structural inspection only.</strong> Decode declared
-          transaction contents without a wallet. Simulation and security
-          analysis arrive in later phases. Decoding is not a safety verdict. No
-          signing or submission is available.
+          transaction contents without a wallet. Supported unsigned native XLM
+          SAC transfers can also be simulated on Testnet. Full security analysis
+          remains future work. Decoding is not a safety verdict. No signing or
+          submission is available.
         </p>
       </GlassPanel>
       <form onSubmit={decode} className="inspector-form" aria-busy={loading}>
@@ -127,9 +133,18 @@ export function TransactionInspector() {
           </p>
         )}
         <div className="inspector-actions">
-          <button type="submit" disabled={loading}>
+          <button type="submit" disabled={loading || simulation.loading}>
             <ScanLine size={17} aria-hidden="true" />
             {loading ? "Decoding…" : "Decode Transaction"}
+          </button>
+          <button
+            type="button"
+            disabled={
+              loading || simulation.loading || !result?.simulation?.eligible
+            }
+            onClick={() => void simulation.run(input, result?.transaction.hash)}
+          >
+            {simulation.loading ? "Simulating..." : "Simulate Transaction"}
           </button>
           <button
             type="button"
@@ -150,6 +165,20 @@ export function TransactionInspector() {
           </span>
         </div>
       </form>
+      <p className="simulation-eligibility">
+        {result?.simulation?.eligible
+          ? "Unsigned direct native XLM SAC transfer eligible for Testnet simulation. No wallet is required."
+          : (result?.simulation?.reason ??
+            "Decode first to check unsigned Soroban simulation eligibility. Signed and classic-only envelopes remain inspectable.")}
+      </p>
+      {simulation.error && (
+        <p className="inspector-error" role="alert">
+          {simulation.error}
+        </p>
+      )}
+      {simulation.result && (
+        <SimulationResult result={simulation.result} originalXdr={input} />
+      )}
       {result && (
         <section className="inspection-result" aria-labelledby="decoded-title">
           <div className="inspector-result-heading">
@@ -243,8 +272,9 @@ export function TransactionInspector() {
             <h3>Coverage and limits</h3>
             <p>
               {result.coverage.supportedOperations} supported ·{" "}
-              {result.coverage.unsupportedOperations} unsupported. Simulation:
-              not run. Security analysis: not run.
+              {result.coverage.unsupportedOperations} unsupported. This is the
+              structural record; simulation evidence is shown separately.
+              Security analysis: not run.
             </p>
             {result.coverage.unsupportedValues > 0 && (
               <p>

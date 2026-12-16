@@ -18,7 +18,7 @@ const stages = [
     icon: ScanLine,
     title: "Evidence, with its limits.",
     description:
-      "Future decoding and simulation will expose proposed behavior. Missing or unsupported evidence must stay inconclusive.",
+      "Decoding and supported Testnet simulation expose proposed behavior. Missing or unsupported evidence must stay inconclusive.",
   },
   {
     name: "Review",

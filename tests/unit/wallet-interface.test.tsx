@@ -68,7 +68,9 @@ describe("global wallet interface", () => {
     ).toBeEnabled();
     expect(screen.getByText(/No wallet is connected/)).toBeVisible();
     expect(
-      screen.getByText(/Transaction construction is planned for Phase 4/),
+      screen.getByText(
+        /Unsigned native XLM transfers and real Testnet simulation are available/,
+      ),
     ).toBeVisible();
   });
   it("connects through a permission action and shows exact real-service totals", async () => {

@@ -1,0 +1,37 @@
+# Unsigned transaction builder - Phase 4
+
+XORN's entire MVP, including every subsequent phase, is permanently **Stellar Testnet-only**. Phase 4 supports one direct native XLM Stellar Asset Contract (SAC) transfer between standard G-accounts. No signing, authorization signing, submission, deployment, automatic funding, account creation or trustline creation occurs. Public supplied addresses do not prove account ownership.
+
+## Sources and verified asset
+
+Pinned official SDK17.5.0 supplies `Asset.native().contractId(Networks.TESTNET)`, `Contract.getFootprint/call`, `Address.toScVal`, `nativeToScVal`, `Account`, `TransactionBuilder.setTimebounds/build`, envelope serialization and Testnet hashing. Sources: [SAC identity and semantics](https://developers.stellar.org/docs/tokens/stellar-asset-contract), [SEP-41 interface](https://developers.stellar.org/docs/tokens/token-interface), [SDK source](https://github.com/stellar/js-stellar-sdk), and installed declarations/source.
+
+The derived and live-verified contract is `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC`. This is documentation of an observed derivation, not a hardcoded runtime address. Each build/simulation verifies RPC passphrase, the requested contract-instance ledger key/address, built-in `contractExecutableStellarAsset` executable and on-chain METADATA: decimal7, name `native`, symbol `native`. The UI uses the explicit display symbol XLM with that metadata provenance. Missing, archived, malformed or mismatched evidence means unavailable, never a guessed token. Only this asset is supported; no arbitrary token decimals or USDC identity are assumed.
+
+Classic XLM and its SAC are the same underlying native asset. The SAC interface accesses account balances; there is no wrapping or separate wallet-held token balance. Seven decimals are verified specifically for native XLM. Total Horizon balance is not spendable balance; reserves, liabilities and fees may cause real simulation failure. No automatic recipient creation occurs.
+
+## Declaration and construction
+
+The form validates explicit TESTNET, source/recipient checksum-valid G-accounts, supported asset ID `testnet-xlm-sac` and positive exact human decimal amount. It converts with existing BigInt utilities, rejects more than seven decimals without rounding, rejects exponents/signs/whitespace and bounds G-account transfer quantities by signed-int64 even though the contract accepts i128. Muxed/contract recipients are deliberately unsupported in this first workflow.
+
+The user explicitly confirms the form as an independent declaration before building. `captureIntent` records a UUID, timestamp, network, source, action, expected contract/recipient/amount, maximum asset outflow, seven decimals and permitted contract; optional maximum fee remains a declaration for future evaluation. The snapshot and its nested identity/recipient/contract arrays are frozen. It is never inferred from XDR. The server validates declaration-to-input consistency and freshness (five minutes, with at most one second of future clock tolerance), not future Phase6 intent/security rules. A declared fee limit is displayed but is not yet evaluated against simulation fees.
+
+`buildTransfer` verifies the deployed asset and retrieves the actual current source sequence through the existing network-verified RPC account service. Unfunded sources fail explicitly; no sequence is invented. A single `transfer(from, to, amount)` invocation uses Address ScVals and exact `nativeToScVal(BigInt(amount), {type:"i128"})`. Plain G-addresses are valid for the SAC's current MuxedAddress recipient interface; additional address types are not enabled. Preliminary inclusion fee is100stroops and finite bounds are zero minTime/five-minute maxTime. The account sequence and incremented transaction sequence are returned separately, along with canonical unsigned v1 XDR and the Testnet hash.
+
+Draft statuses distinguish built/simulating/simulated/failed/restore/unsupported/expired/invalidated states. They never imply signing/submission capability. The original frozen declaration, original unsigned payload/hash and prepared unsigned payload/hash remain distinct. There is no final reviewed transaction in Phase4.
+
+## API contracts
+
+`GET /api/stellar/assets` accepts no parameters and returns `{network:"TESTNET", assets:[...], error}`. Asset records include stable ID/network, display identity, SAC type, derived contract, null issuer, verified precision, metadata source/raw metadata, support/verification state, ledger and timestamp. Failures return an unavailable entry and safe error. The frontend never treats a failed lookup as an available asset. The backend independently re-verifies every build/simulation.
+
+`POST /api/transactions/build` accepts application/json `{input, intent}`. Input fields are network, sourceAccount, recipient, assetId, amount and optional maximumFee (stroops as an exact integer string). Intent is the independent `intentSnapshotSchema`: id, createdAt, network, sourceAccount, action `CONTRACT_INVOCATION`, intendedAction `TOKEN_TRANSFER`, expectedAsset `{kind:"CONTRACT",contractId}`, expectedRecipients, expectedAmount, maximumOutflow, tokenDecimals7, permittedContracts and optional maximumFee. In-repository clients use `captureIntent(input)` before calling the endpoint; this is not a published XORN SDK. The response is `{intent,draft}`. The declaration remains unchanged; server consistency checks do not authenticate ownership or certify safety.
+
+Runtime schemas live in src/core. Bodies are capped at8192 actual streamed bytes with the existing eight-second body deadline. Strict schemas reject extra network/endpoint/credential fields. Responses are no-store and capped at2MiB. Build/assets/simulation share two concurrent requests and twenty starts/minute per process; capacity errors return429/Retry-After. Cross-instance abuse protection remains a deployment requirement. Existing account service has its separate read limits. SDK transport uses HTTPS allowlists, no redirects, 2MiB upstream response cap and configured timeouts; injected waits are bounded too.
+
+## Interface and invalidation
+
+Transactions retains global Varial/account controls and displays verified asset, recipient, amount, optional declared fee and confirmation, followed by the frozen intent and real simulation evidence. Construction revalidates the wallet session and checks the latest public address/Testnet state before calling the build API. Mainnet/Futurenet/custom/unknown wallet contexts cannot build through the form. The backend cannot infer a caller's wallet network from a public account and relies on explicit Testnet input plus its verified node.
+
+Recipient/amount/asset/declaration changes discard previous intent/draft/results and abort pending work. Wallet identity/network/disconnection changes remount wallet-bound form state and cancel stale responses. Draft expiry clears the active draft/intent/results. Simulation expiry removes prepared/simulation evidence; any retained original draft is labelled invalidated and grants no approval. Prepared XDR is read-only. Inspector edits are new input and invalidate earlier evidence. Never silently edit an existing independent intent.
+
+See [simulation engine](simulation-engine.md) for preparation, fees and evidence. Actual commands, live results and manual browser limitations are recorded in IMPLEMENTATION.md. Phase5 analyzers, Phase6 intent/risk rules and all execution remain outside this phase.

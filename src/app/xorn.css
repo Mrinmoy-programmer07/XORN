@@ -1908,3 +1908,134 @@ h3 {
     transition: none;
   }
 }
+.transfer-workspace {
+  margin-block: 44px;
+}
+.transfer-workspace > h2 {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  letter-spacing: -0.025em;
+}
+.transaction-form {
+  display: grid;
+  gap: 12px;
+  margin-block: 28px;
+}
+.transaction-form > label:not(.intent-confirmation) {
+  font-weight: 600;
+  margin-top: 12px;
+}
+.transaction-form input:not([type="checkbox"]),
+.transaction-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  background: #08130edb;
+  border: 1px solid #bdd7bf55;
+  border-radius: 12px;
+  color: #f4f7f0;
+  padding: 13px 16px;
+  font: inherit;
+  caret-color: #d5ff70;
+}
+.transaction-form input::placeholder {
+  color: #aabdb0;
+}
+.transaction-form select option {
+  background: #101c15;
+  color: #f4f7f0;
+}
+.transaction-form p {
+  margin-block: 2px 12px;
+  font-size: 0.875rem;
+}
+.transaction-form > button {
+  justify-self: start;
+}
+.intent-confirmation {
+  display: flex;
+  gap: 14px;
+  align-items: start;
+  margin-block: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.intent-confirmation input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  accent-color: #d5ff70;
+}
+.intent-summary,
+.unsigned-draft,
+.simulation-result {
+  margin-block: 36px;
+  padding-top: 28px;
+  border-top: 1px solid #daf6d438;
+  overflow-wrap: anywhere;
+}
+.simulation-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+.simulation-status {
+  color: #b4eee6;
+  border: 1px solid #a5f5e94a;
+  border-radius: 10px;
+  padding: 7px 12px;
+  background: #a5f5e90b;
+  font-size: 0.8125rem;
+}
+.simulation-result p,
+.simulation-result li,
+.simulation-eligibility {
+  color: #c8d9cb;
+  line-height: 1.75;
+}
+.simulation-result .inspector-error {
+  color: #ffb0a5;
+}
+.simulation-result details,
+.unsigned-draft details {
+  margin-block: 16px;
+}
+.simulation-result summary,
+.unsigned-draft summary {
+  cursor: pointer;
+  color: #dcf2c6;
+  padding-block: 10px;
+}
+.simulation-result pre,
+.unsigned-draft pre {
+  max-height: 420px;
+  overflow: auto;
+  padding: 20px;
+  border: 1px solid #bdd7bf38;
+  border-radius: 12px;
+  background: #08110d;
+  font:
+    0.75rem/1.65 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.evidence-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+.evidence-copy > span {
+  color: #c8d9cb;
+  font-size: 0.8125rem;
+}
+@media (max-width: 680px) {
+  .simulation-heading h2 {
+    font-size: 1.5rem;
+  }
+  .intent-summary .transaction-summary {
+    grid-template-columns: 1fr;
+  }
+}

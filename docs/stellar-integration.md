@@ -1,10 +1,10 @@
-# Stellar integration - Phase 2
+# Stellar integration - Phase 2 foundation
 
 Phase3 reuses these read-only services through the bounded public account endpoint and Varial session layer. See [wallet integration](wallet-integration.md) and the latest IMPLEMENTATION.md report; Phase2 verification entries below remain historical.
 
 ## Implemented scope and sources
 
-`@stellar/stellar-sdk@17.5.0` is pinned in the npm lockfile, compatible with Node 24 (SDK requires Node >=22.12). The package supplies its TypeScript declarations. SDK v17's current `fromXdr`/`toXdr` helpers and discriminated XDR properties are used rather than deprecated aliases. `server-only@0.0.1` prevents network/configuration modules from entering a Next client bundle. No wallet package is installed.
+`@stellar/stellar-sdk@17.5.0` is pinned in the npm lockfile, compatible with Node 24 (SDK requires Node >=22.12). The package supplies its TypeScript declarations. SDK v17's current `fromXdr`/`toXdr` helpers and discriminated XDR properties are used rather than deprecated aliases. `server-only@0.0.1` prevents network/configuration modules from entering a Next client bundle. Phase 2 installed no wallet package; Phase 3 subsequently added the official Varial SDK.
 
 Verified references: [SDK source and releases](https://github.com/stellar/js-stellar-sdk), [official networks](https://developers.stellar.org/docs/networks), [RPC getNetwork](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getNetwork), [RPC getHealth](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getHealth), [RPC getLatestLedger](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getLatestLedger), [Horizon account object](https://developers.stellar.org/docs/data/apis/horizon/api-reference/resources/accounts/object), and installed SDK declarations/implementation. Official docs and SDK declarations differ on whether protocolVersion is numeric or a decimal string; runtime validation accepts both. The actual Testnet result was numeric protocol 30.
 
@@ -76,3 +76,5 @@ BlockchainError serializes code, safe message, retryable and optional safe conte
 Run `npm run test:stellar:live` separately for actual read-only Testnet health, passphrase and latest ledger. Optionally set STELLAR_TEST_ACCOUNT to your own public funded Testnet G-address to exercise RPC/Horizon account retrieval. The test does not create accounts, access keys, fund, sign or submit. Missing account configuration is reported as a skipped account test, not a pass. Network failures fail the live test.
 
 Observed on 2026-12-15: actual RPC HEALTHY, Testnet passphrase verified, ledger 6267100, protocolVersion 30, closeTime 1797359153; 1 live test passed and 1 account test skipped because STELLAR_TEST_ACCOUNT was absent. No real funded-account retrieval or live balance normalization is claimed. Full final lint/typecheck/test/build, HTTP and UI results are recorded in IMPLEMENTATION.md.
+
+Phase 4 adds a separate server-only Soroban simulation reader, verified native asset registry, unsigned builder and assembly. Existing read-only wrappers and classic inspection remain intact. See [transaction builder](transaction-builder.md) and [simulation engine](simulation-engine.md) for current support and actual RPC shape/fee/restoration semantics.

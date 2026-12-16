@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased - Phase 4 independent technical and security review
+
+- Added bounded wire-response validation through the public SDK HTTP response interceptor before parser defaults can hide missing return/auth evidence, extra results or empty restoration preambles.
+- Enforced normalized outcome evidence, hash format, financial bounds, freshness and preparation consistency; bound failed/restoration results to the expected transaction hash.
+- Fixed freshness to use the recorded normalization timestamp and preserved INVALID_RPC_RESPONSE classification for inconsistent normalized evidence.
+- Added source-sequence overflow, real SDK wire/parser, missing evidence/hash/freshness and wallet account/network/disconnect regressions. Offline suite passes282tests/20files; real Testnet suite passes4tests/2files with no skips. Lint, typecheck, format, build and dependency audit verified; production API pipeline retested.
+- Observed genuine wallet-free Inspector decode/simulation at ledger6285560 and real sixty-second browser invalidation. Connected Varial builder/switch/lock/revocation remain manual; overall review PARTIAL PASS.
+- Corrected architecture/live-test documentation and recorded findings, actual reruns and verification limits in IMPLEMENTATION.md. No Phase5, signing, submission, funding or deployment.
+
+## Unreleased - Phase 4 unsigned transaction builder and simulation
+
+- Made Testnet-only operation a permanent MVP constraint across project and security instructions; preserved Varial exact passphrase checks and trusted server endpoint identity validation.
+- Added on-chain verified native XLM SAC registry, independently recorded immutable intent, exact unsigned transfer construction and bounded real RPC simulation.
+- Added SUCCESS/FAILED/RESTORE_REQUIRED/UNSUPPORTED/UNAVAILABLE normalization, requested authorization and untrusted diagnostic evidence, available raw ledger changes and exact resource fees. Corrected live SDK state-change string/type mismatch and modern restoration detection.
+- Added separate unsigned preparation with distinct original/prepared hashes, validated fee assembly and no double counting. No signing, submission, security verdict or intent-policy engine.
+- Added build/simulation/assets APIs, bounded input/response/deadline/capacity protections, Transactions form and separate wallet-free Inspector simulation action with stale/changed-input invalidation.
+- Expanded offline tests to 266 across 18 files; real Testnet suite passed four tests without skips, including success and controlled insufficient-funds failure using user-supplied public accounts. Production HTTP routes and unsigned pipeline verified. Connected-wallet/populated-result manual browser verification remains blocked; overall verification PARTIAL PASS.
+- Patched existing Varial semver dependency through scoped 7.8.6 override after audit findings; follow-up audit reports zero vulnerabilities. No new direct dependency.
+- Added builder/simulation documentation and actual evidence in IMPLEMENTATION.md. Preserved incumbent liquid glass and seven-route navigation. Phase 5 not started.
+
 ## Unreleased - Phase 3 Varial public wallet integration
 
 - Added pinned official Varial SDK7.0.0, browser-only validated adapter, portable session controller, global React provider and guarded watcher/focus/visibility monitoring. User-facing wallet references now say Varial.

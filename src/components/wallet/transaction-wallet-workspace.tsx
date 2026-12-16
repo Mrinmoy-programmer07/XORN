@@ -4,6 +4,7 @@ import { ConnectWalletButton } from "./connect-wallet-button";
 import { WalletBalanceCard } from "./wallet-balance-card";
 import { WalletNetworkWarning } from "./wallet-network-warning";
 import { WalletStatus } from "./wallet-status";
+import { TransactionForm } from "@/components/transactions/transaction-form";
 export function TransactionWalletWorkspace() {
   const { state, refreshBalances, disconnect } = useWallet();
   return (
@@ -63,12 +64,15 @@ export function TransactionWalletWorkspace() {
         )}
         <WalletStatus />
       </section>
+      {state.status === "CONNECTED" && state.networkStatus === "TESTNET" && (
+        <TransactionForm />
+      )}
       <section className="wallet-next-step">
-        <h2>Transaction creation comes next</h2>
+        <h2>Simulation before security review</h2>
         <p>
-          Transaction construction is planned for Phase 4. Simulation, security
-          review and explicitly approved execution arrive in later phases. XORN
-          cannot create, sign or submit transactions yet.
+          Unsigned native XLM transfers and real Testnet simulation are
+          available. Full security, movement and intent verification remain
+          future work. XORN cannot sign or submit transactions.
         </p>
         <p>The Transaction Inspector remains available without a wallet.</p>
       </section>

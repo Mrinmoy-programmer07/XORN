@@ -1,6 +1,9 @@
 import "server-only";
 // Process-local protection: bounded request rate and in-flight reads, without storing IPs/addresses.
-export function createAccountAccess(now: () => number = Date.now) {
+export function createAccountAccess(
+  now: () => number = Date.now,
+  limits = { concurrent: 4, perMinute: 60 },
+) {
   let start = now(),
     count = 0,
     active = 0;
@@ -10,7 +13,7 @@ export function createAccountAccess(now: () => number = Date.now) {
         start = now();
         count = 0;
       }
-      if (active >= 4 || count >= 60) return null;
+      if (active >= limits.concurrent || count >= limits.perMinute) return null;
       count++;
       active++;
       let released = false;

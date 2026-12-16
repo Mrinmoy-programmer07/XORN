@@ -126,6 +126,7 @@ export function useWallet() {
   );
   return {
     state,
+    getSnapshot: session.getSnapshot,
     connect: session.connect,
     disconnect: session.disconnect,
     refresh: session.refresh,

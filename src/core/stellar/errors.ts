@@ -14,7 +14,21 @@ export type BlockchainErrorCode =
   | "RPC_TIMEOUT"
   | "INVALID_RPC_RESPONSE"
   | "VALUE_LIMIT_EXCEEDED"
-  | "INVALID_REQUEST";
+  | "INVALID_REQUEST"
+  | "INVALID_TRANSACTION_INPUT"
+  | "INVALID_RECIPIENT"
+  | "INVALID_TRANSFER_AMOUNT"
+  | "UNSUPPORTED_ASSET"
+  | "ASSET_CONTRACT_UNAVAILABLE"
+  | "ACCOUNT_NOT_FUNDED"
+  | "TRANSACTION_BUILD_FAILED"
+  | "UNSUPPORTED_SIMULATION"
+  | "SIMULATION_FAILED"
+  | "SIMULATION_UNAVAILABLE"
+  | "RESTORE_REQUIRED"
+  | "TRANSACTION_PREPARATION_FAILED"
+  | "TRANSACTION_EXPIRED"
+  | "STALE_SIMULATION";
 
 export class BlockchainError extends Error {
   constructor(
@@ -22,6 +36,7 @@ export class BlockchainError extends Error {
     message: string,
     public readonly retryable = false,
     public readonly context?: Record<string, string | number>,
+    public readonly action?: string,
   ) {
     super(message);
     this.name = "BlockchainError";
@@ -32,6 +47,7 @@ export class BlockchainError extends Error {
       message: this.message,
       retryable: this.retryable,
       ...(this.context ? { context: this.context } : {}),
+      ...(this.action ? { action: this.action } : {}),
     };
   }
 }

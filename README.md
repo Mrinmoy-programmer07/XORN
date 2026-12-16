@@ -2,11 +2,11 @@
 
 **Know what you sign, before you sign.**
 
-Desktop-first, open-source transaction security and intent verification workspace for Stellar and Soroban. Built for **Stellar Build Your Bridge · Open / Builder Tools**. Initial network: **Stellar Testnet**.
+Desktop-first, open-source transaction security and intent verification workspace for Stellar and Soroban. Built for **Stellar Build Your Bridge · Open / Builder Tools**. Permanent MVP network: **Stellar Testnet only**, across all development phases.
 
 ## Development status
 
-Phases 1 and 1.1 are complete. Phase 2 implements read-only Stellar Testnet RPC/account services, checksum-aware address validation, exact amount utilities, real structural XDR decoding and a functional Transaction Inspector. Phase 3 adds Varial public-account connection, Testnet enforcement, session monitoring and real supported classic balances. **Signing, submission, transaction construction, simulation, security analysis and intent rules are not implemented.** Decoding is not a safety verdict. See [Stellar integration](docs/stellar-integration.md) for supported operations, limits and source references.
+Phases 1 and 1.1 are complete. Phase 2 implements read-only Stellar Testnet RPC/account services, checksum-aware address validation, exact amount utilities, real structural XDR decoding and a functional Transaction Inspector. Phase 3 adds Varial public-account connection, Testnet enforcement, session monitoring and real supported classic balances. Phase 4 implements verified native XLM SAC unsigned transfers, independent intent capture, real Testnet simulation and separately hashed unsigned preparation. **Signing, submission, deployment, funding, security analysis and intent comparison rules are not implemented.** Decoding is not a safety verdict. See [Stellar integration](docs/stellar-integration.md) for supported operations, limits and source references.
 
 ## Run locally
 
@@ -19,20 +19,23 @@ npm run dev
 
 Open the local URL printed by Next.js (normally http://localhost:3000). No environment file is required; configuration defaults to `TESTNET`. To make it explicit, copy `.env.example` to `.env.local`. No secrets are required. App liveness and decoding run offline; Stellar health/account reads contact the allowlisted public Testnet services.
 
-| Route                  | Current behavior                                                                                     |
-| ---------------------- | ---------------------------------------------------------------------------------------------------- |
-| `/`                    | Overview, animated React sculpture and planned capabilities                                          |
-| `/transactions`        | Varial public account connection and supported Testnet balances; no execution or transaction records |
-| `/inspector`           | Wallet-free structural XDR decoder, including signed-envelope inspection only                        |
-| `/scanner`             | HTTP 308 redirect to `/inspector` (query preserved)                                                  |
-| `/playground`          | Security Playground; real Testnet scenarios planned for Phase 9                                      |
-| `/developers`          | Developer Hub; read-only APIs available, security API/SDK planned                                    |
-| `/docs`                | Current scope, architecture and security boundaries                                                  |
-| `/settings`            | Testnet configuration explanation; no editable/saved settings                                        |
-| `/api/health`          | Uncached application liveness; no RPC check                                                          |
-| `/api/stellar/health`  | Real RPC health, Testnet identity and latest ledger                                                  |
-| `/api/stellar/account` | GET: validated public account and supported classic totals, Testnet only                             |
-| `/api/stellar/decode`  | POST: bounded, explicit-Testnet structural XDR decoding                                              |
+| Route                     | Current behavior                                                                                            |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `/`                       | Overview, animated React sculpture and planned capabilities                                                 |
+| `/transactions`           | Varial public account/balances, independent declaration and unsigned native SAC build/simulate              |
+| `/inspector`              | Wallet-free structural decoder plus eligible unsigned native SAC simulation; signed/classic inspection only |
+| `/scanner`                | HTTP 308 redirect to `/inspector` (query preserved)                                                         |
+| `/playground`             | Security Playground; real Testnet scenarios planned for Phase 9                                             |
+| `/developers`             | Developer Hub; read-only APIs available, security API/SDK planned                                           |
+| `/docs`                   | Current scope, architecture and security boundaries                                                         |
+| `/settings`               | Testnet configuration explanation; no editable/saved settings                                               |
+| `/api/health`             | Uncached application liveness; no RPC check                                                                 |
+| `/api/stellar/health`     | Real RPC health, Testnet identity and latest ledger                                                         |
+| `/api/stellar/account`    | GET: validated public account and supported classic totals, Testnet only                                    |
+| `/api/stellar/assets`     | Verified native XLM SAC identity, metadata and availability                                                 |
+| `/api/transactions/build` | POST: independent intent plus input to unsigned draft                                                       |
+| `/api/simulate`           | POST: supported unsigned Testnet XDR to real simulation and separate unsigned preparation                   |
+| `/api/stellar/decode`     | POST: bounded, explicit-Testnet structural XDR decoding                                                     |
 
 Desktop uses a persistent sidebar and shared header. Connect Wallet uses the official Varial desktop SDK. The dropdown and Transactions page show verified wallet network status and supported account totals. See [wallet integration](docs/wallet-integration.md) for restoration, disconnect scope and manual extension tests. The Testnet indicator describes configuration, not verified wallet or RPC connectivity. No balances, transaction history or security findings are fabricated.
 
@@ -65,17 +68,19 @@ On managed Windows machines, Application Control may block native SWC and Rollup
 npm run test:stellar:live
 ```
 
-This separate suite checks actual RPC health, Testnet passphrase and latest ledger. Default unit tests stay offline. For account/balance verification, explicitly configure your own public funded Testnet account in `STELLAR_TEST_ACCOUNT`; without it, account verification is reported skipped. No accounts are created/funded and no transactions are signed/submitted. See [.env.example](.env.example) for endpoints/timeouts/size limits and [integration documentation](docs/stellar-integration.md) for exact amount and balance limitations.
+This separate suite checks actual RPC health, Testnet passphrase, latest ledger and native SAC identity/metadata. Default unit tests stay offline. For account/balance verification, explicitly configure your own public funded Testnet account in `STELLAR_TEST_ACCOUNT`; without it, account verification is reported skipped. Also set `STELLAR_TEST_RECIPIENT` to an existing controlled Testnet recipient to enable a real unsigned transfer simulation/preparation and controlled excessive-outflow failure test; without both public accounts that case is skipped. No accounts are created/funded and no transactions are signed/submitted. See [.env.example](.env.example) for endpoints/timeouts/size limits and [integration documentation](docs/stellar-integration.md) for exact amount and balance limitations.
 
 ## Architecture and contribution
 
 Read [AGENTS.md](AGENTS.md) before editing. [PROJECT_SPEC.md](PROJECT_SPEC.md) defines scope; [IMPLEMENTATION.md](IMPLEMENTATION.md) records Phase 1.1, all twelve numbered phases and actual verification; [architecture](docs/architecture.md) distinguishes current modules from planned engines. [Security model](docs/security-model.md) describes trust boundaries and limitations.
 
+See [transaction builder](docs/transaction-builder.md) and [simulation engine](docs/simulation-engine.md) for supported inputs, fees, evidence, APIs, 60-second freshness, expiry and live testing.
+
 Core contracts in `src/core` stay independent of React/Next.js. Runtime schemas validate Phase 1 intent shapes and exact decimal strings, while Phase 2 utilities separately validate checksum-aware addresses and decode supported transaction envelopes. SDK response mappings use the pinned SDK declarations, official documentation and runtime response validation. Financial amounts use decimal base-unit strings over JSON and exact integers in comparisons.
 
 ## Product modes and planned execution
 
-Secure Transactions currently connects Varial and displays supported Testnet balances; intent/build/review/approve is future work. Transaction Inspector decodes envelope structure without a wallet; signatures are retained but not verified. Security Playground will run controlled real Testnet demonstrations. [Wallet integration planning](docs/wallet-integration.md) separates wallet sessions from chain balance reads; [transaction lifecycle](docs/transaction-lifecycle.md) documents the 14 steps, approval gates and review invalidation. Wallet connection and account reads are implemented; execution gates remain plans.
+Secure Transactions currently connects Varial and displays supported Testnet balances; Phase 4 adds independent intent, unsigned build and simulation; security review and execution remain future work. Transaction Inspector decodes envelope structure without a wallet; signatures are retained but not verified. Security Playground will run controlled real Testnet demonstrations. [Wallet integration planning](docs/wallet-integration.md) separates wallet sessions from chain balance reads; [transaction lifecycle](docs/transaction-lifecycle.md) documents the 14 steps, approval gates and review invalidation. Wallet connection and account reads are implemented; execution gates remain plans.
 
 ## Safety and licensing
 

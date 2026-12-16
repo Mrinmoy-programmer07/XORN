@@ -25,8 +25,8 @@ export default function DevelopersPage() {
         Phase 2 also provides read-only Stellar health and structural XDR
         decoding APIs. See{" "}
         <a href="/docs#stellar">Stellar integration documentation</a> for the
-        request format and limits. These APIs do not simulate transactions or
-        generate security findings.
+        request format and limits. Phase 4 adds bounded build, native asset and
+        wallet-free simulation APIs. No security findings are generated.
       </p>
     </DevelopmentState>
   );

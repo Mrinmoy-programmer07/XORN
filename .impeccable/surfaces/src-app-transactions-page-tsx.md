@@ -7,6 +7,20 @@ related_targets: ["src/components/wallet", "src/components/layout/site-header.ts
 
 # Phase 3 public wallet connection
 
+## Phase 4 direction contract (current extension)
+
+THESIS: Declare the intended transfer before building; show real simulation evidence separately from security review.
+
+OWN-WORLD: Preserve XORN's black-green liquid glass, lime actions, cyan informational results, Geist and exact monospace identifiers. No purple, emojis, new imagery or dashboard redesign.
+
+STORY: Verify wallet Testnet and native asset availability, enter recipient/amount, confirm independent declaration, build and simulate; read statuses/fees/raw evidence and copy distinct original/prepared unsigned payloads.
+
+FIRST VIEWPORT: Retain global wallet/header/sidebar and account surface. A labelled unsigned-transfer form follows the account summary; results extend the page rather than interrupting it. Mobile stacks controls and wraps long identifiers. Signature interaction is the explicit declaration becoming a frozen intent and separately hashed unsigned evidence; controls retain quiet existing feedback.
+
+FORM: seed: none (pinned). User: "Preserve the existing desktop-first XORN visual identity" and "Do not ... advanced dashboard redesign." Code-led local extension; no comp or raster.
+
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
 Operate-mode extension of the established workspace. The supplied Phase 3 specification fixes the task and states; no identity or composition redesign is authorized.
 
 ## Direction contract

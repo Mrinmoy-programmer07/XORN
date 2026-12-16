@@ -3,6 +3,7 @@ import { getStellarConfig } from "@/config/stellar";
 import { stellarNetworkSchema } from "@/core/shared";
 import { decodeTransaction } from "@/core/stellar/decoder";
 import { BlockchainError } from "@/core/stellar/errors";
+import { simulationEligibility } from "@/core/simulation/validation";
 import { errorResponse, readLimitedJson } from "@/server/stellar-http";
 
 export const runtime = "nodejs";
@@ -41,6 +42,10 @@ export async function POST(request: Request) {
         ),
         warnings: transaction.limitations,
         coverage: transaction.coverage,
+        simulation: simulationEligibility(
+          transaction.rawEnvelopeXdr,
+          "TESTNET",
+        ),
       },
       { headers: { "Cache-Control": "no-store" } },
     );

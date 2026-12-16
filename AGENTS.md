@@ -4,7 +4,7 @@ Read this file and inspect existing code, PROJECT_SPEC.md, and IMPLEMENTATION.md
 
 ## Identity and scope
 
-XORN: **Know what you sign, before you sign.** Open-source transaction inspection, simulation, and independently declared intent verification for Stellar and Soroban. Initial MVP is Testnet-only. Build incrementally; implement only the phase the user authorizes. Phases 1 and 1.1 provide a desktop-first transaction security workspace foundation, not security analysis. Three product modes: Secure Transactions, wallet-free Transaction Inspector, and Security Playground. Phase 2 is authorized for read-only Testnet connectivity, account/balance retrieval, validation, exact amounts and structural XDR inspection only. Phase 3 is authorized for Varial public-account connection, Testnet network checks, session monitoring and read-only supported balances. Phase 4 and later remain unauthorized.
+XORN: **Know what you sign, before you sign.** Open-source transaction inspection, simulation, and independently declared intent verification for Stellar and Soroban. The entire MVP and every subsequent development phase are permanently Stellar Testnet-only; Mainnet, Futurenet, custom and unknown network execution are forbidden. Build incrementally; implement only the phase the user authorizes. Phases 1 and 1.1 provide a desktop-first transaction security workspace foundation, not security analysis. Three product modes: Secure Transactions, wallet-free Transaction Inspector, and Security Playground. Phase 2 is authorized for read-only Testnet connectivity, account/balance retrieval, validation, exact amounts and structural XDR inspection only. Phase 3 is authorized for Varial public-account connection, Testnet network checks, session monitoring and read-only supported balances. Phase 4 is authorized for verified native XLM SAC unsigned construction, independent intent capture, real Testnet simulation and unsigned preparation. Phase 5 and later remain unauthorized.
 
 ## Architecture and conventions
 
@@ -18,7 +18,7 @@ XORN: **Know what you sign, before you sign.** Open-source transaction inspectio
 
 ## Mandatory security rules
 
-- Never request, access, store, expose, or log private keys, recovery phrases, or wallet credentials. Phase 3 requests public account permission only; never call signing or submission methods. Never automatically sign or submit. Future wallet signing and Testnet submission require separate explicit user authorization at their respective steps.
+- Never request, access, store, expose, or log private keys, recovery phrases, or wallet credentials. Phase 3 requests public account permission only. Phase 4 simulates without execution; never call signing, authorization signing, deployment, funding or submission methods. Never automatically sign or submit. Future wallet signing and Testnet submission require separate explicit user authorization at their respective steps.
 - Never silently modify a reviewed transaction. Account, network, transaction, intent, policy or stale simulation changes invalidate the review and pending approvals. Verify the exact reviewed payload before wallet signing and verify the signed response before submission.
 - Block XORN submission of high-risk, failed, unsupported or inconclusive transactions. No-flags is not a safety guarantee. XORN does not intercept unrelated applications or provide a system-wide transaction firewall.
 - Use Testnet exclusively. Never manufacture RPC responses or present examples as real blockchain evidence.
@@ -31,7 +31,7 @@ XORN: **Know what you sign, before you sign.** Open-source transaction inspectio
 ## Dependencies, verification, and documentation
 
 - Use supported Node 24 and npm 11; commit `package-lock.json`. Use `npm ci` in CI.
-- Install stable compatible packages only when the authorized phase needs them. The official Stellar SDK and @stellar/varial-sdk are authorized for the read-only chain and Phase 3 wallet layer; no additional wallet providers, charts, database, auth or paid services. Keep server-only clients separate from pure decoding utilities; never expose simulation or submission through the read-only wrappers.
+- Install stable compatible packages only when the authorized phase needs them. The official Stellar SDK and @stellar/varial-sdk are authorized for the read-only chain and Phase 3 wallet layer; no additional wallet providers, charts, database, auth or paid services. Keep server-only clients separate from pure decoding utilities; simulation belongs only to its dedicated Phase 4 service. Never expose signing or submission through any current wrapper.
 - Unit tests must be offline. Test boundaries, failure paths, schemas, health, and accessible navigation; add integration tests when real adapters exist.
 - Before completing a phase run `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run test`, and `npm run build`.
 - Verify affected routes and desktop/mobile rendering when tools permit. Report commands actually executed, failures, and verification limits honestly.

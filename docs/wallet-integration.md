@@ -41,7 +41,7 @@ Process-local protection allows four concurrent reads and sixty starts per minut
 
 All quantities are exact base-unit strings. Classic tokens use seven decimals; totals are not spendable funds. Spendable balance stays null. Arbitrary Soroban contract tokens and liquidity-pool semantics are not supported. Account modification ledger is not a current ledger snapshot. Retrieval timestamp reflects completion of the reads, not guaranteed chain freshness.
 
-The dropdown provides public address/copy, network/connection status, totals, refresh and disconnect. Transactions shows account/funding status and actual supported balances. Unfunded accounts remain wallet-connected with official Testnet funding instructions; XORN never funds them. Construction remains Phase 4; simulation, analysis, signing and submission are unavailable. Wallet connection is not backend authentication or execution approval.
+The dropdown provides public address/copy, network/connection status, totals, refresh and disconnect. Transactions shows account/funding status and actual supported balances. Unfunded accounts remain wallet-connected with official Testnet funding instructions; XORN never funds them. Phase 4 adds verified native XLM SAC unsigned construction and real Testnet simulation in this workspace; see [Transaction builder](transaction-builder.md) and [Simulation engine](simulation-engine.md). Security analysis, signing and submission remain unavailable. Wallet connection is not backend authentication or execution approval.
 
 ## Testing and manual verification
 

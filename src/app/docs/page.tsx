@@ -38,12 +38,14 @@ export default function DocumentationPage() {
           </p>
           <p>
             The <Link href="/inspector">Transaction Inspector</Link> now decodes
-            Base64 envelopes without a wallet. Simulation, movement and
-            authorization analysis, intent verification, contracts and the SDK
-            remain planned. The <Link href="/playground">playground</Link> shows
-            a development state. Secure transactions now connects Varial and
-            displays supported Testnet balances. Developer Hub and Settings
-            remain development states. The global wallet control requests public
+            Base64 envelopes without a wallet. Phase 4 adds unsigned native XLM
+            SAC transfers, independent intent capture and real Testnet
+            simulation/preparation. Movement and authorization analysis, intent
+            verification, demonstration contracts and the SDK remain planned.
+            The <Link href="/playground">playground</Link> shows a development
+            state. Secure transactions now connects Varial and displays
+            supported Testnet balances. Developer Hub and Settings remain
+            development states. The global wallet control requests public
             account access only; signing and submission remain unavailable.
           </p>
         </section>
@@ -80,7 +82,8 @@ export default function DocumentationPage() {
           <p>
             Signatures are counted, not verified. A supplied Testnet context
             determines the transaction hash; unsigned XDR does not independently
-            identify its network. No signing, submission, simulation or security
+            identify its network. Supported unsigned native XLM SAC transfers
+            can be simulated separately. No signing, submission or full security
             analysis is available.
           </p>
           <p>
@@ -89,6 +92,22 @@ export default function DocumentationPage() {
             ledger. Classic account totals and trustlines use a server-only
             Horizon service; arbitrary Soroban token balances and spendable
             balance calculations are not implemented.
+          </p>
+          <p>
+            <code>GET /api/stellar/assets</code> verifies the SDK-derived native
+            SAC and on-chain metadata. <code>POST /api/transactions/build</code>{" "}
+            accepts independently declared form intent and builds an unsigned
+            draft. <code>POST /api/simulate</code> accepts unsigned XDR and
+            explicit Testnet context without a wallet. Only direct native XLM
+            SAC account transfers are supported; signed/classic envelopes remain
+            inspection-only.
+          </p>
+          <p>
+            Drafts expire after five minutes; simulation evidence expires after
+            sixty seconds or transaction expiry, whichever comes first.
+            Preparation has a separate unsigned XDR/hash and requires future
+            security review. Fees, requested authorizations, diagnostics and
+            available raw ledger changes are evidence, never a safety verdict.
           </p>
         </section>
         <section id="security">
@@ -115,8 +134,7 @@ export default function DocumentationPage() {
               system-wide transaction firewall.
             </li>
             <li>
-              Simulation will be a prediction, not a guarantee of future
-              execution.
+              Simulation is a prediction, not a guarantee of future execution.
             </li>
             <li>
               Authorization requests do not prove authorization grants or a

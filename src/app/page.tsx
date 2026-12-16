@@ -47,8 +47,9 @@ export default function Home() {
         <div>
           <h2>The foundation is here. The engine comes next.</h2>
           <p>
-            Phase 2 adds structural XDR inspection and read-only Testnet data.
-            Simulation and security analysis are not yet available.
+            Structural XDR inspection, Varial public-account access and
+            supported Testnet simulation are available. Full security analysis
+            and execution are not yet available.
           </p>
         </div>
         <Link href="/docs">Explore the scope</Link>

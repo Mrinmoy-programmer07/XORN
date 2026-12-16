@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-Phases 1 and 1.1 implement the Next.js workspace shell, seven page destinations, a legacy scanner redirect, application-only health API, configuration validation and framework-independent domain contracts. The persistent desktop sidebar and shared header preserve the animated overview and honest development states. Phase 2 adds structural decoding and read-only Testnet services; no simulation, security analysis or execution service exists. See [Stellar integration](stellar-integration.md) for current contracts, methods and limits. Dashed relationships and every node marked **planned** below represent future work, not a working pipeline.
+Phases 1 and 1.1 implement the Next.js workspace shell, seven page destinations, a legacy scanner redirect, application-only health API, configuration validation and framework-independent domain contracts. The persistent desktop sidebar and shared header preserve the animated overview and honest development states. Phase 2 adds structural decoding and read-only Testnet services; Phase 3 adds Varial public sessions; Phase 4 adds unsigned native SAC construction, independent intent, real simulation and unsigned preparation. No security analysis or execution service exists. See [Stellar integration](stellar-integration.md) for current contracts, methods and limits. Dashed relationships and every node marked **planned** below represent future work, not a working pipeline.
 
 ```mermaid
 flowchart TD
@@ -22,6 +22,18 @@ flowchart TD
   sdk[Developer SDK — planned]
   user --> ui
   ui --> health
+  buildApi[POST /api/transactions/build - implemented]
+  simulationApi[POST /api/simulate - implemented]
+  registry[Verified native SAC registry - implemented]
+  builder[Unsigned builder and independent intent - implemented]
+  ui --> buildApi
+  buildApi --> builder
+  builder --> registry
+  registry --> rpc
+  builder --> rpc
+  ui --> simulationApi
+  simulationApi --> simulation
+  simulation --> rpc
   decodeApi[POST /api/stellar/decode - implemented]
   chainHealth[GET /api/stellar/health - implemented]
   ui --> decodeApi
@@ -53,30 +65,30 @@ flowchart TD
 
 ## Boundaries and responsibilities
 
-| Boundary                      | Responsibility                                                                 | Current state                                                    |
-| ----------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------- |
-| `src/app`                     | Routes, metadata and HTTP translation                                          | Seven pages, scanner redirect, app/Stellar health and decode API |
-| `src/components/layout`       | Persistent desktop sidebar, shared header, navigation and footer               | Implemented; global Varial wallet control                        |
-| `src/components/ui`           | Locally owned shadcn primitives and shared glass surfaces                      | Implemented                                                      |
-| `src/config`                  | Validated configuration and application metadata                               | Testnet only                                                     |
-| `src/core`                    | Portable domain contracts and input schemas                                    | Models plus isolated Stellar adapters/pure utilities             |
-| Decoder / Testnet transport   | Bound and normalize verified SDK inputs and responses                          | Implemented, Phase 2                                             |
-| Wallet adapter                | Official Varial SDK, public session, network validation, rejection and changes | Implemented, Phase 3                                             |
-| Builder / simulation          | Construct unsigned token transfer; prepare and obtain ledger-bound evidence    | Planned, Phase 4                                                 |
-| Analyzers                     | Normalize movements, requested authorizations and diagnostics with coverage    | Planned, Phase 5                                                 |
-| Intent / policy / report      | Compare independent intent, apply rules and preserve uncertainty               | Planned, Phase 6                                                 |
-| Backend orchestration         | Validated bounded requests, injected services and serialization                | Planned, Phase 7                                                 |
-| Desktop execution coordinator | Review binding, approval, signing verification, submission and confirmation    | Planned, Phase 8                                                 |
-| Contracts / live demo         | Controlled reproducible real Testnet security scenarios                        | Planned, Phase 9                                                 |
-| Developer SDK                 | Stable reusable developer interfaces, independent of React                     | Planned, Phase 10                                                |
+| Boundary                      | Responsibility                                                                 | Current state                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `src/app`                     | Routes, metadata and HTTP translation                                          | Seven pages, scanner redirect, health/account/decode/build/assets/simulation APIs |
+| `src/components/layout`       | Persistent desktop sidebar, shared header, navigation and footer               | Implemented; global Varial wallet control                                         |
+| `src/components/ui`           | Locally owned shadcn primitives and shared glass surfaces                      | Implemented                                                                       |
+| `src/config`                  | Validated configuration and application metadata                               | Testnet only                                                                      |
+| `src/core`                    | Portable domain contracts and input schemas                                    | Models plus isolated Stellar adapters/pure utilities                              |
+| Decoder / Testnet transport   | Bound and normalize verified SDK inputs and responses                          | Implemented, Phase 2                                                              |
+| Wallet adapter                | Official Varial SDK, public session, network validation, rejection and changes | Implemented, Phase 3                                                              |
+| Builder / simulation          | Construct unsigned token transfer; prepare and obtain ledger-bound evidence    | Implemented, Phase 4                                                              |
+| Analyzers                     | Normalize movements, requested authorizations and diagnostics with coverage    | Planned, Phase 5                                                                  |
+| Intent / policy / report      | Compare independent intent, apply rules and preserve uncertainty               | Planned, Phase 6                                                                  |
+| Backend orchestration         | Validated bounded requests, injected services and serialization                | Planned, Phase 7                                                                  |
+| Desktop execution coordinator | Review binding, approval, signing verification, submission and confirmation    | Planned, Phase 8                                                                  |
+| Contracts / live demo         | Controlled reproducible real Testnet security scenarios                        | Planned, Phase 9                                                                  |
+| Developer SDK                 | Stable reusable developer interfaces, independent of React                     | Planned, Phase 10                                                                 |
 
 ## Product modes and routes
 
-Secure Transactions (`/transactions`) is the future wallet-connected builder and reviewed execution flow. Transaction Inspector (`/inspector`) implements structural envelope decoding without requiring a wallet; deeper analysis is planned. Signed envelopes remain inspection-only. Security Playground (`/playground`) is controlled Testnet demonstration work. These modes share engines and evidence contracts, not fabricated balances or reports.
+Secure Transactions (`/transactions`) connects Varial, records independent transfer intent, builds unsigned native XLM SAC transfers and simulates them. Reviewed execution remains future work. Transaction Inspector (`/inspector`) implements structural envelope decoding without requiring a wallet; deeper analysis is planned. Signed envelopes remain inspection-only. Security Playground (`/playground`) is controlled Testnet demonstration work. These modes share engines and evidence contracts, not fabricated balances or reports.
 
 Overview (`/`), Developer Hub (`/developers`), Documentation (`/docs`) and Settings (`/settings`) complete the seven navigation destinations. `/scanner` permanently redirects to `/inspector` through Next configuration; query values are preserved. Canonical internal links use `/inspector`. Desktop has a fixed sidebar, shared header, configured Testnet indicator and wide workspace. Smaller screens use wrapping navigation; all modes retain accessible links and focus states. Connect Wallet uses the official Varial adapter for public account permissions; no signing or submission is available.
 
-[Wallet integration](wallet-integration.md) documents implemented connect/disconnect, public addresses, networks, balance ownership, rejection and session changes. [Secure transaction lifecycle](transaction-lifecycle.md) defines all 14 steps and future execution gates. Implemented APIs are application liveness, Stellar health, public account reads and structural decoding.
+[Wallet integration](wallet-integration.md) documents implemented connect/disconnect, public addresses, networks, balance ownership, rejection and session changes. [Secure transaction lifecycle](transaction-lifecycle.md) defines all 14 steps and future execution gates. Implemented APIs include application/Stellar health, public accounts, structural decoding, verified assets, unsigned builds and wallet-free supported simulation.
 
 ## Planned data flow
 
@@ -90,11 +102,11 @@ Overview (`/`), Developer Hub (`/developers`), Documentation (`/docs`) and Setti
 
 ## Planned execution boundary
 
-A future wallet adapter belongs to the browser boundary; chain/balance reads belong to injected Testnet adapters. Neither wallet nor React dependencies belong in the portable core. The execution coordinator binds the exact reviewed envelope, independent intent, wallet account, network, evidence freshness and policy version. Account/network changes, transaction or policy modifications, disconnect and stale simulation invalidate review and approvals. Check before signing, verify the signed response, obtain separate submission authorization and track real confirmation. High-risk, failed, unsupported or inconclusive outcomes block XORN submission. No automatic signing or submission, unrelated-app interception or system-wide firewall is provided.
+The implemented Varial wallet adapter belongs to the browser boundary; chain/balance reads belong to injected Testnet adapters. Neither wallet nor React dependencies belong in the portable core. The execution coordinator binds the exact reviewed envelope, independent intent, wallet account, network, evidence freshness and policy version. Account/network changes, transaction or policy modifications, disconnect and stale simulation invalidate review and approvals. Check before signing, verify the signed response, obtain separate submission authorization and track real confirmation. High-risk, failed, unsupported or inconclusive outcomes block XORN submission. No automatic signing or submission, unrelated-app interception or system-wide firewall is provided.
 
 ## Domain contracts
 
-`shared.ts`, `transaction.ts`, `simulation.ts`, `analysis.ts`, and `security.ts` contain normalized types. They do not import Next.js, React, or a Stellar SDK. Phase 2 separately adds runtime schemas for RPC/Horizon responses and HTTP decoding input. Type-only report/simulation models are **not** validators for future simulation payloads; those adapters remain later work.
+`shared.ts`, `transaction.ts`, `simulation.ts`, `analysis.ts`, and `security.ts` contain normalized types. They do not import Next.js, React, or a Stellar SDK. Phase 2 separately adds runtime schemas for RPC/Horizon responses and HTTP decoding input. Phase 4 adds runtime validation for normalized simulation results and real SDK response adapters in the separate simulation modules. Type-only future analysis/report models do not validate those future payloads; their adapters remain later work.
 
 Amounts are canonical non-negative integer strings branded after validation. A 128-character limit bounds schema work; it is not a Stellar protocol amount range. General intent identifiers remain bounded shape fields; Phase 2's separate SDK utilities validate public address checksums and the read-only adapters validate relevant asset, ledger and sequence fields. This does not implement intent verification. Explicit `unknown` invocation arguments are untrusted data, never executable code.
 
@@ -140,3 +152,11 @@ The root client WalletProvider owns one framework-independent session controller
 Session revisions invalidate account-dependent state. Each refresh clears balances, rechecks permission/address/passphrase and confirms identity again after the balance read. Disconnect/unmount invalidates epochs and aborts fetches; late extension promises cannot restore the session. Pending permission requests remain gated until the extension settles, and disconnect revocation is serialized against reconnect. The guarded official 60-second watcher plus focus/visibility and visible-only 30-second authorization refreshes monitor changes without permission popups. See wallet-integration.md for watcher limitations and manual tests.
 
 The account endpoint validates one standard public address, refuses extra/duplicate query parameters, returns no-store normalized Testnet data, and bounds process-local reads to four concurrent requests and sixty starts per minute without storing IPs or account identifiers. Distributed abuse protection remains a deployment requirement. The Inspector is independent of wallet availability and state.
+
+## Phase 4 unsigned preparation boundary
+
+Portable transaction input/intent/draft and simulation result contracts live in src/core. The server-only Soroban reader extends read-only integration with explicit ledger-entry/simulation methods only, with trusted Testnet endpoints, bounded responses and timeouts. The existing read-only client is unchanged. Asset identity derives from Asset.native().contractId(Networks.TESTNET) and requires on-chain built-in SAC executable plus matching metadata. No token is deployed or guessed.
+
+The builder captures and freezes declared form intent before retrieving the current source sequence. The simulator separately validates supported unsigned structure, verifies asset and RPC identity, classifies the SDK response and preserves raw evidence. Assembly creates a distinct unsigned payload/hash with explicit changes and a quoted resource fee; no approval is produced. Legacy and protocol-23+ restoration requirements withhold preparation. Detailed flows: transaction-builder.md and simulation-engine.md.
+
+Transactions and Inspector share useSimulation and the same result component. Wallet-bound form state is remounted on identity/network/disconnection changes; edits abort and clear old intent/drafts/evidence. Inspector depends only on XDR/explicit Testnet context. Simulation freshness is sixty seconds or earlier transaction expiry. Prepared XDR is read-only and any pasted replacement is a new Inspector input. Future analyzers/signing gates must independently validate payloads and freshness.
