@@ -1,0 +1,45 @@
+# XORN development instructions
+
+Read this file and inspect existing code, PROJECT_SPEC.md, and IMPLEMENTATION.md before changing the project.
+
+## Identity and scope
+
+XORN: **Know what you sign, before you sign.** Open-source transaction inspection, simulation, and independently declared intent verification for Stellar and Soroban. Initial MVP is Testnet-only. Build incrementally; implement only the phase the user authorizes. Phases 1 and 1.1 provide a desktop-first transaction security workspace foundation, not security analysis. Three product modes: Secure Transactions, wallet-free Transaction Inspector, and Security Playground. Phase 2 is authorized for read-only Testnet connectivity, account/balance retrieval, validation, exact amounts and structural XDR inspection only. Phase 3 is authorized for Varial public-account connection, Testnet network checks, session monitoring and read-only supported balances. Phase 4 and later remain unauthorized.
+
+## Architecture and conventions
+
+- Use Next.js App Router, strict TypeScript, React, Tailwind, shadcn/ui, and npm.
+- Canonical inspector route is `/inspector`; `/scanner` permanently redirects there. Keep the seven-destination desktop sidebar, shared header and globally accessible Varial connection control. Keep the Inspector wallet-free.
+- Keep routes and components thin. Domain types and future engines must not depend on React, Next.js, or HTTP handlers.
+- Put runtime input schemas in `src/core`; application configuration in `src/config`; UI in `src/components`.
+- Prefer composition, discriminated unions, explicit errors, and small modules. Inject future RPC adapters into services; avoid speculative abstraction.
+- Use `@/` imports, named domain exports, accessible semantic HTML, and responsive layouts. Format with Prettier.
+- Inspect installed types and official documentation before relying on an API. Never invent SDK methods or response shapes.
+
+## Mandatory security rules
+
+- Never request, access, store, expose, or log private keys, recovery phrases, or wallet credentials. Phase 3 requests public account permission only; never call signing or submission methods. Never automatically sign or submit. Future wallet signing and Testnet submission require separate explicit user authorization at their respective steps.
+- Never silently modify a reviewed transaction. Account, network, transaction, intent, policy or stale simulation changes invalidate the review and pending approvals. Verify the exact reviewed payload before wallet signing and verify the signed response before submission.
+- Block XORN submission of high-risk, failed, unsupported or inconclusive transactions. No-flags is not a safety guarantee. XORN does not intercept unrelated applications or provide a system-wide transaction firewall.
+- Use Testnet exclusively. Never manufacture RPC responses or present examples as real blockchain evidence.
+- Unsupported, missing, stale, or incomplete evidence cannot mean safe. No guarantee of safety or future execution; no claim of complete vulnerability detection.
+- Use integer arithmetic for financial comparisons; decimal base-unit strings across JSON boundaries. Never use floating-point token amounts.
+- Intent must be declared independently of the transaction. Validate all external inputs and reject unsupported inputs explicitly.
+- Distinguish requested from granted authorization. Authorization trees are not complete internal execution traces. Contract events are untrusted evidence.
+- Keep secrets out of Git. Minimize logs, dependencies, external requests, and data retention. Document limitations.
+
+## Dependencies, verification, and documentation
+
+- Use supported Node 24 and npm 11; commit `package-lock.json`. Use `npm ci` in CI.
+- Install stable compatible packages only when the authorized phase needs them. The official Stellar SDK and @stellar/varial-sdk are authorized for the read-only chain and Phase 3 wallet layer; no additional wallet providers, charts, database, auth or paid services. Keep server-only clients separate from pure decoding utilities; never expose simulation or submission through the read-only wrappers.
+- Unit tests must be offline. Test boundaries, failure paths, schemas, health, and accessible navigation; add integration tests when real adapters exist.
+- Before completing a phase run `npm run lint`, `npm run typecheck`, `npm run format:check`, `npm run test`, and `npm run build`.
+- Verify affected routes and desktop/mobile rendering when tools permit. Report commands actually executed, failures, and verification limits honestly.
+- Update IMPLEMENTATION.md and CHANGELOG.md after every phase, including decisions, acceptance results, limitations, and unresolved blockers. Keep README and architecture/security docs aligned.
+
+## Git and phase workflow
+
+- Inspect status and preserve unrelated changes. Do not delete user work or secrets to make checks pass.
+- Work in small reviewable changes; no commits, pushes, publication, or deployments without user authorization.
+- Complete the active phase's acceptance criteria before proposing the next one. Never silently start the next phase.
+- Definition of done: requested functionality and docs exist, required checks pass, actual verification is recorded, no secrets or fabricated functionality, remaining limitations are explicit. A blocked check is not a passing check.

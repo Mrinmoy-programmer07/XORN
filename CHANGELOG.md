@@ -1,0 +1,75 @@
+# Changelog
+
+## Unreleased - Phase 3 Varial public wallet integration
+
+- Added pinned official Varial SDK7.0.0, browser-only validated adapter, portable session controller, global React provider and guarded watcher/focus/visibility monitoring. User-facing wallet references now say Varial.
+- Added explicit public-account permission, exact Testnet passphrase enforcement, stale-response/duplicate prevention, scoped extension revocation and immediate local disconnect with session restoration preference.
+- Added bounded read-only account endpoint reusing Phase2 Horizon normalization, with real supported native/classic totals, honest unknown/unfunded states and process-local capacity protection.
+- Added global accessible wallet popover and Transactions account workspace; preserved liquid-glass identity, sidebar, animated overview and wallet-free Inspector. No transaction construction, signing, simulation or submission.
+- Expanded offline verification to204tests/15files and bounded worker concurrency after an observed Windows worker startup failure. Lint/typecheck/format/build pass; live Testnet connectivity and absent-account API path verified. Real wallet approval/funded-account/switch/revocation verification remains manual and pending.
+- Updated architecture, security, provider integration, roadmap and actual implementation reporting. Phase4 not started.
+
+## Unreleased - Phase 2 independent technical and security review
+
+- Fixed lossy UTF-8 interpretation, nested Soroban value coverage and resource checks that ran after recursive serialization. Unsupported evidence retains raw XDR.
+- Fixed oversized-body cancellation hangs and broken-stream error classification; rejected inconsistent classic asset types and duplicate supported Horizon balances.
+- Added 11 regression cases; all 144 offline tests, lint, type checking, formatting and production build pass. Production API/browser checks and real Testnet identity/health passed; funded-account live verification remains skipped.
+- Updated documentation and IMPLEMENTATION.md with actual results, failed-attempt recovery and the missing Git baseline. No Phase 3 functionality added.
+
+## Unreleased - Phase 2 Stellar integration and XDR decoder
+
+- Added pinned official Stellar SDK 17.5.0 and server-only boundaries; allowlisted Testnet RPC/Horizon configuration, timeouts and response/XDR limits.
+- Added injected read-only health/network/ledger/account readers, classic balance/trustline normalization, checksum-aware public address classification and exact BigInt amount utilities.
+- Added real v1 envelope/operation/Soroban-value decoding, raw unsupported evidence, explicit network-context/signature limits, structured errors and bounded read-only APIs.
+- Replaced the Inspector unavailable state with a real decode/clear/loading/error/result/copy workflow, preserving the application shell and animated overview. No wallet, signing, submission, simulation or security findings.
+- Added offline SDK-built fixtures and regression tests plus a separate opt-in live Testnet suite. Documentation and actual verification are recorded in IMPLEMENTATION.md and docs/stellar-integration.md.
+
+## Unreleased - Phase 1.1 product architecture and navigation
+
+- Added persistent desktop sidebar, shared wallet/network header and seven destinations; preserved the animated React overview and existing workflow components.
+- Renamed Scanner to Transaction Inspector, moved it to `/inspector`, updated canonical links and added a permanent query-preserving `/scanner` redirect.
+- Added honest `/transactions`, `/developers` and `/settings` route structures. Connect Wallet is disabled and explicitly planned; no balances, records or findings are fabricated.
+- Documented the three product modes, Freighter integration plan, complete 14-step lifecycle, review invalidation and separate explicit signing/submission authorization. Updated the twelve-phase roadmap and security boundaries.
+- No dependencies, wallet/RPC integration, signing, submission, simulation or security engine were added. Actual Phase 1.1 verification is recorded in IMPLEMENTATION.md.
+
+## Unreleased ? Live React sculpture
+
+- Replaced the misunderstood drag-image implementation with an automatically animated React Three Fiber sculpture: chrome knot, refractive lime/cyan rings and droplets.
+- Added pause/resume, reduced-motion and visibility suspension, a capped pixel ratio, client-only lazy loading and a static WebGL fallback. Removed drag and reset controls.
+- Added compatible pinned Three.js/Fiber packages and motion-control regression tests; retained the earlier generated image as a reference asset only.
+
+## Unreleased — Phase 1 code audit
+
+- Fixed clean-checkout route validation: `typecheck` now runs `next typegen` before TypeScript, with Windows compiler preparation; generated `next-env.d.ts` is ignored.
+- Corrected the tagline's text-content spacing and strengthened intent, asset, amount and application-health regression tests (38 tests total).
+- Reverified clean installation, dependency tree/audit, lint, formatting, typecheck, test scripts, production build, HTTP routes, health caching/methods and Mainnet configuration rejection. Full acceptance matrix and limitations: IMPLEMENTATION.md.
+
+## Unreleased — Liquid-glass frontend redesign
+
+- Replaced the initial minimal violet direction at the user's request with maximalist black-green liquid glass, acid lime, icy cyan, and chrome. No purple or emojis in the frontend.
+- Added reusable GlassPanel, WorkflowSculpture, and CapabilityGrid React components; layered translucent navigation, floating annotations, staggered capability panels, larger typography, and an outlined wordmark footer.
+- Generated and optimized a local 1254px chrome/glass hero image (299 kB WebP); prompt and provenance are recorded in docs/asset-provenance.md.
+- Added an accessible pointer/keyboard explorer for the explicitly planned Intent/Evidence/Review workflow; no blockchain functionality was added.
+- Responsive captures inspected at 1440px, 390px, and 320px. Finish review: `ship`, no material fixes. Final verification recorded in IMPLEMENTATION.md.
+
+## 0.1.0 — 2026-12-08
+
+### Added
+
+- Phase 1 XORN Next.js foundation with Testnet-only configuration.
+- Overview, scanner, playground and documentation routes with shared navigation and honest development states.
+- Uncached application-only health endpoint and runtime environment validation.
+- Portable domain models, independent intent schema and exact decimal amount schema.
+- Offline Vitest/React Testing Library infrastructure and GitHub Actions verification workflow.
+- Project specification, phase roadmap, architecture, security model and persistent development instructions.
+
+### Status
+
+Phase 1 complete. Clean npm installation, lint, strict typecheck, format check, 29 offline tests and production build passed. All five routes returned HTTP 200; four pages were inspected at desktop/mobile sizes. Finish review: `ship` for the minimal foundation. CI is configured but has not run on GitHub; no deployment or commit was made.
+
+### Compatibility and limitations
+
+- Added official SWC/Rollup WebAssembly tooling for Windows Application Control restrictions, without changing system security policy. Native SWC fallback warnings remain.
+- Pinned ESLint 9 for current Next plugin compatibility; its upstream deprecation is a tracked maintenance item.
+- Screenshot tool's automated selector check was inconclusive despite valid captures and manually verified navigation; documented in IMPLEMENTATION.md.
+- Blockchain decoding, simulation, analysis, signing/submission, visualization, smart contracts and SDK behavior are not implemented. Phase 2 remains unstarted.

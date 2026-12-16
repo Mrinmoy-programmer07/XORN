@@ -1,0 +1,8 @@
+node_modules
+.next
+coverage
+package-lock.json
+.agents
+.codex
+.impeccable
+next-env.d.ts

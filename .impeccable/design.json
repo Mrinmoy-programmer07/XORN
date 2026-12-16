@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T16:50:23.485Z",
+  "title": "Design System: XORN",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(0.15 0.0400 130)",
+          "oklch(0.26 0.0960 130)",
+          "oklch(0.38 0.1360 130)",
+          "oklch(0.5 0.1600 130)",
+          "oklch(0.62 0.1520 130)",
+          "oklch(0.74 0.1280 130)",
+          "oklch(0.85 0.0800 130)",
+          "oklch(0.95 0.0240 130)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "Primary Foreground",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Cyan",
+        "tonalRamp": [
+          "oklch(0.15 0.0200 180)",
+          "oklch(0.26 0.0480 180)",
+          "oklch(0.38 0.0680 180)",
+          "oklch(0.5 0.0800 180)",
+          "oklch(0.62 0.0760 180)",
+          "oklch(0.74 0.0640 180)",
+          "oklch(0.85 0.0400 180)",
+          "oklch(0.95 0.0120 180)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Background",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "secondary-foreground": {
+        "role": "neutral",
+        "displayName": "Secondary Foreground",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted Foreground",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Destructive",
+        "tonalRamp": [
+          "oklch(0.15 0.0250 25)",
+          "oklch(0.26 0.0600 25)",
+          "oklch(0.38 0.0850 25)",
+          "oklch(0.5 0.1000 25)",
+          "oklch(0.62 0.0950 25)",
+          "oklch(0.74 0.0800 25)",
+          "oklch(0.85 0.0500 25)",
+          "oklch(0.95 0.0150 25)"
+        ]
+      },
+      "reading-copy": {
+        "role": "neutral",
+        "displayName": "Reading Copy",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "nav-text": {
+        "role": "neutral",
+        "displayName": "Nav Text",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      },
+      "nav-active-text": {
+        "role": "neutral",
+        "displayName": "Nav Active Text",
+        "tonalRamp": [
+          "oklch(0.15 0.0063 130)",
+          "oklch(0.26 0.0150 130)",
+          "oklch(0.38 0.0213 130)",
+          "oklch(0.5 0.0250 130)",
+          "oklch(0.62 0.0238 130)",
+          "oklch(0.74 0.0200 130)",
+          "oklch(0.85 0.0125 130)",
+          "oklch(0.95 0.0037 130)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Optical display",
+        "purpose": "Overview headline; responsive overrides documented in DESIGN.md."
+      },
+      "headline": {
+        "displayName": "Page heading",
+        "purpose": "Internal route titles."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-panel",
+        "value": "inset 0 1px 0 #f3fff32b, inset 0 -1px 0 #6a948218, 0 22px 60px -32px #000b",
+        "purpose": "Shared panel highlights and diffuse depth."
+      },
+      {
+        "name": "primary-action",
+        "value": "inset 0 1px 0 #fff9, 0 12px 24px -15px #bded5277",
+        "purpose": "Lime action highlight and ambient glow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "180ms ease-out",
+        "purpose": "Color, background and transform feedback."
+      },
+      {
+        "name": "sculpture-arrive",
+        "value": "1.2s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Single entrance from 25px lower, blurred and slightly smaller."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "none",
+        "purpose": "Disable animations and transitions under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide",
+        "value": "1600px"
+      },
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "stacked",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Lime gradient overview action.",
+      "html": "<button class=\"ds-primary\">Open scanner</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:15px;font:500 14px Geist,sans-serif;text-decoration:none;cursor:pointer;transition:color 180ms ease-out,background-color 180ms ease-out,transform 180ms ease-out;background:linear-gradient(140deg,#e4ffa9,#beed52);color:var(--primary-foreground,#152000);border:1px solid #eeffd2;box-shadow:inset 0 1px 0 #fff9,0 12px 24px -15px #bded5277}.ds-primary:hover{background:#e6ffb8;transform:translateY(-2px)}.ds-primary:focus-visible{outline:2px solid var(--ring,#d5ff70);outline-offset:5px}.ds-primary:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Glass action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary overview action.",
+      "html": "<button class=\"ds-outline\">Read documentation</button>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:15px;font:500 14px Geist,sans-serif;text-decoration:none;cursor:pointer;transition:color 180ms ease-out,background-color 180ms ease-out,transform 180ms ease-out;background:linear-gradient(145deg,#efffe219,#c0e9dc08);border:1px solid #daffe42b;color:#e6eee1;backdrop-filter:blur(12px)}.ds-outline:hover{background:color-mix(in oklab,var(--input,#385044) 50%,transparent)}.ds-outline:focus-visible{outline:2px solid var(--ring,#d5ff70);outline-offset:5px}.ds-outline:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Visible wrapping navigation with active page semantics.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#overview\" aria-current=\"page\">Overview</a><a href=\"#scanner\">Scanner</a><a href=\"#docs\">Docs</a></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:5px;font:500 14px Geist,sans-serif}.ds-nav a{padding:11px 16px;border-radius:12px;color:#bac8bc;text-decoration:none;white-space:nowrap}.ds-nav a:hover{color:#fff;background:#e7ffe510}.ds-nav a[aria-current]{color:#efffda;background:linear-gradient(130deg,#e3ffd626,#bddcda0d);box-shadow:inset 0 1px 0 #fff2}.ds-nav a:focus-visible{outline:2px solid var(--ring,#d5ff70);outline-offset:5px}"
+    },
+    {
+      "name": "Planned label",
+      "kind": "chip",
+      "refersTo": "planned-label",
+      "description": "Descriptive status label, never a safety verdict.",
+      "html": "<span class=\"ds-planned\">Planned capabilities</span>",
+      "css": ".ds-planned{display:inline-block;color:var(--primary,#d5ff70);font:400 12px Geist,sans-serif;padding:5px 10px;border-radius:8px;background:#b5de6e13;white-space:nowrap}"
+    },
+    {
+      "name": "Glass panel",
+      "kind": "card",
+      "refersTo": "glass-panel",
+      "description": "Reusable optical material.",
+      "html": "<div class=\"ds-glass\"><h3>Keep intent independent.</h3><p>Planned capability. Your declaration sets the boundaries.</p></div>",
+      "css": ".ds-glass{background:linear-gradient(135deg,#e0fff012,#a8e6c106 52%,#a8e6c10d);border:1px solid #daffeb26;border-radius:24px;box-shadow:inset 0 1px 0 #f3fff32b,inset 0 -1px 0 #6a948218,0 22px 60px -32px #000b;backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);padding:28px;color:var(--foreground,#f4f7f0);font-family:Geist,sans-serif}.ds-glass h3{margin:0 0 17px;font-size:28px;font-weight:500;line-height:1.15;letter-spacing:-.025em}.ds-glass p{margin:0;color:#b0c3b6;font-size:14px;line-height:1.65}@supports not (backdrop-filter:blur(1px)){.ds-glass{background:#19271f}}"
+    },
+    {
+      "name": "Development panel",
+      "kind": "card",
+      "refersTo": "development-panel",
+      "description": "Honest unavailable state with documentation route.",
+      "html": "<section class=\"ds-development\"><h2>In development</h2><p>Transaction analysis is not available in this foundation.</p><a href=\"#docs\">Read the development scope</a></section>",
+      "css": ".ds-development{background:linear-gradient(135deg,#e0fff012,#a8e6c106 52%,#a8e6c10d);border:1px solid #daffeb26;border-radius:24px;box-shadow:inset 0 1px 0 #f3fff32b,inset 0 -1px 0 #6a948218,0 22px 60px -32px #000b;backdrop-filter:blur(22px) saturate(130%);-webkit-backdrop-filter:blur(22px) saturate(130%);padding:44px;background:radial-gradient(ellipse at 95% 0,#ceff7021,transparent 60%),linear-gradient(130deg,#e9ffdf0e,#a9e8d408);font-family:Geist,sans-serif;color:var(--foreground,#f4f7f0)}.ds-development h2{font-size:24px;font-weight:500}.ds-development p{color:#bccfc1;line-height:1.65;margin:18px 0 30px}.ds-development a{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 23px;border-radius:15px;font:500 14px Geist,sans-serif;text-decoration:none;cursor:pointer;transition:color 180ms ease-out,background-color 180ms ease-out,transform 180ms ease-out;min-height:48px;border-radius:12px;background:#e7ffd412;border:1px solid #d7ffc22b;color:#eff8e8}.ds-development a:hover{background:#38504480}.ds-development a:focus-visible{outline:2px solid var(--ring,#d5ff70);outline-offset:5px}"
+    },
+    {
+      "name": "Workflow option",
+      "kind": "button",
+      "refersTo": "workflow-option",
+      "description": "Selected explanatory stage; snippet displays state without implementing an analysis workflow.",
+      "html": "<div class=\"ds-switch\" role=\"group\" aria-label=\"Explore the planned workflow\"><button type=\"button\" aria-pressed=\"true\">Intent</button><button type=\"button\" aria-pressed=\"false\">Evidence</button><button type=\"button\" aria-pressed=\"false\">Review</button></div>",
+      "css": ".ds-switch{display:flex;gap:5px;padding:5px;border-radius:14px;background:#050b0766;border:1px solid #ffffff0d}.ds-switch button{flex:1;min-height:39px;border:0;border-radius:10px;background:transparent;color:#b2c3b5;font:400 13px Geist,sans-serif;cursor:pointer}.ds-switch button:hover{background:#e9ffe410}.ds-switch button[aria-pressed=\"true\"]{background:linear-gradient(120deg,#e0ffae,#c5ec7b);color:#17220d;box-shadow:0 3px 12px #0003,inset 0 1px 0 #fff8}.ds-switch button:focus-visible{outline:2px solid var(--ring,#d5ff70);outline-offset:5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Liquid glass before the signature",
+    "overview": "Liquid glass makes the moment before signing tangible: blackened green, acid lime, icy cyan, reflective silver and translucent optical layers. The user explicitly replaced the original violet foundation with this maximalist direction. Purple and emojis are excluded.\n\nLarge Geist typography and layered surfaces provide the visual energy; readable copy, visible controls and honest development states preserve the Phase 1 boundary. The generated chrome sculpture is decorative, never transaction evidence.",
+    "keyCharacteristics": [
+      "Black-green ground with acid-lime actions and icy-cyan details.",
+      "Refractive panels, thin light-catching borders and silver chrome imagery.",
+      "Large typography, responsive visible navigation and explicit planned states."
+    ],
+    "rules": [
+      {
+        "name": "The Action Color Rule",
+        "body": "Lime identifies action, focus or selection; it never communicates a safety verdict. The Testnet label identifies configured scope, not connection health.",
+        "section": "colors"
+      },
+      {
+        "name": "The Optical Surface Rule",
+        "body": "Compose depth with translucent gradients, fine highlights, inset light and diffuse shadow over the dark ground. Keep text opaque and readable; use the opaque fallback when backdrop filtering is unavailable.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use the black-green, lime, cyan and silver material system across routes.",
+      "Do retain visible keyboard focus, wrapping navigation and reduced-motion support.",
+      "Do keep generated imagery decorative and label planned capabilities clearly."
+    ],
+    "donts": [
+      "Don't use purple or emojis.",
+      "Don't present the workflow explorer, diagrams or artwork as real blockchain evidence.",
+      "Don't replace translucent glass with the superseded flat violet system."
+    ]
+  }
+}

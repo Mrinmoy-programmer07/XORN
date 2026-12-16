@@ -1,0 +1,147 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = { title: "Documentation" };
+
+export default function DocumentationPage() {
+  return (
+    <div className="page-content docs-layout">
+      <aside className="docs-index">
+        <nav aria-label="Documentation sections">
+          <a href="#introduction">Introduction</a>
+          <a href="#scope">Current scope</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#stellar">Stellar integration</a>
+          <a href="#security">Security boundaries</a>
+          <a href="#health">Application health</a>
+        </nav>
+      </aside>
+      <article className="docs-copy">
+        <h1 className="page-title" id="introduction">
+          Documentation
+        </h1>
+        <p className="page-description">
+          A foundation for evidence-based transaction review.
+        </p>
+        <p>
+          XORN is an open-source transaction security and intent verification
+          project for Stellar and Soroban. Its goal is to help developers and
+          users understand proposed behavior before signing, using independently
+          declared intent and available simulation evidence.
+        </p>
+        <section id="scope">
+          <h2>Current scope</h2>
+          <p>
+            Phases 1 and 1.1 provide the workspace foundation. Phase 2 adds
+            checksum-aware address validation, exact amount utilities, read-only
+            Testnet services and structural transaction decoding.
+          </p>
+          <p>
+            The <Link href="/inspector">Transaction Inspector</Link> now decodes
+            Base64 envelopes without a wallet. Simulation, movement and
+            authorization analysis, intent verification, contracts and the SDK
+            remain planned. The <Link href="/playground">playground</Link> shows
+            a development state. Secure transactions now connects Varial and
+            displays supported Testnet balances. Developer Hub and Settings
+            remain development states. The global wallet control requests public
+            account access only; signing and submission remain unavailable.
+          </p>
+        </section>
+        <section id="architecture">
+          <h2>Independent engines. Shared evidence.</h2>
+          <p>
+            The planned pipeline separates transaction decoding, simulation,
+            asset and authorization analysis, intent verification, policy
+            evaluation, and report generation. Core logic will remain
+            independent of React and API handlers so a future SDK can reuse it.
+          </p>
+          <p>
+            The repository’s <code>IMPLEMENTATION.md</code> tracks Phase 1.1 and
+            twelve numbered phases. <code>docs/architecture.md</code> documents
+            the planned data flow and implemented boundaries.
+          </p>
+        </section>
+        <section id="stellar">
+          <h2>Read-only Stellar integration</h2>
+          <p>
+            <code>POST /api/stellar/decode</code> accepts only{" "}
+            <code>{'{ "xdr": "BASE64_ENVELOPE", "network": "TESTNET" }'}</code>.
+            It returns declared structure, operation coverage and warnings,
+            without contacting the chain or issuing a safety verdict. Input is
+            limited to 64 KiB of decoded XDR by default.
+          </p>
+          <p>
+            V1 envelopes are supported; v0 and fee-bump envelopes are rejected
+            explicitly. Payment, create-account, change-trust, set-options,
+            account-merge, contract invocation, footprint extension and
+            restoration are inspected. Other operations and uninterpreted host
+            functions retain raw XDR with unsupported coverage.
+          </p>
+          <p>
+            Signatures are counted, not verified. A supplied Testnet context
+            determines the transaction hash; unsigned XDR does not independently
+            identify its network. No signing, submission, simulation or security
+            analysis is available.
+          </p>
+          <p>
+            <a href="/api/stellar/health">GET /api/stellar/health</a>{" "}
+            independently checks the configured RPC, network identity and latest
+            ledger. Classic account totals and trustlines use a server-only
+            Horizon service; arbitrary Soroban token balances and spendable
+            balance calculations are not implemented.
+          </p>
+        </section>
+        <section id="security">
+          <h2>Security boundaries</h2>
+          <ul>
+            <li>Stellar Testnet only for the initial MVP.</li>
+            <li>
+              No private keys or recovery phrases. No automatic signing or
+              automatic submission. Future wallet signing and Testnet submission
+              require explicit user authorization.
+            </li>
+            <li>
+              Missing or unsupported evidence must remain inconclusive.
+              High-risk, failed, unsupported or inconclusive transactions must
+              not be submitted through XORN.
+            </li>
+            <li>
+              Account, network and transaction changes or stale simulation
+              results invalidate the previous review. XORN must never silently
+              modify a reviewed transaction.
+            </li>
+            <li>
+              XORN does not intercept unrelated applications or act as a
+              system-wide transaction firewall.
+            </li>
+            <li>
+              Simulation will be a prediction, not a guarantee of future
+              execution.
+            </li>
+            <li>
+              Authorization requests do not prove authorization grants or a
+              complete execution trace.
+            </li>
+          </ul>
+          <p>
+            Read <code>docs/security-model.md</code> in the repository for the
+            full threat model and limitations.
+          </p>
+        </section>
+        <section id="health">
+          <h2>Application health</h2>
+          <p>
+            <a href="/api/health">
+              <code>GET /api/health</code>
+            </a>{" "}
+            returns the application name, version, service status, intended
+            Testnet network, and timestamp. It is uncached and checks only the
+            application; it does not verify Stellar RPC connectivity. Stellar
+            connectivity is reported separately at{" "}
+            <code>/api/stellar/health</code>.
+          </p>
+        </section>
+      </article>
+    </div>
+  );
+}

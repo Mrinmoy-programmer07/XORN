@@ -1,0 +1,78 @@
+# XORN security model
+
+## Phase 2 trust boundary
+
+The application now accepts bounded envelope XDR for structural decoding and performs read-only Testnet connectivity/account reads. It cannot simulate, analyze security, approve, sign or submit transactions. The Inspector is functional; other future execution/playground/settings states remain honest placeholders. Phase 3 connects Varial for public-account permission only; account totals remain independent Testnet service reads. The shared Testnet label is configured context; verified connectivity is reported only by the separate Stellar health endpoint. No wallet credentials, transaction histories or stored reports exist.
+
+## Assets and adversaries
+
+Future protected assets are user intent, signing decisions, accurate normalized evidence, and report integrity. Adversarial inputs include malformed XDR, misleading transaction descriptions, malicious contracts, forged diagnostic claims, unexpected RPC data, oversized inputs, stale evidence, and mismatched networks. Users may also supply incomplete intent accidentally.
+
+## Mandatory invariants
+
+- Never ask for private keys or recovery phrases; never retain wallet credentials. Never automatically sign or submit transactions.
+- Future wallet signing and Testnet submission are permitted only after separate explicit user authorization at their respective steps, exact review matching and fail-closed checks. Wallet connection alone is not approval to sign or submit.
+- Never silently modify a reviewed transaction. Account/network changes, transaction modifications and stale simulation results invalidate the previous review and pending approvals. Intent/policy changes and disconnect also invalidate them.
+- Verify that the payload to sign is the reviewed payload; verify the returned signed transaction before a separately authorized submission. Track actual confirmation, not just submission acknowledgement.
+- Do not submit high-risk, failed, unsupported or inconclusive transactions through XORN. Missing evidence and invalidated review cannot be bypassed by user approval.
+- XORN cannot intercept transactions from unrelated applications and is not a system-wide transaction firewall.
+- Testnet exclusively for the initial MVP. Mainnet is rejected by the current environment and intent schemas.
+- Validate external inputs before use. Set explicit payload, timeout, recursion and resource limits when relevant parsers/adapters are introduced.
+- All financial comparisons use integers; JSON quantities are canonical decimal base-unit strings. No floating-point conversions.
+- Intent comes from an independent declaration. An untrusted transaction cannot silently populate its own acceptance criteria.
+- Never fabricate RPC output, simulation evidence, analytics or reports. Examples must be clearly labeled and must not masquerade as live evidence.
+- Treat arbitrary contract events as untrusted evidence. Structural validation does not establish event truth.
+- Keep requested and granted authorization distinct. Neither authorization trees nor diagnostics are complete internal execution traces.
+- Keep coverage, provenance and limitations attached to the result. Partial, unsupported or unavailable analysis is never safe by default.
+
+## Verdict semantics (future engine)
+
+| Verdict             | Meaning                                                              |
+| ------------------- | -------------------------------------------------------------------- |
+| `NO_FLAGS`          | No rule flags within explicit analysis coverage; no safety guarantee |
+| `WARNING`           | Findings require user review                                         |
+| `HIGH_RISK`         | High-risk behavior found under defined rules                         |
+| `SIMULATION_FAILED` | Simulation failed; not a prediction of all future executions         |
+| `INCONCLUSIVE`      | Evidence or supported coverage is insufficient                       |
+
+The current foundation defines these names, but generates no verdicts. `SUCCESS` simulation cannot alone imply `NO_FLAGS`. Future orchestration must enforce consistency between coverage, simulation status, findings, and verdict; TypeScript models alone cannot establish this invariant.
+
+## Future signing and submission threat boundary
+
+The full [14-step lifecycle](transaction-lifecycle.md) and [wallet plan](wallet-integration.md) are requirements for later phases, not implemented controls. Wallet APIs receive an exact reviewed unsigned transaction, never private keys. A signed response must be decoded and checked for expected payload, source, Testnet network and valid expected signatures. Reject unsupported envelope wrappers and unexpected modifications. Approval records must be transaction-specific and invalidated on session changes or stale evidence; guard asynchronous results against obsolete sessions. Disconnect clears the XORN session without promising extension permission revocation.
+
+No-flags is no guarantee of safety. Simulation predicts against a ledger and can differ from execution. Freshness and validity criteria must be defined before enabling execution. A wallet rejection never triggers an automatic retry or submission. A transport timeout after submission is an unknown result until reconciled with the network, not permission to retry.
+
+## Implemented controls
+
+Strict TypeScript, Testnet-only Zod configuration, strict intent/asset schemas, canonical bounded amount strings, explicit unsupported operation type, explicit simulation outcome union, no signing/submission paths, no secrets, minimal dependencies, server-allowlisted public Testnet RPC/Horizon reads, non-cached health output, and basic response hardening headers. Errors do not echo environment values. Header navigation includes keyboard focus and a skip link.
+
+## Limits and future controls
+
+General intent identifiers remain bounded shape fields; separate Phase 2 StrKey utilities validate checksum-aware account/contract/muxed identifiers. This does not prove account or contract existence, execution support or safety. Simulation/report objects are type contracts, not external input validators. No chain correctness or security analysis is claimed. Later phases must validate actual SDK structures, distinguish classic and Soroban simulation coverage, handle fees/restoration/staleness, bound authorization-tree depth, test malicious inputs, and prevent user-configurable RPC SSRF before accepting arbitrary endpoints. Simulation predicts against a ledger and may differ from later execution. XORN cannot guarantee safety or detect every smart contract vulnerability.
+
+Envelope data is processed in memory for structural decoding and is not intentionally retained or logged by XORN. Hosting/proxy request logging and retention require review before deployment. Future retention and telemetry decisions require documentation before introduction. User-installed agent skills are development tools outside application runtime; their local settings and hooks are excluded from project Git tracking.
+
+## Reporting issues
+
+Do not place private keys, recovery phrases, or sensitive transaction data in public issues or logs. No vulnerability-reporting mailbox has been established; maintainers must establish a private reporting channel before public launch. Do not invent a contact address or disclosure policy.
+
+## Implemented Phase 2 controls and limits
+
+Generated XDR graphs are bounded before recursive JSON/binary serialization, following the SDK parsing step. Text uses strict UTF-8 interpretation; invalid text remains unsupported raw evidence. Nested value coverage propagates uninterpreted children and counts unsupported argument leaves independently of operation coverage. Stream cancellation cannot delay an oversized-body response indefinitely. Inconsistent classic asset types and duplicate supported balances are rejected rather than normalized into misleading funds.
+
+The official SDK is pinned. Pure parsing and network clients are separated; server-only markers prevent client imports of network configuration. Endpoint URLs are server-configured HTTPS allowlist literals, not request-controlled URLs. Mainnet/other passphrases are rejected. SDK HTTP requests refuse redirects, have explicit aborting timeouts and 2 MiB response limits; independent wait deadlines protect injected transports. Runtime schemas validate relevant RPC and Horizon fields before normalization. Errors never serialize raw SDK exceptions, credentials, request bodies or stacks.
+
+Decode requests require explicit TESTNET and xdr fields, reject extras, bound streamed body bytes with or without Content-Length and impose a body-read deadline. Base64, decoded bytes, full evidence nesting/nodes and interpreted ScVal depth/nodes/bytes are bounded; malformed/unsupported/oversized cases fail explicitly. Raw XDR preserves uninterpreted security-relevant information. Do not present structurally decoded contents as protocol-valid execution or a complete vulnerability check.
+
+Unsigned XDR does not identify its network. Supplied context affects hashing and eventual signing. Signed envelopes and authorization entries are inspection-only: signatures are not verified, authorizations are not treated as granted, contract events/arguments are not movements, and no decoding result becomes SAFE or NO_FLAGS. Coverage distinguishes unsupported operation semantics and explicitly leaves simulation/security NOT_RUN.
+
+Horizon classic balances are totals with liabilities/trustline context, not spendable funds; spendableBalance is null. Unknown data stays unavailable, and a transport failure cannot become a zero balance or nonexistent account. Horizon does not enumerate arbitrary Soroban tokens. Live funded-account verification remains unperformed without a configured public address. Offline fixtures are synthetic and never presented as actual network transactions. Future deployment still needs provider/rate/concurrency/retention review; Phase 3 adds a bounded read-only public account API; no deployment or wallet execution is added.
+
+## Phase 3 public wallet session
+
+Varial permission grants access to a public account, not authentication to a backend identity and not permission to sign or submit. The adapter imports the official SDK only in the browser and never calls signing, token installation or network-switch methods. Wallet-supplied endpoint URLs are ignored. Only the official Testnet passphrase permits account reads; a connected unsupported network is visibly distinct.
+
+Only an on/off restoration preference is stored in sessionStorage. No address, balance, credential, signed transaction or approval is persisted. Cached public data is never connection proof. Permission revocation, lock/errors and changes invalidate balances. Generation guards, identity confirmation after retrieval and abort signals reject stale results; polling cannot guarantee instantaneous change detection. Future execution must independently revalidate at its own gates. Disconnect clears local data immediately and reports failed extension-side revocation; SDK revocation covers only the currently active account/network. User-initiated disconnect suppresses automatic restoration for the browser-tab session.
+
+The public account endpoint accepts no host/network override and exposes public chain totals only. Invalid inputs and capacity limits fail explicitly, with sanitized errors and no-store responses. Process-local rate/concurrency caps are not distributed abuse protection; public deployment requires provider quotas, cross-instance limits and proxy/log retention review. No wallet permission is required by the public account endpoint. Real browser-extension compatibility must be reported separately from mocked adapter tests.

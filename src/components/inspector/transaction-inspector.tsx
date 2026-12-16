@@ -1,0 +1,269 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Copy, ScanLine, Info } from "lucide-react";
+import { GlassPanel } from "@/components/ui/glass-panel";
+import type { DecodedTransaction } from "@/core/transaction";
+
+interface DecodeResponse {
+  transaction: DecodedTransaction;
+  warnings: string[];
+  coverage: DecodedTransaction["coverage"];
+}
+export function TransactionInspector() {
+  const [input, setInput] = useState("");
+  const [result, setResult] = useState<DecodeResponse | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [copyStatus, setCopyStatus] = useState("");
+  const active = useRef<AbortController | null>(null);
+  useEffect(() => () => active.current?.abort(), []);
+  function invalidate() {
+    active.current?.abort();
+    active.current = null;
+    setLoading(false);
+    setResult(null);
+    setError("");
+    setCopyStatus("");
+  }
+  async function decode(event: FormEvent) {
+    event.preventDefault();
+    invalidate();
+    if (!input.trim()) {
+      setError("Paste a Base64 transaction envelope before decoding.");
+      return;
+    }
+    const controller = new AbortController();
+    active.current = controller;
+    setLoading(true);
+    try {
+      const response = await fetch("/api/stellar/decode", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ xdr: input, network: "TESTNET" }),
+        signal: controller.signal,
+      });
+      const body = await response.json();
+      if (controller.signal.aborted) return;
+      if (!response.ok)
+        throw new Error(
+          typeof body?.error?.message === "string"
+            ? body.error.message
+            : "The envelope could not be decoded.",
+        );
+      if (
+        !body?.transaction?.hash ||
+        !Array.isArray(body.transaction.operations) ||
+        !Array.isArray(body.warnings)
+      )
+        throw new Error("The decoder returned an invalid response. Try again.");
+      setResult(body);
+    } catch (failure) {
+      if (!controller.signal.aborted)
+        setError(
+          failure instanceof Error
+            ? failure.message
+            : "The decoding request failed. Try again.",
+        );
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+        active.current = null;
+      }
+    }
+  }
+  async function copy() {
+    if (!result) return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(result, null, 2));
+      setCopyStatus("Decoded JSON copied.");
+    } catch {
+      setCopyStatus(
+        "Copy unavailable. Select the JSON below and copy it manually.",
+      );
+    }
+  }
+  return (
+    <div className="inspector-workspace">
+      <GlassPanel className="inspection-boundary">
+        <Info size={22} aria-hidden="true" />
+        <p>
+          <strong>Structural inspection only.</strong> Decode declared
+          transaction contents without a wallet. Simulation and security
+          analysis arrive in later phases. Decoding is not a safety verdict. No
+          signing or submission is available.
+        </p>
+      </GlassPanel>
+      <form onSubmit={decode} className="inspector-form" aria-busy={loading}>
+        <div className="inspector-form-heading">
+          <label htmlFor="envelope-xdr">Transaction envelope XDR</label>
+          <span className="network-label">Testnet context</span>
+        </div>
+        <p id="xdr-help">
+          Paste Base64 XDR, including line breaks if needed. The selected
+          network determines hashing; unsigned XDR does not prove a network.
+          Input is processed for this request and is not intentionally logged or
+          stored by XORN.
+        </p>
+        <textarea
+          id="envelope-xdr"
+          name="xdr"
+          value={input}
+          onChange={(event) => {
+            invalidate();
+            setInput(event.target.value);
+          }}
+          rows={8}
+          spellCheck={false}
+          autoComplete="off"
+          maxLength={91480}
+          aria-describedby={error ? "xdr-help xdr-error" : "xdr-help"}
+          aria-invalid={Boolean(error)}
+          placeholder="Paste a Base64 transaction envelope"
+        />
+        {error && (
+          <p id="xdr-error" className="inspector-error" role="alert">
+            {error}
+          </p>
+        )}
+        <div className="inspector-actions">
+          <button type="submit" disabled={loading}>
+            <ScanLine size={17} aria-hidden="true" />
+            {loading ? "Decoding…" : "Decode Transaction"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              invalidate();
+              setInput("");
+            }}
+            disabled={!input && !result && !loading}
+          >
+            Clear input
+          </button>
+          <span role="status">
+            {loading
+              ? "Decoding transaction structure…"
+              : result
+                ? "Structure decoded. Security analysis has not run."
+                : ""}
+          </span>
+        </div>
+      </form>
+      {result && (
+        <section className="inspection-result" aria-labelledby="decoded-title">
+          <div className="inspector-result-heading">
+            <h2 id="decoded-title">Decoded transaction</h2>
+            <button type="button" onClick={copy}>
+              <Copy size={16} aria-hidden="true" />
+              Copy decoded JSON
+            </button>
+          </div>
+          <p role="status">{copyStatus}</p>
+          <dl className="transaction-summary">
+            <div>
+              <dt>Source account</dt>
+              <dd>{result.transaction.sourceAccount}</dd>
+            </div>
+            <div>
+              <dt>Sequence</dt>
+              <dd>{result.transaction.sequence}</dd>
+            </div>
+            <div>
+              <dt>Fee (total bid)</dt>
+              <dd>
+                {result.transaction.feeXlm} XLM · {result.transaction.fee}{" "}
+                stroops
+              </dd>
+            </div>
+            <div>
+              <dt>Network context</dt>
+              <dd>{result.transaction.network} · supplied by caller</dd>
+            </div>
+            <div>
+              <dt>Transaction hash</dt>
+              <dd>{result.transaction.hash}</dd>
+            </div>
+            <div>
+              <dt>Envelope signatures</dt>
+              <dd>
+                {result.transaction.signatures.count} present · not verified
+              </dd>
+            </div>
+          </dl>
+          <h3>Operations ({result.transaction.operationCount})</h3>
+          <ol className="inspection-operations">
+            {result.transaction.operations.map((operation) => (
+              <li key={operation.index}>
+                <strong>
+                  {operation.index + 1}. {operation.operationType}
+                </strong>
+                <p>
+                  Source:{" "}
+                  {operation.sourceAccount ??
+                    `${result.transaction.sourceAccount} (transaction source)`}
+                </p>
+                {operation.kind === "PAYMENT" && (
+                  <>
+                    <p>Recipient: {operation.destination}</p>
+                    <p>
+                      Declared amount: {operation.amount} base units ·{" "}
+                      {operation.asset.kind === "NATIVE"
+                        ? "XLM (7 decimals)"
+                        : operation.asset.kind === "CLASSIC"
+                          ? `${operation.asset.code} · issuer ${operation.asset.issuer}`
+                          : operation.asset.contractId}
+                    </p>
+                  </>
+                )}
+                {operation.kind === "CONTRACT_INVOCATION" && (
+                  <>
+                    <p>Contract: {operation.contractId}</p>
+                    <p>Function: {operation.functionName}</p>
+                  </>
+                )}
+                {operation.kind === "UNSUPPORTED" && (
+                  <p className="inspector-warning">
+                    Unsupported operation: {operation.reason}
+                  </p>
+                )}
+                {operation.kind === "INVOKE_HOST_FUNCTION" && (
+                  <p className="inspector-warning">
+                    Host function retained; its semantics are unsupported.
+                  </p>
+                )}
+                <details>
+                  <summary>Operation details and raw XDR</summary>
+                  <pre>{JSON.stringify(operation, null, 2)}</pre>
+                </details>
+              </li>
+            ))}
+          </ol>
+          <div className="inspection-warnings">
+            <h3>Coverage and limits</h3>
+            <p>
+              {result.coverage.supportedOperations} supported ·{" "}
+              {result.coverage.unsupportedOperations} unsupported. Simulation:
+              not run. Security analysis: not run.
+            </p>
+            {result.coverage.unsupportedValues > 0 && (
+              <p>
+                {result.coverage.unsupportedValues} Soroban argument value(s)
+                uninterpreted. Raw evidence is retained.
+              </p>
+            )}
+            <ul>
+              {result.warnings.map((warning) => (
+                <li key={warning}>{warning}</li>
+              ))}
+            </ul>
+          </div>
+          <details>
+            <summary>Complete decoded JSON</summary>
+            <pre tabIndex={0}>{JSON.stringify(result, null, 2)}</pre>
+          </details>
+        </section>
+      )}
+    </div>
+  );
+}
