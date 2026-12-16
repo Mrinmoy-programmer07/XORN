@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - Phase 5 asset movement and authorization intelligence
+
+- Added deterministic movement, requested authorization, diagnostics and coverage analyzers with versioned transaction intelligence reports; no intent policy, risk scores or verdicts.
+- Verified native SAC transfer events against emitter/metadata and current event layout; corroborated native before/after balances without duplicate counting. Kept exact gross inflow/outflow separate from signed net; incomplete complete-effect totals remain unknown.
+- Added bounded source/address/V2 authorization scope trees, explicitly unsupported delegate/creation semantics, requested-mode provenance and verified token transfer action recognition. Allowance state and extra token/movement types remain unsupported.
+- Added shared evidence provenance, original/prepared binding including exact fees/resources/auth changes, strict intelligence API using one trusted simulation and report-aware client invalidation.
+- Extended Transactions/Inspector with exact supported effects, summaries, expandable scopes, diagnostics, coverage and raw evidence; retained wallet-free inspection and existing liquid glass. No new dependencies or graph library.
+- Passed 327 offline tests in 24 files and 6 live Testnet tests in 3 files without skips; production intelligence success/failure and raw simulation compatibility verified. Connected wallet and populated visual review checks remain pending (finish-review disposition: recapture); complete verification assessment recorded in IMPLEMENTATION.md.
+- Added asset movement, authorization and transaction intelligence documentation and aligned current product/security/architecture scope. No signing, submission, deployment, funding or Phase6.
+
 ## Unreleased - Phase 4 independent technical and security review
 
 - Added bounded wire-response validation through the public SDK HTTP response interceptor before parser defaults can hide missing return/auth evidence, extra results or empty restoration preambles.

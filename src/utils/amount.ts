@@ -64,6 +64,17 @@ export function fromBaseUnits(
 ): string {
   precision(decimals);
   const integer = parseBaseUnits(value, max).toString();
+  return formatDigits(integer, decimals);
+}
+/** Aggregate gross flows may exceed a single protocol amount. Still exact and bounded. */
+export function fromAggregateBaseUnits(
+  value: string,
+  decimals: number,
+): string {
+  precision(decimals);
+  return formatDigits(baseUnitAmountSchema.parse(value), decimals);
+}
+function formatDigits(integer: string, decimals: number) {
   if (!decimals) return integer;
   const padded = integer.padStart(decimals + 1, "0");
   const fraction = padded.slice(-decimals).replace(/0+$/, "");

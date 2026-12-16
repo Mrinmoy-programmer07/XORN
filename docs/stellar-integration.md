@@ -78,3 +78,5 @@ Run `npm run test:stellar:live` separately for actual read-only Testnet health, 
 Observed on 2026-12-15: actual RPC HEALTHY, Testnet passphrase verified, ledger 6267100, protocolVersion 30, closeTime 1797359153; 1 live test passed and 1 account test skipped because STELLAR_TEST_ACCOUNT was absent. No real funded-account retrieval or live balance normalization is claimed. Full final lint/typecheck/test/build, HTTP and UI results are recorded in IMPLEMENTATION.md.
 
 Phase 4 adds a separate server-only Soroban simulation reader, verified native asset registry, unsigned builder and assembly. Existing read-only wrappers and classic inspection remain intact. See [transaction builder](transaction-builder.md) and [simulation engine](simulation-engine.md) for current support and actual RPC shape/fee/restoration semantics.
+
+Phase 5 retains the read-only foundation and Phase 4 simulation service. See [transaction intelligence](transaction-intelligence.md) for verified native event semantics, bounded authorization analysis, native balance corroboration and actual live evidence.

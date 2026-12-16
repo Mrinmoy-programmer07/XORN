@@ -11,6 +11,7 @@ import { Networks } from "@stellar/stellar-sdk/base";
 import { TransactionForm } from "@/components/transactions/transaction-form";
 import { TransactionInspector } from "@/components/inspector/transaction-inspector";
 import { SimulationResult } from "@/components/transactions/simulation-result";
+import { intelligenceTransport } from "../fixtures/intelligence-transport";
 import { emptySimulation } from "@/core/simulation";
 import { nativeAsset } from "@/core/stellar/assets";
 import { SOURCE, RECIPIENT } from "../fixtures/stellar";
@@ -117,13 +118,15 @@ function mockTransport(
             status: "BUILT",
           },
         });
-      if (url === "/api/simulate") {
+      if (url === "/api/transactions/intelligence") {
         if (options.deferSimulation)
           return new Promise((resolve) => {
             finish = resolve;
           });
         return Response.json(
-          successResult("a".repeat(64), options.freshnessMs),
+          intelligenceTransport(
+            successResult("a".repeat(64), options.freshnessMs),
+          ),
         );
       }
       throw new Error("Offline test: unexpected endpoint");
@@ -217,7 +220,9 @@ describe("real unsigned-workflow interface with explicit offline transport fixtu
     );
     await waitFor(() =>
       expect(
-        x.fetcher.mock.calls.filter((call) => call[0] === "/api/simulate"),
+        x.fetcher.mock.calls.filter(
+          (call) => call[0] === "/api/transactions/intelligence",
+        ),
       ).toHaveLength(1),
     );
     expect(
@@ -227,7 +232,9 @@ describe("real unsigned-workflow interface with explicit offline transport fixtu
       target: { value: "2" },
     });
     await act(async () =>
-      x.finish(Response.json(successResult("a".repeat(64)))),
+      x.finish(
+        Response.json(intelligenceTransport(successResult("a".repeat(64)))),
+      ),
     );
     expect(
       screen.queryByRole("heading", { name: "Simulation results" }),
@@ -316,12 +323,15 @@ describe("real unsigned-workflow interface with explicit offline transport fixtu
             coverage: decoded.coverage,
             simulation: { eligible: true, reason: null },
           })
-        : Response.json(successResult(decoded.hash)),
+        : Response.json(intelligenceTransport(successResult(decoded.hash))),
     );
     render(<TransactionInspector />);
-    fireEvent.change(screen.getByRole("textbox"), {
-      target: { value: "AAAA" },
-    });
+    fireEvent.change(
+      screen.getByRole("textbox", { name: "Transaction envelope XDR" }),
+      {
+        target: { value: "AAAA" },
+      },
+    );
     await userEvent.click(
       screen.getByRole("button", { name: "Decode Transaction" }),
     );

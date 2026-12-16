@@ -46,7 +46,10 @@ describe("functional structural inspector", () => {
     );
     expect(screen.getByRole("alert")).toHaveTextContent("Paste a Base64");
     expect(fetcher).not.toHaveBeenCalled();
-    await user.type(screen.getByRole("textbox"), "AAAA");
+    await user.type(
+      screen.getByRole("textbox", { name: "Transaction envelope XDR" }),
+      "AAAA",
+    );
     await user.click(
       screen.getByRole("button", { name: "Decode Transaction" }),
     );
@@ -69,7 +72,9 @@ describe("functional structural inspector", () => {
     await user.click(screen.getByRole("button", { name: "Copy decoded JSON" }));
     expect(clipboard).toHaveBeenCalledWith(JSON.stringify(result, null, 2));
     await user.click(screen.getByRole("button", { name: "Clear input" }));
-    expect(screen.getByRole("textbox")).toHaveValue("");
+    expect(
+      screen.getByRole("textbox", { name: "Transaction envelope XDR" }),
+    ).toHaveValue("");
     expect(
       screen.queryByRole("heading", { name: "Decoded transaction" }),
     ).not.toBeInTheDocument();
@@ -83,7 +88,10 @@ describe("functional structural inspector", () => {
       ),
     );
     render(<TransactionInspector />);
-    await user.type(screen.getByRole("textbox"), "AAAA");
+    await user.type(
+      screen.getByRole("textbox", { name: "Transaction envelope XDR" }),
+      "AAAA",
+    );
     await user.click(
       screen.getByRole("button", { name: "Decode Transaction" }),
     );
@@ -103,9 +111,12 @@ describe("functional structural inspector", () => {
     );
     const user = userEvent.setup();
     render(<TransactionInspector />);
-    fireEvent.change(screen.getByRole("textbox"), {
-      target: { value: "AAAA" },
-    });
+    fireEvent.change(
+      screen.getByRole("textbox", { name: "Transaction envelope XDR" }),
+      {
+        target: { value: "AAAA" },
+      },
+    );
     await user.click(
       screen.getByRole("button", { name: "Decode Transaction" }),
     );

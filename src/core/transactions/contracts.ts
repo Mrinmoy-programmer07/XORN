@@ -1,37 +1,14 @@
 import { z } from "zod";
+import { supportedAssetSchema as assetSchema } from "@/core/stellar/asset-model";
 import { intentSnapshotSchema } from "./intent";
 import { transferInputSchema } from "./input";
 export const buildInputSchema = z.strictObject({
   input: transferInputSchema,
   intent: intentSnapshotSchema,
 });
-import {
-  NATIVE_ASSET_ID,
-  nativeContractId,
-  publicAccountSchema,
-} from "./input";
-export const supportedAssetSchema = z.object({
-  id: z.literal(NATIVE_ASSET_ID),
-  network: z.literal("TESTNET"),
-  name: z.string().max(200),
-  symbol: z.literal("XLM"),
-  assetType: z.literal("STELLAR_ASSET_CONTRACT"),
+import { nativeContractId, publicAccountSchema } from "./input";
+export const supportedAssetSchema = assetSchema.extend({
   contractId: z.string().refine((value) => value === nativeContractId()),
-  issuer: z.null(),
-  decimals: z.literal(7),
-  verification: z.enum(["VERIFIED", "UNAVAILABLE"]),
-  support: z.enum(["SUPPORTED", "UNAVAILABLE"]),
-  metadataSource: z.string().max(500),
-  ledger: z.number().int().positive().nullable(),
-  verifiedAt: z.iso.datetime().nullable(),
-  rawMetadata: z
-    .object({
-      name: z.literal("native"),
-      symbol: z.literal("native"),
-      decimal: z.literal(7),
-    })
-    .nullable(),
-  reason: z.string().max(1000).nullable(),
 });
 const hash = z.string().regex(/^[a-f0-9]{64}$/),
   integer = z

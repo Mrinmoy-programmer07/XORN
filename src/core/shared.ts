@@ -17,10 +17,11 @@ export const identifierSchema = z.string().trim().min(1).max(128);
 export const stellarNetworkSchema = z.literal("TESTNET");
 export type StellarNetwork = z.infer<typeof stellarNetworkSchema>;
 
-export interface EvidenceReference {
-  id: string;
-  source: "TRANSACTION" | "SIMULATION" | "USER_INTENT" | "POLICY";
-  /** Location within a normalized evidence document, not an SDK response contract. */
-  path: string;
-  description: string;
-}
+/** Common evidence identity; analysis extends this rather than duplicating it. */
+export const evidenceReferenceSchema = z.object({
+  id: z.string().min(1).max(200),
+  source: z.enum(["TRANSACTION", "SIMULATION", "USER_INTENT", "POLICY"]),
+  path: z.string().min(1).max(1000),
+  description: z.string().max(1000),
+});
+export type EvidenceReference = z.infer<typeof evidenceReferenceSchema>;

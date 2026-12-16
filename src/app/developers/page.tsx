@@ -26,7 +26,9 @@ export default function DevelopersPage() {
         decoding APIs. See{" "}
         <a href="/docs#stellar">Stellar integration documentation</a> for the
         request format and limits. Phase 4 adds bounded build, native asset and
-        wallet-free simulation APIs. No security findings are generated.
+        wallet-free simulation APIs. Phase 5 adds the bounded transaction
+        intelligence endpoint; intent policy and verdict APIs remain future
+        work.
       </p>
     </DevelopmentState>
   );

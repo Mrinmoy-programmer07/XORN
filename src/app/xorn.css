@@ -2039,3 +2039,125 @@ h3 {
     grid-template-columns: 1fr;
   }
 }
+
+.intelligence-panel {
+  margin-block: 44px;
+  padding-block: 32px;
+  border-block: 1px solid #daf6d438;
+  overflow-wrap: anywhere;
+}
+.intelligence-panel > section {
+  margin-block: 36px;
+}
+.intelligence-panel h2 {
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  letter-spacing: -0.025em;
+}
+.intelligence-panel h3 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.analysis-mono {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+}
+.analysis-confidence {
+  color: #b4eee6;
+  font-size: 0.75rem;
+}
+.analysis-transfer-label {
+  display: block;
+  color: #b9cdbd;
+  margin-block: 8px;
+}
+.analysis-table-scroll {
+  overflow-x: auto;
+  border: 1px solid #bdd7bf38;
+  border-radius: 12px;
+}
+.analysis-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.analysis-table-scroll caption {
+  text-align: left;
+  padding: 18px;
+  color: #b9cdbd;
+}
+.analysis-table-scroll th,
+.analysis-table-scroll td {
+  min-width: 180px;
+  padding: 18px;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid #bdd7bf38;
+}
+.analysis-table-scroll th {
+  color: #d6e8ce;
+}
+.analysis-table-scroll td p {
+  font-size: 0.8125rem;
+}
+.analysis-asset-summary {
+  padding-block: 12px;
+}
+.authorization-root,
+.authorization-children {
+  list-style: none;
+  padding-left: 0;
+}
+.authorization-children {
+  padding-left: 20px;
+  border-left: 1px solid #a5f5e938;
+}
+.authorization-trees > section {
+  padding: 22px;
+  border: 1px solid #bdd7bf38;
+  border-radius: 16px;
+  margin-block: 18px;
+  background: #12201780;
+}
+.analysis-coverage {
+  margin: 0;
+}
+.analysis-coverage > div {
+  border-top: 1px solid #bdd7bf38;
+  padding-block: 18px;
+}
+.analysis-coverage dt {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.analysis-coverage dd {
+  margin: 10px 0 0;
+  color: #c8d9cb;
+  line-height: 1.7;
+}
+.reviewed-account-input {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 13px 16px;
+  background: #08130edb;
+  border: 1px solid #bdd7bf55;
+  border-radius: 12px;
+  color: #f4f7f0;
+  font: inherit;
+}
+@media (max-width: 680px) {
+  .authorization-trees > section {
+    padding: 16px;
+  }
+  .authorization-children {
+    padding-left: 12px;
+  }
+}

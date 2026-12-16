@@ -60,3 +60,9 @@ Default `npm run test` is offline with explicitly synthetic SDK-built or UI tran
 Run `npm run test:stellar:live` separately. Asset/network checks run read-only; set public `STELLAR_TEST_ACCOUNT` and `STELLAR_TEST_RECIPIENT` to controlled funded Testnet G-accounts to enable unsigned construction, one-base-unit real simulation/preparation and a maximum-int64 outflow expected-failure scenario. Without both, that case is skipped. The script never funds, creates, deploys, signs or submits. Fund/unlock wallets yourself using official tools; never provide credentials.
 
 Actual implementation verification observed a successful simulation and unsigned assembly, plus `HostError: Error(Contract, #10)` for the controlled oversized-outflow case. Earlier, the supplied recipient was absent and the one-base-unit simulation returned `HostError: Error(Contract, #14)`; no account was created by XORN. After the recipient became available, success passed. See IMPLEMENTATION.md for exact command outcomes, ledger/time, estimates, failed-attempt recovery and remaining manual browser limits. Phase5 analyzers and security verdicts have not started.
+
+## Phase 5 additive evidence context
+
+The canonical result retains `simulationId` (attempt UUID), `authorizationMode` (requested RECORD for the real adapter, UNKNOWN when not established) and `verifiedAsset` (metadata already verified for this call). Older shaped responses default these additive fields to null/UNKNOWN. Missing registry proof cannot establish asset identity. No second normalizer exists.
+
+The integrated UI calls `/api/transactions/intelligence`, which invokes this service once and analyzes its result. `/api/simulate` still does not run analyzers. Its raw `analysis.*:NOT_RUN` fields describe that service; the separate bound report describes Phase 5 analysis. Both contexts must agree before rendering. See [transaction intelligence](transaction-intelligence.md).

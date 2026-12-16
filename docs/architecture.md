@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-Phases 1 and 1.1 implement the Next.js workspace shell, seven page destinations, a legacy scanner redirect, application-only health API, configuration validation and framework-independent domain contracts. The persistent desktop sidebar and shared header preserve the animated overview and honest development states. Phase 2 adds structural decoding and read-only Testnet services; Phase 3 adds Varial public sessions; Phase 4 adds unsigned native SAC construction, independent intent, real simulation and unsigned preparation. No security analysis or execution service exists. See [Stellar integration](stellar-integration.md) for current contracts, methods and limits. Dashed relationships and every node marked **planned** below represent future work, not a working pipeline.
+Phases 1 and 1.1 implement the Next.js workspace shell, seven page destinations, a legacy scanner redirect, application-only health API, configuration validation and framework-independent domain contracts. The persistent desktop sidebar and shared header preserve the animated overview and honest development states. Phase 2 adds structural decoding and read-only Testnet services; Phase 3 adds Varial public sessions; Phase 4 adds unsigned native SAC construction, independent intent, real simulation and unsigned preparation. Phase 5 adds independent movement, authorization, diagnostics and coverage analyzers. No intent/policy verdict or execution service exists. See [Stellar integration](stellar-integration.md) for current contracts, methods and limits. Dashed relationships and every node marked **planned** below represent future work, not a working pipeline.
 
 ```mermaid
 flowchart TD
@@ -33,6 +33,13 @@ flowchart TD
   builder --> rpc
   ui --> simulationApi
   simulationApi --> simulation
+  intelligenceApi[POST /api/transactions/intelligence - implemented]
+  intelligence[Transaction intelligence orchestration - implemented]
+  ui --> intelligenceApi
+  intelligenceApi --> intelligence
+  intelligence --> simulation
+  intelligence --> assets
+  intelligence --> auth
   simulation --> rpc
   decodeApi[POST /api/stellar/decode - implemented]
   chainHealth[GET /api/stellar/health - implemented]
@@ -75,7 +82,7 @@ flowchart TD
 | Decoder / Testnet transport   | Bound and normalize verified SDK inputs and responses                          | Implemented, Phase 2                                                              |
 | Wallet adapter                | Official Varial SDK, public session, network validation, rejection and changes | Implemented, Phase 3                                                              |
 | Builder / simulation          | Construct unsigned token transfer; prepare and obtain ledger-bound evidence    | Implemented, Phase 4                                                              |
-| Analyzers                     | Normalize movements, requested authorizations and diagnostics with coverage    | Planned, Phase 5                                                                  |
+| Analyzers                     | Normalize movements, requested authorizations and diagnostics with coverage    | Implemented, Phase 5                                                              |
 | Intent / policy / report      | Compare independent intent, apply rules and preserve uncertainty               | Planned, Phase 6                                                                  |
 | Backend orchestration         | Validated bounded requests, injected services and serialization                | Planned, Phase 7                                                                  |
 | Desktop execution coordinator | Review binding, approval, signing verification, submission and confirmation    | Planned, Phase 8                                                                  |
@@ -160,3 +167,11 @@ Portable transaction input/intent/draft and simulation result contracts live in 
 The builder captures and freezes declared form intent before retrieving the current source sequence. The simulator separately validates supported unsigned structure, verifies asset and RPC identity, classifies the SDK response and preserves raw evidence. Assembly creates a distinct unsigned payload/hash with explicit changes and a quoted resource fee; no approval is produced. Legacy and protocol-23+ restoration requirements withhold preparation. Detailed flows: transaction-builder.md and simulation-engine.md.
 
 Transactions and Inspector share useSimulation and the same result component. Wallet-bound form state is remounted on identity/network/disconnection changes; edits abort and clear old intent/drafts/evidence. Inspector depends only on XDR/explicit Testnet context. Simulation freshness is sixty seconds or earlier transaction expiry. Prepared XDR is read-only and any pasted replacement is a new Inspector input. Future analyzers/signing gates must independently validate payloads and freshness.
+
+## Phase 5 intelligence boundary
+
+`src/core/analysis.ts` owns versioned runtime report contracts, extending the shared evidence reference. Pure analyzers consume one normalized simulation and trusted verified metadata. `analysis/service.ts` alone obtains a fresh Phase 4 simulation; the endpoint never accepts client-supplied evidence. Canonical supported-asset schema moved to `src/core/stellar/asset-model.ts`; existing registry/build contracts retain the native-ID check.
+
+The simulation result adds an attempt UUID, explicit requested authorization mode and already-verified native metadata. Read-only wrappers remain unchanged. Native before/after deltas corroborate event aggregates without generating duplicate movements. Prepared binding compares exact bytes except documented fee/resource/auth edits and validates the exact expected fee. This remains original-simulation analysis, not a prepared-payload simulation or signing review.
+
+Transactions and Inspector reuse the existing abort/expiry hook and result component, selecting the intelligence endpoint for one integrated request. The original simulation endpoint remains available. Report/simulation context must match before rendering. Optional reviewed public account changes invalidate the report and do not assert ownership. Wallet identity/network/intent edits reuse existing invalidation. Nested React details need no graph library. See the three Phase 5 analysis documents.

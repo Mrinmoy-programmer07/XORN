@@ -2,12 +2,16 @@
 import type { SimulationResult as Result } from "@/core/simulation";
 import { fromBaseUnits } from "@/utils/amount";
 import { CopyEvidence } from "./copy-evidence";
+import type { TransactionIntelligenceReport } from "@/core/analysis";
+import { IntelligencePanel } from "@/components/analysis/intelligence-panel";
 export function SimulationResult({
   result,
   originalXdr,
+  intelligence,
 }: {
   result: Result;
   originalXdr: string;
+  intelligence?: TransactionIntelligenceReport | null;
 }) {
   return (
     <section className="simulation-result" aria-labelledby="simulation-title">
@@ -134,6 +138,13 @@ export function SimulationResult({
           ? "Prepared unsigned transaction available. It requires future security review before any signing."
           : "Prepared unsigned transaction unavailable. No signing or submission is enabled."}
       </p>
+      {intelligence && (
+        <IntelligencePanel
+          report={intelligence}
+          simulation={result}
+          originalXdr={originalXdr}
+        />
+      )}
       <CopyEvidence label="Copy unsigned XDR" value={originalXdr} />
       {result.prepared && (
         <CopyEvidence

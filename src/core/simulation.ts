@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { supportedAssetSchema } from "@/core/stellar/asset-model";
 export const simulationStatuses = [
   "SUCCESS",
   "FAILED",
@@ -15,14 +16,14 @@ const integer = z
     (value) => /^[0-9]{1,19}$/.test(value) && BigInt(value) <= (1n << 63n) - 1n,
   );
 const raw = z.string().max(90000);
-const scValue = z.object({
+export const scValueSchema = z.object({
   type: z.string().max(80),
   supported: z.boolean(),
   value: z.unknown(),
   rawXdr: raw.optional(),
 });
 const evidence = z.object({
-  returnValue: scValue.nullable(),
+  returnValue: scValueSchema.nullable(),
   transactionData: raw.nullable(),
   authorizations: z
     .array(
@@ -41,8 +42,8 @@ const evidence = z.object({
         type: z.string(),
         contractId: z.string().nullable(),
         inSuccessfulContractCall: z.boolean(),
-        topics: z.array(scValue).max(16),
-        data: scValue,
+        topics: z.array(scValueSchema).max(16),
+        data: scValueSchema,
         rawXdr: raw,
         trust: z.literal("UNTRUSTED"),
       }),
@@ -82,6 +83,11 @@ const prepared = z.object({
 });
 export const simulationResultSchema = z
   .object({
+    simulationId: z.uuid().nullable().default(null),
+    authorizationMode: z
+      .enum(["RECORD", "ENFORCE", "UNKNOWN"])
+      .default("UNKNOWN"),
+    verifiedAsset: supportedAssetSchema.nullable().default(null),
     transaction: z
       .object({
         sourceAccount: z.string(),
@@ -202,7 +208,7 @@ export const simulationResultSchema = z
 export type SimulationResult = z.infer<typeof simulationResultSchema>;
 export const SIMULATION_LIMITATIONS = [
   "Simulation predicts behavior at the returned ledger; it does not commit changes or guarantee future execution.",
-  "Full security, independently declared intent comparison and asset movement analysis have not run.",
+  "The raw simulation service does not run analyzers. Supported movement and authorization analysis, when requested, appears separately in its bound intelligence report; security policy and intent comparison have not run.",
   "Requested authorizations are not granted permissions or complete execution traces. Contract events are untrusted evidence.",
   "Missing ledger changes or diagnostics do not prove that no changes or failures occur.",
   "Fees are estimates, not a promise of the final fee charged. Prepared unsigned transactions require future security review.",
@@ -213,6 +219,9 @@ export function emptySimulation(
   now = new Date(),
 ): SimulationResult {
   return {
+    simulationId: crypto.randomUUID(),
+    authorizationMode: "UNKNOWN",
+    verifiedAsset: null,
     transaction: null,
     status,
     network: "TESTNET",

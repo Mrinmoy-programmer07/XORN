@@ -59,3 +59,5 @@ For real desktop verification:
 8. Navigate between Transactions and Inspector; public wallet state remains global and the Inspector works disconnected. No signing, submission or transaction construction request should occur.
 
 Real extension testing is pending until the user completes any required unlock/permission prompts; no mocked result is reported as extension proof.
+
+Phase 5 adds intelligence after the existing unsigned workflow using the same provider and identity/network invalidation. No additional wallet permission or signing method is introduced. Inspector public reviewed-account inputs are context, not ownership claims.

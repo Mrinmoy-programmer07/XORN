@@ -40,7 +40,8 @@ export default function DocumentationPage() {
             The <Link href="/inspector">Transaction Inspector</Link> now decodes
             Base64 envelopes without a wallet. Phase 4 adds unsigned native XLM
             SAC transfers, independent intent capture and real Testnet
-            simulation/preparation. Movement and authorization analysis, intent
+            simulation/preparation. Phase 5 adds supported movement,
+            authorization, diagnostic and coverage intelligence. Intent policy
             verification, demonstration contracts and the SDK remain planned.
             The <Link href="/playground">playground</Link> shows a development
             state. Secure transactions now connects Varial and displays
@@ -53,9 +54,10 @@ export default function DocumentationPage() {
           <h2>Independent engines. Shared evidence.</h2>
           <p>
             The planned pipeline separates transaction decoding, simulation,
-            asset and authorization analysis, intent verification, policy
-            evaluation, and report generation. Core logic will remain
-            independent of React and API handlers so a future SDK can reuse it.
+            supported asset and authorization intelligence, future intent
+            verification, policy evaluation, and report generation. Core logic
+            will remain independent of React and API handlers so a future SDK
+            can reuse it.
           </p>
           <p>
             The repository’s <code>IMPLEMENTATION.md</code> tracks Phase 1.1 and
@@ -94,6 +96,9 @@ export default function DocumentationPage() {
             balance calculations are not implemented.
           </p>
           <p>
+            <code>POST /api/transactions/intelligence</code> obtains one trusted
+            simulation and a bound evidence report, with an optional reviewed
+            public account. No final verdict is generated.
             <code>GET /api/stellar/assets</code> verifies the SDK-derived native
             SAC and on-chain metadata. <code>POST /api/transactions/build</code>{" "}
             accepts independently declared form intent and builds an unsigned

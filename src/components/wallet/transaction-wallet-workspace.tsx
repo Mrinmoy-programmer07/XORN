@@ -71,8 +71,9 @@ export function TransactionWalletWorkspace() {
         <h2>Simulation before security review</h2>
         <p>
           Unsigned native XLM transfers and real Testnet simulation are
-          available. Full security, movement and intent verification remain
-          future work. XORN cannot sign or submit transactions.
+          available. Supported movement and authorization intelligence follows
+          simulation. Security policy and intent comparison remain future work.
+          XORN cannot sign or submit transactions.
         </p>
         <p>The Transaction Inspector remains available without a wallet.</p>
       </section>

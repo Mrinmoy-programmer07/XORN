@@ -7,6 +7,20 @@ related_targets: ["src/components/wallet", "src/components/layout/site-header.ts
 
 # Phase 3 public wallet connection
 
+## Phase 5 direction contract (current extension)
+
+THESIS: Make supported predicted effects and requested authorization scopes readable, with every conclusion linked to evidence and coverage.
+
+OWN-WORLD: Preserve black-green liquid glass, lime actions, cyan informational labels, Geist and monospace identifiers. No purple, emojis, imagery or redesign.
+
+STORY: Build or decode, run one simulation/intelligence request, read exact transfer totals and coverage, expand authorization scopes and supporting raw evidence. Never imply a verdict or ownership of a reviewed public account.
+
+FIRST VIEWPORT: Keep the incumbent navigation and form. Intelligence follows real simulation results; transfer rows precede exact aggregates, bounded nested details, diagnostics and evidence. Mobile wraps identifiers and scrolls tables within their region. Signature interaction: expanding a scope leads directly to its evidence; no new continuous motion.
+
+FORM: seed: none (pinned). The user's Phase 5 specification explicitly names these sections, a simple nested tree and preservation of the existing desktop-first interface. Ordinary code-led Operate extension; no visual system change.
+
+FINISH: unreviewed and undocumented is unfinished; finish review and documentation comparison are required, preserving the incumbent design files.
+
 ## Phase 4 direction contract (current extension)
 
 THESIS: Declare the intended transfer before building; show real simulation evidence separately from security review.

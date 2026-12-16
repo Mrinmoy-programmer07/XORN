@@ -38,7 +38,7 @@ export async function simulateUnsigned(
     );
     result.originalHash = validated.decoded.hash;
     result.expiresAt = validated.expiresAt;
-    await verifyNativeAsset(config, reader);
+    const verifiedAsset = await verifyNativeAsset(config, reader);
     // Identity is rechecked immediately before simulation, independently of the registry read.
     await createStellarClient(config, reader).getNetwork();
     const parsed = normalizeSimulation(
@@ -50,6 +50,9 @@ export async function simulateUnsigned(
     );
     result = {
       ...parsed.result,
+      simulationId: result.simulationId,
+      authorizationMode: reader.authorizationMode ?? "UNKNOWN",
+      verifiedAsset,
       originalHash: validated.decoded.hash,
       expiresAt: validated.expiresAt,
     };
@@ -107,6 +110,7 @@ export async function simulateUnsigned(
     ].includes(safe.code);
     return {
       ...emptySimulation(unsupported ? "UNSUPPORTED" : "UNAVAILABLE", clock()),
+      simulationId: result.simulationId,
       originalHash: result.originalHash,
       expiresAt: result.expiresAt,
       error: {

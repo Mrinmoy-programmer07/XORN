@@ -14,7 +14,11 @@ interface DecodeResponse {
   simulation?: { eligible: boolean; reason: string | null };
 }
 export function TransactionInspector() {
-  const simulation = useSimulation();
+  const [reviewedAccount, setReviewedAccount] = useState("");
+  const simulation = useSimulation({
+    intelligence: true,
+    reviewedAccount: reviewedAccount || undefined,
+  });
   const [input, setInput] = useState("");
   const [result, setResult] = useState<DecodeResponse | null>(null);
   const [loading, setLoading] = useState(false);
@@ -95,9 +99,10 @@ export function TransactionInspector() {
         <p>
           <strong>Structural inspection only.</strong> Decode declared
           transaction contents without a wallet. Supported unsigned native XLM
-          SAC transfers can also be simulated on Testnet. Full security analysis
-          remains future work. Decoding is not a safety verdict. No signing or
-          submission is available.
+          SAC transfers can also be simulated on Testnet. Supported movement and
+          authorization evidence follows simulation. Security policy and intent
+          comparison remain future work. Decoding is not a safety verdict. No
+          signing or submission is available.
         </p>
       </GlassPanel>
       <form onSubmit={decode} className="inspector-form" aria-busy={loading}>
@@ -132,6 +137,26 @@ export function TransactionInspector() {
             {error}
           </p>
         )}
+        <label htmlFor="reviewed-account">
+          Reviewed public account (optional)
+        </label>
+        <input
+          id="reviewed-account"
+          className="reviewed-account-input"
+          value={reviewedAccount}
+          maxLength={56}
+          autoComplete="off"
+          spellCheck={false}
+          onChange={(event) => {
+            simulation.invalidate();
+            setReviewedAccount(event.target.value);
+          }}
+          aria-describedby="reviewed-account-help"
+        />
+        <p id="reviewed-account-help">
+          Defaults to the transaction source. A supplied public account does not
+          establish ownership.
+        </p>
         <div className="inspector-actions">
           <button type="submit" disabled={loading || simulation.loading}>
             <ScanLine size={17} aria-hidden="true" />
@@ -177,7 +202,11 @@ export function TransactionInspector() {
         </p>
       )}
       {simulation.result && (
-        <SimulationResult result={simulation.result} originalXdr={input} />
+        <SimulationResult
+          result={simulation.result}
+          intelligence={simulation.report}
+          originalXdr={input}
+        />
       )}
       {result && (
         <section className="inspection-result" aria-labelledby="decoded-title">

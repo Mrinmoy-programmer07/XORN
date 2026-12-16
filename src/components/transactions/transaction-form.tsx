@@ -28,7 +28,7 @@ export function TransactionForm() {
 }
 function TransferForm() {
   const { state, refresh, getSnapshot } = useWallet();
-  const simulation = useSimulation();
+  const simulation = useSimulation({ intelligence: true });
   const [recipient, setRecipient] = useState(""),
     [amount, setAmount] = useState(""),
     [fee, setFee] = useState(""),
@@ -419,6 +419,7 @@ function TransferForm() {
       {simulation.result && draft && (
         <SimulationResult
           result={simulation.result}
+          intelligence={simulation.report}
           originalXdr={draft.unsignedXdr}
         />
       )}

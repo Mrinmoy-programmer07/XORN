@@ -8,6 +8,7 @@ import { BlockchainError } from "./errors";
 import { z } from "zod";
 import { validateRawSimulation } from "@/core/simulation/response";
 export interface SorobanReader extends RpcReader {
+  authorizationMode?: "RECORD" | "UNKNOWN";
   getLedgerEntries(...keys: xdr.LedgerKey[]): Promise<unknown>;
   simulateTransaction(transaction: Transaction): Promise<unknown>;
 }
@@ -52,6 +53,7 @@ export function createSorobanReader(config: StellarConfig): SorobanReader {
     return response;
   });
   return {
+    authorizationMode: "RECORD",
     getNetwork: () => server.getNetwork(),
     getAccount: (address) => server.getAccount(address),
     getHealth: () => server.getHealth(),

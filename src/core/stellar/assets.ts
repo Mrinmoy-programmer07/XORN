@@ -16,23 +16,8 @@ import {
 } from "./soroban";
 import { BlockchainError } from "./errors";
 import { checkXdrResources } from "./resource-limits";
-export interface SupportedAsset {
-  id: string;
-  network: "TESTNET";
-  name: string;
-  symbol: string;
-  assetType: "STELLAR_ASSET_CONTRACT";
-  contractId: string;
-  issuer: null;
-  decimals: 7;
-  verification: "VERIFIED" | "UNAVAILABLE";
-  support: "SUPPORTED" | "UNAVAILABLE";
-  metadataSource: string;
-  ledger: number | null;
-  verifiedAt: string | null;
-  rawMetadata: { name: string; symbol: string; decimal: number } | null;
-  reason: string | null;
-}
+import type { SupportedAsset } from "./asset-model";
+export type { SupportedAsset } from "./asset-model";
 export function nativeAsset(): SupportedAsset {
   return {
     id: NATIVE_ASSET_ID,
