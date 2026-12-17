@@ -162,7 +162,7 @@ describe("real unsigned-workflow interface with explicit offline transport fixtu
       screen.getByRole("region", { name: "Independent transaction intent" }),
     ).toBeVisible();
     expect(
-      screen.getByText(/Full security and intent verification/),
+      screen.getByText(/Security review has not run for this result/),
     ).toBeVisible();
     expect(
       screen.queryByRole("button", { name: /^send|^sign|^submit/i }),

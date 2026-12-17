@@ -9,7 +9,8 @@ export function IntentSummary({ intent }: { intent: IntentSnapshot }) {
       <h3>Your declared intent</h3>
       <p>
         Recorded from your form before construction. This declaration is
-        independent of the resulting XDR; comparison is not implemented yet.
+        independent of the resulting XDR; use Simulate and Verify for a separate
+        evidence-based comparison.
       </p>
       <dl className="transaction-summary">
         <div>
@@ -39,7 +40,7 @@ export function IntentSummary({ intent }: { intent: IntentSnapshot }) {
         </div>
         {intent.maximumFee && (
           <div>
-            <dt>Declared fee limit (not evaluated)</dt>
+            <dt>Declared fee limit (evaluated by separate security review)</dt>
             <dd>{intent.maximumFee} stroops</dd>
           </div>
         )}

@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { useWallet } from "@/providers/wallet-provider";
+import { useSecurityAnalysis } from "@/hooks/use-security-analysis";
+import { SecurityReportPanel } from "@/components/security/security-report";
 import { useSimulation } from "@/hooks/use-simulation";
 import { captureIntent, type IntentSnapshot } from "@/core/transactions/intent";
 import {
@@ -29,6 +31,7 @@ export function TransactionForm() {
 function TransferForm() {
   const { state, refresh, getSnapshot } = useWallet();
   const simulation = useSimulation({ intelligence: true });
+  const security = useSecurityAnalysis();
   const [recipient, setRecipient] = useState(""),
     [amount, setAmount] = useState(""),
     [fee, setFee] = useState(""),
@@ -86,6 +89,7 @@ function TransferForm() {
     [],
   );
   const invalidateSimulation = simulation.invalidate;
+  const invalidateSecurity = security.invalidate;
   useEffect(() => {
     if (!draft) return;
     const timer = setTimeout(
@@ -99,11 +103,12 @@ function TransferForm() {
           "TRANSACTION_EXPIRED: Build a new draft with fresh account sequence and bounds.",
         );
         invalidateSimulation();
+        invalidateSecurity();
       },
       Math.max(0, Date.parse(draft.expiresAt) - Date.now()),
     );
     return () => clearTimeout(timer);
-  }, [draft, invalidateSimulation]);
+  }, [draft, invalidateSimulation, invalidateSecurity]);
   function edit() {
     active.current?.abort();
     active.current = null;
@@ -113,6 +118,7 @@ function TransferForm() {
     setError("");
     setDeclared(false);
     invalidateSimulation();
+    invalidateSecurity();
   }
   async function build(event: FormEvent) {
     event.preventDefault();
@@ -165,6 +171,7 @@ function TransferForm() {
     setIntent(snapshot);
     setDraft(null);
     invalidateSimulation();
+    invalidateSecurity();
     const controller = new AbortController();
     active.current = controller;
     setLoading(true);
@@ -337,8 +344,8 @@ function TransferForm() {
           autoComplete="off"
         />
         <p>
-          This is an independent limit for future verification; Phase 4 does not
-          evaluate fee or intent policy rules.
+          This independent cap is required for Simulate and Verify. Construction
+          and raw simulation do not evaluate it.
         </p>
         <label className="intent-confirmation">
           <input
@@ -410,6 +417,88 @@ function TransferForm() {
             <pre tabIndex={0}>{draft.unsignedXdr}</pre>
           </details>
         </section>
+      )}
+      {draft && intent && (
+        <div className="inspector-actions">
+          <button
+            type="button"
+            disabled={loading || simulation.loading || security.loading}
+            onClick={async () => {
+              invalidateSimulation();
+              invalidateSecurity();
+              if (!intent.maximumFee) {
+                setError(
+                  "Declare a maximum fee in stroops and build a new intent before verification.",
+                );
+                return;
+              }
+              const controller = new AbortController();
+              active.current = controller;
+              setLoading(true);
+              try {
+                await refresh();
+                if (controller.signal.aborted || active.current !== controller)
+                  return;
+                const current = getSnapshot();
+                if (
+                  current.status !== "CONNECTED" ||
+                  current.address !== intent.sourceAccount ||
+                  current.networkStatus !== "TESTNET" ||
+                  !current.authorized ||
+                  !current.network?.passphrase
+                ) {
+                  setError(
+                    "Wallet identity or network changed. Build and verify again on Stellar Testnet.",
+                  );
+                  return;
+                }
+                await security.run({
+                  xdr: draft.unsignedXdr,
+                  expectedHash: draft.hash,
+                  intent,
+                  wallet: {
+                    account: current.address,
+                    passphrase: current.network.passphrase,
+                  },
+                });
+              } catch (failure) {
+                if (!controller.signal.aborted)
+                  setError(
+                    failure instanceof Error
+                      ? failure.message
+                      : "Wallet refresh failed.",
+                  );
+              } finally {
+                if (active.current === controller) {
+                  active.current = null;
+                  setLoading(false);
+                }
+              }
+            }}
+          >
+            {security.loading ? "Verifying..." : "Simulate and Verify"}
+          </button>
+          <p>
+            Verification requires an explicit maximum fee. Signing and
+            submission are unavailable.
+          </p>
+        </div>
+      )}
+      {security.error && (
+        <p className="inspector-error" role="alert">
+          {security.error}
+        </p>
+      )}
+      {security.response && draft && (
+        <>
+          <SecurityReportPanel report={security.response.security} />
+          <SimulationResult
+            result={security.response.intelligence.simulation}
+            intelligence={security.response.intelligence.report}
+            originalXdr={draft.unsignedXdr}
+            securityReviewed
+          />
+        </>
       )}
       {simulation.error && (
         <p className="inspector-error" role="alert">

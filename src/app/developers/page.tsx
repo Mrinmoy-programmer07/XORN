@@ -12,9 +12,9 @@ export default function DevelopersPage() {
       description="Shared security logic, designed to travel beyond the interface."
     >
       <p>
-        The developer API and reusable SDK are planned for Phases 7 and 10. No
-        transaction-analysis API, installable XORN SDK or integration keys are
-        available.
+        The bounded security analysis endpoint is available at POST
+        /api/security/analyze. A reusable SDK and broader developer
+        orchestration remain planned; integration keys are not required.
       </p>
       <p>
         The application health endpoint is available now at{" "}
@@ -27,8 +27,9 @@ export default function DevelopersPage() {
         <a href="/docs#stellar">Stellar integration documentation</a> for the
         request format and limits. Phase 4 adds bounded build, native asset and
         wallet-free simulation APIs. Phase 5 adds the bounded transaction
-        intelligence endpoint; intent policy and verdict APIs remain future
-        work.
+        intelligence endpoint. Phase 6 adds deterministic intent/policy rules
+        and bound security reports. Neither endpoint signs or submits
+        transactions.
       </p>
     </DevelopmentState>
   );

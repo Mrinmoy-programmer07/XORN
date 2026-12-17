@@ -4,6 +4,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Copy, ScanLine, Info } from "lucide-react";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import type { DecodedTransaction } from "@/core/transaction";
+import { useSecurityAnalysis } from "@/hooks/use-security-analysis";
+import { SecurityReportPanel } from "@/components/security/security-report";
+import {
+  IndependentIntentFields,
+  useManualIntent,
+} from "@/components/security/independent-intent";
 import { useSimulation } from "@/hooks/use-simulation";
 import { SimulationResult } from "@/components/transactions/simulation-result";
 
@@ -14,6 +20,8 @@ interface DecodeResponse {
   simulation?: { eligible: boolean; reason: string | null };
 }
 export function TransactionInspector() {
+  const security = useSecurityAnalysis();
+  const expectations = useManualIntent(security.invalidate);
   const [reviewedAccount, setReviewedAccount] = useState("");
   const simulation = useSimulation({
     intelligence: true,
@@ -28,6 +36,7 @@ export function TransactionInspector() {
   useEffect(() => () => active.current?.abort(), []);
   function invalidate() {
     simulation.invalidate();
+    security.invalidate();
     active.current?.abort();
     active.current = null;
     setLoading(false);
@@ -100,9 +109,9 @@ export function TransactionInspector() {
           <strong>Structural inspection only.</strong> Decode declared
           transaction contents without a wallet. Supported unsigned native XLM
           SAC transfers can also be simulated on Testnet. Supported movement and
-          authorization evidence follows simulation. Security policy and intent
-          comparison remain future work. Decoding is not a safety verdict. No
-          signing or submission is available.
+          authorization evidence follows simulation. Separate security analysis
+          compares independently entered expectations when supplied. Decoding is
+          not a safety verdict. No signing or submission is available.
         </p>
       </GlassPanel>
       <form onSubmit={decode} className="inspector-form" aria-busy={loading}>
@@ -149,6 +158,7 @@ export function TransactionInspector() {
           spellCheck={false}
           onChange={(event) => {
             simulation.invalidate();
+            security.invalidate();
             setReviewedAccount(event.target.value);
           }}
           aria-describedby="reviewed-account-help"
@@ -167,7 +177,10 @@ export function TransactionInspector() {
             disabled={
               loading || simulation.loading || !result?.simulation?.eligible
             }
-            onClick={() => void simulation.run(input, result?.transaction.hash)}
+            onClick={() => {
+              security.invalidate();
+              void simulation.run(input, result?.transaction.hash);
+            }}
           >
             {simulation.loading ? "Simulating..." : "Simulate Transaction"}
           </button>
@@ -190,6 +203,48 @@ export function TransactionInspector() {
           </span>
         </div>
       </form>
+      <IndependentIntentFields
+        value={expectations.fields}
+        update={expectations.update}
+      />
+      <div className="inspector-actions">
+        <button
+          type="button"
+          disabled={
+            loading || simulation.loading || security.loading || !result
+          }
+          onClick={() => {
+            simulation.invalidate();
+            void security.run({
+              xdr: input,
+              expectedHash: result!.transaction.hash,
+              intent: expectations.snapshot(),
+            });
+          }}
+        >
+          {security.loading
+            ? "Verifying..."
+            : expectations.fields.enabled
+              ? "Simulate and Verify"
+              : "Analyze Security"}
+        </button>
+      </div>
+      {security.error && (
+        <p className="inspector-error" role="alert">
+          {security.error}
+        </p>
+      )}
+      {security.response && (
+        <>
+          <SecurityReportPanel report={security.response.security} />
+          <SimulationResult
+            result={security.response.intelligence.simulation}
+            intelligence={security.response.intelligence.report}
+            originalXdr={input}
+            securityReviewed
+          />
+        </>
+      )}
       <p className="simulation-eligibility">
         {result?.simulation?.eligible
           ? "Unsigned direct native XLM SAC transfer eligible for Testnet simulation. No wallet is required."

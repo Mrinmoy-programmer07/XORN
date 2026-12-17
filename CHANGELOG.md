@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - Phase 6 intent verification and security rules
+
+- Added sixteen independently testable deterministic rules, restrictive server-validated policies, explainable findings, deterministic verdicts and separate fail-closed future signing-review eligibility.
+- Extended independent intent with version/expiration/action metadata and strict security validation, explicit fee caps, immutable copies and canonical SHA-256 consistency fingerprints. Preserved the old unsigned builder contract.
+- Bound reports to original/simulated/prepared artifacts, full simulation identity, intent/policy/version/source/network/time/ledger context. Unkeyed report hashes are not authenticity or execution tokens.
+- Added POST /api/security/analyze using one trusted simulation and a fresh verified ledger; rejects fabricated client evidence and mandatory-rule bypass attempts.
+- Added Transactions Simulate and Verify, wallet-free Inspector observation/independent expectations, labelled security states, expected-versus-observed evidence, findings/rules/blockers/expiry and JSON copy/download. No signing or submission controls.
+- Verified real Testnet matching/outflow/recipient/failure scenarios and modified-transaction binding rejection; observed a genuine connected Varial happy path and browser expiration. Passed 383 offline tests in 27 files, eight live Testnet tests in four files, lint, typecheck, formatting and production build; detailed results are recorded in IMPLEMENTATION.md. Populated visual finish review remains recapture; native control reset during the December 17 continuation and the dependent UI result was not certified. Extension switching/lock/revocation matrix remains manual.
+- Added security engine/rules/intent documentation and aligned current scope. No new dependency, private-key handling, funding, deployment, risk score, AI decisions or Phase 7 functionality.
+
 ## Unreleased - Phase 5 asset movement and authorization intelligence
 
 - Added deterministic movement, requested authorization, diagnostics and coverage analyzers with versioned transaction intelligence reports; no intent policy, risk scores or verdicts.

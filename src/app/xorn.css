@@ -2161,3 +2161,80 @@ h3 {
     padding-left: 12px;
   }
 }
+
+/* Phase 6: restrained status meaning inside the incumbent evidence workspace. */
+.security-report {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  min-width: 0;
+}
+.security-report h3 {
+  margin-block: 1rem 0.65rem;
+}
+.security-report p,
+.security-report li {
+  max-width: 75ch;
+  line-height: 1.65;
+}
+.security-report dd,
+.security-report a {
+  overflow-wrap: anywhere;
+}
+.security-verdict {
+  border: 1px solid currentColor;
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+.security-complete {
+  color: #d6f5ac;
+  background: #1c2c19;
+}
+.security-incomplete {
+  color: #f7d9a1;
+  background: #292315;
+}
+.security-blocked {
+  color: #ffc4bd;
+  background: #301c1a;
+}
+.security-report details {
+  border: 1px solid #53624c;
+  border-radius: 12px;
+  padding: 1rem;
+  min-width: 0;
+}
+.security-report details a {
+  display: block;
+  margin-top: 0.75rem;
+}
+.security-report .security-finding-high {
+  border-color: #be766d;
+}
+.security-report table {
+  min-width: 40rem;
+  width: 100%;
+  border-collapse: collapse;
+}
+.security-report th,
+.security-report td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.85rem;
+  border-bottom: 1px solid #53624c;
+}
+.independent-intent {
+  min-width: 0;
+  border: 1px solid #53624c;
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+.independent-intent legend {
+  font-weight: 600;
+  padding-inline: 0.5rem;
+}
+.independent-intent .transaction-form > div {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}

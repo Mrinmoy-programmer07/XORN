@@ -41,9 +41,10 @@ export default function DocumentationPage() {
             Base64 envelopes without a wallet. Phase 4 adds unsigned native XLM
             SAC transfers, independent intent capture and real Testnet
             simulation/preparation. Phase 5 adds supported movement,
-            authorization, diagnostic and coverage intelligence. Intent policy
-            verification, demonstration contracts and the SDK remain planned.
-            The <Link href="/playground">playground</Link> shows a development
+            authorization, diagnostic and coverage intelligence. Phase 6 adds
+            independent intent verification, deterministic policies and security
+            reports. Demonstration contracts and the SDK remain planned. The{" "}
+            <Link href="/playground">playground</Link> shows a development
             state. Secure transactions now connects Varial and displays
             supported Testnet balances. Developer Hub and Settings remain
             development states. The global wallet control requests public
@@ -53,11 +54,11 @@ export default function DocumentationPage() {
         <section id="architecture">
           <h2>Independent engines. Shared evidence.</h2>
           <p>
-            The planned pipeline separates transaction decoding, simulation,
-            supported asset and authorization intelligence, future intent
-            verification, policy evaluation, and report generation. Core logic
-            will remain independent of React and API handlers so a future SDK
-            can reuse it.
+            The implemented review pipeline separates transaction decoding,
+            simulation, supported asset and authorization intelligence,
+            independent intent verification, policy evaluation, and report
+            generation. Core logic will remain independent of React and API
+            handlers so a future SDK can reuse it.
           </p>
           <p>
             The repository’s <code>IMPLEMENTATION.md</code> tracks Phase 1.1 and

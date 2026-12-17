@@ -7,6 +7,20 @@ related_targets: ["src/components/inspector/transaction-inspector.tsx"]
 
 # Phase 2 structural Inspector extension
 
+## Phase 6 direction contract (current extension)
+
+THESIS: Separate observed execution evidence, independently supplied expectations and deterministic security decisions so blocked reviews explain their next action.
+
+OWN-WORLD: Preserve black-green liquid glass, lime actions, Geist and monospace identifiers. Add the brief's restrained green completed / amber incomplete / red blocked status meaning, always with text. No purple, emojis, imagery or redesign.
+
+STORY: Independently declare or choose observation, decode/build, explicitly Simulate and Verify, read verdict plus distinct future signing-review eligibility, compare exact expectations/effects, expand findings/rules/context and export JSON. Edits/expiry clear the review.
+
+FIRST VIEWPORT: Keep incumbent shell and source forms. Inspector expectations follow XDR input as a labelled opt-in fieldset; security results precede underlying evidence, with readable sequential sections and contained tables on mobile. Signature interaction is changing an expectation invalidating the bound review; no added continuous motion.
+
+FORM: seed: none (pinned). The Phase 6 user specification explicitly lists fields, verdict wording, restrained status colors and preservation of the existing desktop-first visual identity. Ordinary code-led Operate extension; no durable visual-system change.
+
+FINISH: Review and documentation comparison required. Preserve DESIGN.md/sidecar and report actual capture limitations without certification.
+
 ## Phase 5 direction contract (current extension)
 
 THESIS: Make supported predicted effects and requested authorization scopes readable, with every conclusion linked to evidence and coverage.

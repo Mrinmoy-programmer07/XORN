@@ -8,10 +8,12 @@ export function SimulationResult({
   result,
   originalXdr,
   intelligence,
+  securityReviewed = false,
 }: {
   result: Result;
   originalXdr: string;
   intelligence?: TransactionIntelligenceReport | null;
+  securityReviewed?: boolean;
 }) {
   return (
     <section className="simulation-result" aria-labelledby="simulation-title">
@@ -23,8 +25,9 @@ export function SimulationResult({
       </div>
       {result.status === "SUCCESS" && (
         <p role="status">
-          Simulation completed. Full security and intent verification will be
-          available in a later development phase.
+          {securityReviewed
+            ? "Simulation completed. See the separate bound security review above; simulation success alone is not a security verdict."
+            : "Simulation completed. Security review has not run for this result. Use Simulate and Verify to request a separate review."}
         </p>
       )}
       {result.error && (
@@ -141,6 +144,7 @@ export function SimulationResult({
       {intelligence && (
         <IntelligencePanel
           report={intelligence}
+          securityReviewed={securityReviewed}
           simulation={result}
           originalXdr={originalXdr}
         />
@@ -182,8 +186,9 @@ export function SimulationResult({
         ))}
       </ul>
       <p>
-        Security analysis: not run. Intent comparison: not run. Simulation is
-        non-executing.
+        {securityReviewed
+          ? "The simulation stage is non-executing. Its separate bound security report is shown above."
+          : "Security analysis: not run. Intent comparison: not run. Simulation is non-executing."}
       </p>
     </section>
   );

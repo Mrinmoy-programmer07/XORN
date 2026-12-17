@@ -2,7 +2,7 @@
 
 ## Current implementation
 
-Phases 1 and 1.1 implement the Next.js workspace shell, seven page destinations, a legacy scanner redirect, application-only health API, configuration validation and framework-independent domain contracts. The persistent desktop sidebar and shared header preserve the animated overview and honest development states. Phase 2 adds structural decoding and read-only Testnet services; Phase 3 adds Varial public sessions; Phase 4 adds unsigned native SAC construction, independent intent, real simulation and unsigned preparation. Phase 5 adds independent movement, authorization, diagnostics and coverage analyzers. No intent/policy verdict or execution service exists. See [Stellar integration](stellar-integration.md) for current contracts, methods and limits. Dashed relationships and every node marked **planned** below represent future work, not a working pipeline.
+Phases 1 and 1.1 implement the Next.js workspace shell, seven page destinations, a legacy scanner redirect, application-only health API, configuration validation and framework-independent domain contracts. The persistent desktop sidebar and shared header preserve the animated overview and honest development states. Phase 2 adds structural decoding and read-only Testnet services; Phase 3 adds Varial public sessions; Phase 4 adds unsigned native SAC construction, independent intent, real simulation and unsigned preparation. Phase 5 adds independent movement, authorization, diagnostics and coverage analyzers. Phase 6 adds deterministic intent/policy verification and fail-closed eligibility. No execution service exists. See [Stellar integration](stellar-integration.md) for current contracts, methods and limits. Dashed relationships and every node marked **planned** below represent future work, not a working pipeline.
 
 ```mermaid
 flowchart TD
@@ -19,6 +19,13 @@ flowchart TD
   verify[Intent verification engine — planned]
   policy[Security policy engine — planned]
   report[Evidence-based report generator — planned]
+  securityApi[POST /api/security/analyze - implemented]
+  securityEngine[Deterministic rules, verdict and signing-review eligibility - implemented]
+  ui --> securityApi
+  securityApi --> intelligence
+  intelligence --> securityEngine
+  intent --> securityEngine
+  securityEngine --> report
   sdk[Developer SDK — planned]
   user --> ui
   ui --> health
@@ -83,7 +90,7 @@ flowchart TD
 | Wallet adapter                | Official Varial SDK, public session, network validation, rejection and changes | Implemented, Phase 3                                                              |
 | Builder / simulation          | Construct unsigned token transfer; prepare and obtain ledger-bound evidence    | Implemented, Phase 4                                                              |
 | Analyzers                     | Normalize movements, requested authorizations and diagnostics with coverage    | Implemented, Phase 5                                                              |
-| Intent / policy / report      | Compare independent intent, apply rules and preserve uncertainty               | Planned, Phase 6                                                                  |
+| Intent / policy / report      | Compare independent intent, apply rules and preserve uncertainty               | Implemented, Phase 6                                                              |
 | Backend orchestration         | Validated bounded requests, injected services and serialization                | Planned, Phase 7                                                                  |
 | Desktop execution coordinator | Review binding, approval, signing verification, submission and confirmation    | Planned, Phase 8                                                                  |
 | Contracts / live demo         | Controlled reproducible real Testnet security scenarios                        | Planned, Phase 9                                                                  |
@@ -91,7 +98,7 @@ flowchart TD
 
 ## Product modes and routes
 
-Secure Transactions (`/transactions`) connects Varial, records independent transfer intent, builds unsigned native XLM SAC transfers and simulates them. Reviewed execution remains future work. Transaction Inspector (`/inspector`) implements structural envelope decoding without requiring a wallet; deeper analysis is planned. Signed envelopes remain inspection-only. Security Playground (`/playground`) is controlled Testnet demonstration work. These modes share engines and evidence contracts, not fabricated balances or reports.
+Secure Transactions (`/transactions`) connects Varial, records independent transfer intent, builds unsigned native XLM SAC transfers and simulates them. Reviewed execution remains future work. Transaction Inspector (`/inspector`) implements structural envelope decoding without requiring a wallet; supported simulation, intelligence and Phase 6 observational/intent review are implemented. Signed envelopes remain inspection-only. Security Playground (`/playground`) is controlled Testnet demonstration work. These modes share engines and evidence contracts, not fabricated balances or reports.
 
 Overview (`/`), Developer Hub (`/developers`), Documentation (`/docs`) and Settings (`/settings`) complete the seven navigation destinations. `/scanner` permanently redirects to `/inspector` through Next configuration; query values are preserved. Canonical internal links use `/inspector`. Desktop has a fixed sidebar, shared header, configured Testnet indicator and wide workspace. Smaller screens use wrapping navigation; all modes retain accessible links and focus states. Connect Wallet uses the official Varial adapter for public account permissions; no signing or submission is available.
 
@@ -113,7 +120,7 @@ The implemented Varial wallet adapter belongs to the browser boundary; chain/bal
 
 ## Domain contracts
 
-`shared.ts`, `transaction.ts`, `simulation.ts`, `analysis.ts`, and `security.ts` contain normalized types. They do not import Next.js, React, or a Stellar SDK. Phase 2 separately adds runtime schemas for RPC/Horizon responses and HTTP decoding input. Phase 4 adds runtime validation for normalized simulation results and real SDK response adapters in the separate simulation modules. Type-only future analysis/report models do not validate those future payloads; their adapters remain later work.
+`shared.ts`, `transaction.ts`, `simulation.ts`, `analysis.ts`, and `security.ts` contain normalized types. They do not import Next.js, React, or a Stellar SDK. Phase 2 separately adds runtime schemas for RPC/Horizon responses and HTTP decoding input. Phase 4 adds runtime validation for normalized simulation results and real SDK response adapters in the separate simulation modules. Phase 5 intelligence and Phase 6 security reports have runtime schemas with bound context checks.
 
 Amounts are canonical non-negative integer strings branded after validation. A 128-character limit bounds schema work; it is not a Stellar protocol amount range. General intent identifiers remain bounded shape fields; Phase 2's separate SDK utilities validate public address checksums and the read-only adapters validate relevant asset, ledger and sequence fields. This does not implement intent verification. Explicit `unknown` invocation arguments are untrusted data, never executable code.
 
@@ -175,3 +182,11 @@ Transactions and Inspector share useSimulation and the same result component. Wa
 The simulation result adds an attempt UUID, explicit requested authorization mode and already-verified native metadata. Read-only wrappers remain unchanged. Native before/after deltas corroborate event aggregates without generating duplicate movements. Prepared binding compares exact bytes except documented fee/resource/auth edits and validates the exact expected fee. This remains original-simulation analysis, not a prepared-payload simulation or signing review.
 
 Transactions and Inspector reuse the existing abort/expiry hook and result component, selecting the intelligence endpoint for one integrated request. The original simulation endpoint remains available. Report/simulation context must match before rendering. Optional reviewed public account changes invalidate the report and do not assert ownership. Wallet identity/network/intent edits reuse existing invalidation. Nested React details need no graph library. See the three Phase 5 analysis documents.
+
+## Phase 6 security boundary (current)
+
+`security/service.ts` strictly validates XDR, separately supplied intent, restrictive policy and optional untrusted public wallet assertion. It reuses Phase 5 orchestration (one simulation), then obtains a verified current ledger. The pure `security/engine.ts` composes intent validation, canonical SHA-256 fingerprints, analysis-integrity reconstruction, sixteen independently evaluable rules, deterministic findings, verdict and separate eligibility. Security contracts refine the existing `src/core/security.ts`; intent extends the existing builder snapshot. Rules depend on domain evidence, never React, HTTP or Varial. Node's built-in crypto performs server fingerprints without a new dependency; client components import schemas, not the engine or hashing module.
+
+`POST /api/security/analyze` uses the existing streamed limits, no-store, safe errors and process-local shared quota. Security reports preserve both original and prepared identities, all normalized simulation evidence through its intelligence response and a simulation fingerprint. No request accepts reports, raw RPC evidence, eligibility or signing/submission instructions. See security-engine.md for trust boundaries. Existing raw decode/simulation/intelligence endpoints remain available and deliberately retain their separate stage-specific NOT_RUN markers.
+
+The Transactions page retains its existing build/simulation action, then offers explicit Simulate and Verify with a mandatory declared fee cap and freshly checked wallet context. This separate user action obtains a new single simulation for the security pipeline. The Inspector independently declares expectations without populating them from XDR; observational analysis cannot verify intent or become eligible. Shared report presentation links rules/findings to evidence and exposes exact values, scope and expiry. No execution button exists. Changes cancel pending work and clear reports; wallet-independent Inspector state has no wallet dependency.

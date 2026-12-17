@@ -11,10 +11,12 @@ export function IntelligencePanel({
   report,
   simulation,
   originalXdr,
+  securityReviewed = false,
 }: {
   report: TransactionIntelligenceReport;
   simulation: SimulationResult;
   originalXdr: string;
+  securityReviewed?: boolean;
 }) {
   return (
     <section
@@ -24,8 +26,9 @@ export function IntelligencePanel({
       <header>
         <h2 id="intelligence-title">The evidence behind the effects.</h2>
         <p>
-          Predicted, supported effects only. Intent comparison and security
-          policy evaluation have not run. No safety verdict is generated.
+          {securityReviewed
+            ? "Predicted supported effects from the intelligence stage. The separate bound security report above contains intent and policy evaluation; this raw evidence report has no verdict."
+            : "Predicted, supported effects only. Intent comparison and security policy evaluation have not run. No safety verdict is generated."}
         </p>
         <p>
           Reviewed account:{" "}

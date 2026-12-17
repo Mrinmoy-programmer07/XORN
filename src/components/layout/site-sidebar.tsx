@@ -19,8 +19,8 @@ export function SiteSidebar() {
         <ShieldCheck size={21} aria-hidden="true" />
         <strong>Evidence before execution.</strong>
         <p>
-          Public wallet access and structural inspection. Security analysis is
-          planned.
+          Testnet inspection, simulation and supported independent intent
+          review.
         </p>
         <Link href="/docs#scope">View current scope</Link>
       </div>

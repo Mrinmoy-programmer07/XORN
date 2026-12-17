@@ -39,7 +39,11 @@ describe("foundation interface", () => {
   });
 
   it.each([
-    [DevelopersPage, "Developer Hub", /No transaction-analysis API/],
+    [
+      DevelopersPage,
+      "Developer Hub",
+      /A reusable SDK and broader developer orchestration remain planned/,
+    ],
     [SettingsPage, "Settings", /No settings are saved here/],
   ] as const)(
     "renders the %s route as an honest development state",
