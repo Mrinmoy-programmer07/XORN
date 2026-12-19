@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { WalletFailure } from "./errors";
 import type { WalletAdapter } from "./types";
+import { Networks } from "@stellar/stellar-sdk/base";
+import { publicAccountSchema } from "@/core/transactions/input";
 
 type VarialSdk = Pick<
   typeof import("@stellar/varial-sdk"),
@@ -11,6 +13,7 @@ type VarialSdk = Pick<
   | "getNetworkDetails"
   | "disconnect"
 > & {
+  signTransaction?: typeof import("@stellar/varial-sdk").signTransaction;
   WatchWalletChanges?: typeof import("@stellar/varial-sdk").WatchWalletChanges;
 };
 const failure = z.object({ error: z.unknown().optional() });
@@ -62,7 +65,60 @@ export function createVarialAdapter(
   }
   // Keep a pending permission request locked until the extension actually settles.
   let access: Promise<string> | null = null;
-  return {
+  let signing = false;
+  const adapter: WalletAdapter = {
+    async signTransaction(preparedXdr, address, review) {
+      if (signing) throw new WalletFailure("WALLET_API_UNAVAILABLE");
+      publicAccountSchema.parse(address);
+      if (!preparedXdr || preparedXdr.length > 91480)
+        throw new WalletFailure("WALLET_API_UNAVAILABLE");
+      signing = true;
+      try {
+        if (!review?.beforeRequest || !review.assertCurrent)
+          throw new WalletFailure("WALLET_API_UNAVAILABLE");
+        review.assertCurrent();
+        const check = async () => {
+          if (!(await adapter.allowed()))
+            throw new WalletFailure("WALLET_NOT_AUTHORIZED");
+          if ((await adapter.network()).passphrase !== Networks.TESTNET)
+            throw new WalletFailure("UNSUPPORTED_WALLET_NETWORK");
+          if ((await adapter.address()) !== address)
+            throw new WalletFailure("WALLET_ACCOUNT_CHANGED");
+        };
+        await check();
+        const api = await sdk();
+        if (!api.signTransaction)
+          throw new WalletFailure("WALLET_API_UNAVAILABLE");
+        await review.beforeRequest();
+        review.assertCurrent();
+        // SDK 7.0.0 has no submit option; this method only requests a signature.
+        const value = unwrap(
+          z.object({
+            signedTxXdr: z.string().min(1).max(91480),
+            signerAddress: publicAccountSchema,
+          }),
+          await api.signTransaction(preparedXdr, {
+            networkPassphrase: Networks.TESTNET,
+            address,
+          }),
+        );
+        review.assertCurrent();
+        await check();
+        review.assertCurrent();
+        if (value.signerAddress !== address)
+          throw new WalletFailure("WALLET_ACCOUNT_CHANGED");
+        return value.signedTxXdr;
+      } catch (error) {
+        if (
+          error instanceof WalletFailure &&
+          error.detail.code === "WALLET_CONNECTION_REJECTED"
+        )
+          throw new WalletFailure("WALLET_SIGNATURE_REJECTED");
+        throw error;
+      } finally {
+        signing = false;
+      }
+    },
     async installed() {
       const api = await sdk();
       return unwrap(
@@ -141,4 +197,5 @@ export function createVarialAdapter(
       };
     },
   };
+  return adapter;
 }

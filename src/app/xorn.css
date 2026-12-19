@@ -2238,3 +2238,239 @@ h3 {
   gap: 0.5rem;
   min-width: 0;
 }
+.execution-panel,
+.activity-list {
+  margin-block: 1.5rem;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid var(--border, #385044);
+  border-radius: 16px;
+  background: rgb(20 33 27 / 72%);
+  overflow-wrap: anywhere;
+}
+.execution-panel h2,
+.execution-panel h3,
+.live-overview h2 {
+  margin-block: 1.25rem 0.65rem;
+}
+.execution-panel h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.execution-panel h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.live-overview {
+  margin-block: 1.5rem 3rem;
+}
+.execution-panel p,
+.activity-list p,
+.live-overview p {
+  margin-block: 0.75rem;
+  color: #bccfc1;
+}
+.execution-details {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr);
+  gap: 0.65rem 1rem;
+  margin-block: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.execution-details dt {
+  color: #aabdb0;
+}
+.execution-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.execution-dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 1.5rem;
+  border: 1px solid #587361;
+  border-radius: 16px;
+  color: #f4f7f0;
+  background: #14211b;
+  overflow: auto;
+}
+.execution-dialog::backdrop {
+  background: rgb(2 8 5 / 82%);
+  backdrop-filter: blur(6px);
+}
+.execution-panel button,
+.activity-list button,
+.execution-panel a {
+  margin: 0.5rem 0.75rem 0.5rem 0;
+}
+.activity-list ul {
+  list-style: none;
+  padding: 0;
+}
+.activity-list li {
+  display: grid;
+  gap: 0.5rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid #385044;
+}
+.overview-status {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 760px) {
+  .overview-status {
+    grid-template-columns: 1fr;
+  }
+  .execution-details {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .execution-details dd {
+    margin-bottom: 0.75rem;
+  }
+}
+/* Playground is an extension of the existing lime/cyan operating workspace. */
+.playground-workspace {
+  padding-top: 36px;
+}
+.playground-workspace .page-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+.playground-workspace .page-description {
+  margin-block: 16px 24px;
+}
+.playground-title,
+.playground-scenario-name,
+.playground-result-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.playground-title > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.playground-boundary {
+  margin-block: 1rem 1.5rem;
+  padding: 1rem 1.5rem;
+  border: 1px solid #b9eb6855;
+  border-radius: 14px;
+  background: #b9eb6808;
+}
+.playground-boundary p {
+  margin-top: 0.4rem;
+  max-width: 72ch;
+}
+.playground-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.playground-scenarios h2,
+.playground-run h2 {
+  margin-bottom: 1.2rem;
+  font-size: 1.4rem;
+}
+.playground-scenario {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  padding: 1.15rem;
+  border: 1px solid #d7ead322;
+  border-radius: 14px;
+  margin-bottom: 0.7rem;
+  background: #14201a88;
+  color: inherit;
+  cursor: pointer;
+}
+.playground-scenario[aria-pressed="true"] {
+  border-color: #b9eb68;
+  background: #b9eb6810;
+}
+.playground-scenario:hover {
+  background: #b9eb6818;
+}
+.playground-scenario:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.playground-scenario-name {
+  justify-content: space-between;
+  font-weight: 650;
+}
+.playground-scenario > span:not(.playground-scenario-name),
+.playground-scenario small {
+  color: #c1d1c2;
+  line-height: 1.55;
+}
+.playground-run {
+  position: sticky;
+  top: 1rem;
+  padding: 1.6rem;
+  border-radius: 16px;
+  background: #14201acc;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px #0003;
+}
+.playground-run p,
+.playground-evidence > p {
+  margin-block: 1rem;
+  line-height: 1.65;
+  max-width: 74ch;
+  overflow-wrap: anywhere;
+}
+.playground-run h3 {
+  margin-top: 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.playground-workspace details {
+  margin-block: 1.5rem;
+}
+.playground-workspace summary {
+  cursor: pointer;
+  padding-block: 0.6rem;
+}
+.playground-evidence {
+  margin-top: 3rem;
+  min-width: 0;
+}
+.playground-result-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.playground-result-heading h2 {
+  font-size: 1.5rem;
+}
+.playground-result-heading > strong {
+  color: #d3eea0;
+}
+.playground-evidence pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 32rem;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #0b1510;
+  border-radius: 12px;
+}
+.playground-evidence .actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.playground-evidence > ul,
+.playground-evidence ol {
+  padding-left: 1.5rem;
+  line-height: 1.7;
+}
+@media (max-width: 900px) {
+  .playground-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .playground-run {
+    position: static;
+    grid-row: 1;
+  }
+}

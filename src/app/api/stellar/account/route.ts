@@ -1,12 +1,13 @@
+import { apiHandler } from "@/server/api-handler";
 import { getStellarConfig } from "@/config/stellar";
 import { createAccountService } from "@/core/stellar/account";
 import { requireStandardAccount } from "@/core/stellar/address";
-import { BlockchainError } from "@/core/stellar/errors";
+import { BlockchainError, safeBlockchainError } from "@/core/stellar/errors";
 import { errorResponse } from "@/server/stellar-http";
 import { accountAccess } from "@/server/account-access";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export async function GET(request: Request) {
+async function handle(request: Request) {
   let release: (() => void) | null = null;
   try {
     if (request.url.length > 512)
@@ -36,8 +37,13 @@ export async function GET(request: Request) {
           headers: { "Cache-Control": "no-store", "Retry-After": "60" },
         },
       );
-    const account =
-      await createAccountService(getStellarConfig()).getAccount(address);
+    const service = createAccountService(getStellarConfig());
+    let account;
+    try {
+      account = await service.getAccount(address);
+    } catch (error) {
+      throw safeBlockchainError(error);
+    }
     return Response.json(
       { network: "TESTNET", retrievedAt: new Date().toISOString(), account },
       { headers: { "Cache-Control": "no-store" } },
@@ -47,4 +53,8 @@ export async function GET(request: Request) {
   } finally {
     release?.();
   }
+}
+
+export function GET(request: Request) {
+  return apiHandler("/api/stellar/account", () => handle(request));
 }

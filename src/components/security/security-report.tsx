@@ -2,7 +2,17 @@
 import type { SecurityReport as Report } from "@/core/security";
 import { CopyEvidence } from "@/components/transactions/copy-evidence";
 import { fromAggregateBaseUnits } from "@/utils/amount";
-export function SecurityReportPanel({ report: r }: { report: Report }) {
+export function SecurityReportPanel({
+  report: r,
+  inspectionOnly = false,
+  inspectionLabel = "Inspector",
+  eligible,
+}: {
+  report: Report;
+  inspectionOnly?: boolean;
+  inspectionLabel?: string;
+  eligible?: boolean;
+}) {
   const status =
     r.verdict === "NO_FLAGS"
       ? "complete"
@@ -28,9 +38,11 @@ export function SecurityReportPanel({ report: r }: { report: Report }) {
             : "Observational analysis. Independent intent was not supplied."}
         </p>
         <p>
-          {r.eligibility.eligibleForSigningReview
-            ? "Eligible for future signing review within the supported scope. Signing remains unavailable until Phase 8."
-            : "Blocked from future signing review. Resolve the reasons below and reanalyze."}
+          {inspectionOnly
+            ? `${inspectionLabel} is inspection-only. No execution authorization is issued.`
+            : (eligible ?? r.eligibility.eligibleForSigningReview)
+              ? "Eligible for separately approved signing within the supported scope. Fresh server and wallet checks are still required."
+              : "Blocked from signing review. Resolve the reasons below and reanalyze."}
         </p>
         <p>No verdict guarantees safety or future execution.</p>
       </div>

@@ -31,3 +31,7 @@ On Transactions, connect Varial yourself to Testnet, enter the supported recipie
 On Inspector, paste a fresh original unsigned native-transfer XDR, decode, then Analyze Security for observational mode. For intent verification, enable separately declared expectations and enter values independently. One XLM equals 10000000 base units. Select Simulate and Verify. Lower the declared maximum/exact amount or independently declare a different controlled recipient to demonstrate genuine evidence mismatches; changing expectations invalidates the old review. Never modify RPC responses to manufacture a live result.
 
 Change XDR/intent/account/network or wait for expiry and confirm old results disappear. Exported JSON is evidence for inspection, not an authenticated Phase 8 execution permit. See IMPLEMENTATION.md for actual live and mocked verification results and remaining manual gaps.
+
+## Phase 7 integration
+
+Transactions now offers Simulate and Verify directly from the independent declaration form through unified BUILD_AND_REVIEW; the older Build and Simulate remains available without security approval. Inspector uses wallet-free INSPECT_XDR and is always inspection-only. Unkeyed report JSON remains evidence, while eligible secure server reviews can additionally issue HMAC artifacts; see review-artifacts.md for exact binding, freshness, secret setup and replay limits.

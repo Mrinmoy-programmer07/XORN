@@ -39,12 +39,7 @@ describe("foundation interface", () => {
   });
 
   it.each([
-    [
-      DevelopersPage,
-      "Developer Hub",
-      /A reusable SDK and broader developer orchestration remain planned/,
-    ],
-    [SettingsPage, "Settings", /No settings are saved here/],
+    [DevelopersPage, "Developer Hub", /A reusable SDK remains planned/],
   ] as const)(
     "renders the %s route as an honest development state",
     (Page, heading, limitation) => {
@@ -60,6 +55,17 @@ describe("foundation interface", () => {
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
     },
   );
+  it("offers restrictive settings without integrity bypasses", () => {
+    render(<SettingsPage />);
+    expect(
+      screen.getByRole("combobox", { name: "Maximum review age" }),
+    ).toBeVisible();
+    expect(
+      screen.getByText(
+        /Mandatory integrity and evidence requirements cannot be disabled/,
+      ),
+    ).toBeVisible();
+  });
   it("explains the product, links to real routes, and marks planned work", () => {
     render(<Home />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
@@ -71,14 +77,16 @@ describe("foundation interface", () => {
     expect(
       screen.getByRole("link", { name: "Read documentation" }),
     ).toHaveAttribute("href", "/docs");
-    expect(screen.getByText("Planned capabilities")).toBeVisible();
-    expect(screen.getByText(/not yet available/)).toBeVisible();
+    expect(screen.getByText("Supported analysis scope")).toBeVisible();
+    expect(
+      screen.getByText(/Scope and evidence limits remain explicit/),
+    ).toBeVisible();
   });
   it("exposes all destinations and identifies the current page for assistive technology", async () => {
     const user = userEvent.setup();
     render(<Navigation />);
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(within(nav).getAllByRole("link")).toHaveLength(7);
+    expect(within(nav).getAllByRole("link")).toHaveLength(8);
     expect(
       screen.getByRole("link", { name: "Transaction Inspector" }),
     ).toHaveAttribute("aria-current", "page");
@@ -117,10 +125,13 @@ describe("foundation interface", () => {
       screen.queryByRole("button", { name: /sign|submit/i }),
     ).not.toBeInTheDocument();
   });
-  it("describes future playground scenarios without fabricated results", () => {
+  it("offers simulation-only playground scenarios without prepopulated results", () => {
     render(<PlaygroundPage />);
-    expect(screen.getByText(/added in Phase 9/)).toBeVisible();
-    expect(screen.getByText(/No live demonstrations/)).toBeVisible();
+    expect(
+      screen.getByRole("heading", { name: "Security Playground" }),
+    ).toBeVisible();
+    expect(screen.getByText(/No wallet connection required/)).toBeVisible();
+    expect(screen.queryByText(/Actual result:/)).not.toBeInTheDocument();
   });
   it("documents the application-only health boundary", () => {
     render(<DocumentationPage />);

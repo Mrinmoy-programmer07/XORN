@@ -13,8 +13,11 @@ export default function DevelopersPage() {
     >
       <p>
         The bounded security analysis endpoint is available at POST
-        /api/security/analyze. A reusable SDK and broader developer
-        orchestration remain planned; integration keys are not required.
+        /api/security/analyze. Unified review and integrity validation are
+        available at POST /api/transactions/review and
+        /api/transactions/review/validate. A reusable SDK remains planned.
+        Authenticated review artifacts require a server-configured secret;
+        inspection does not require integration keys.
       </p>
       <p>
         The application health endpoint is available now at{" "}

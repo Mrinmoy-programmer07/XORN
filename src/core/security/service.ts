@@ -21,6 +21,7 @@ export const securityInputSchema = simulateInputSchema
   .extend({
     intent: securityIntentSchema.optional(),
     policy: policyInputSchema.optional(),
+    reviewedAccount: publicAccountSchema.optional(),
     wallet: z
       .strictObject({
         account: publicAccountSchema,
@@ -38,7 +39,11 @@ export async function analyzeSecurity(
   const request = securityInputSchema.parse(input);
   assertTestnetConfig(config);
   const intelligence = await analyzeTransaction(
-    { xdr: request.xdr, network: request.network },
+    {
+      xdr: request.xdr,
+      network: request.network,
+      reviewedAccount: request.reviewedAccount,
+    },
     config,
     reader,
     clock,

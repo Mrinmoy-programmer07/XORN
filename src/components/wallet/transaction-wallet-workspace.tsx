@@ -5,6 +5,7 @@ import { WalletBalanceCard } from "./wallet-balance-card";
 import { WalletNetworkWarning } from "./wallet-network-warning";
 import { WalletStatus } from "./wallet-status";
 import { TransactionForm } from "@/components/transactions/transaction-form";
+import { ConfirmationPanel } from "@/components/transactions/execution-panel";
 export function TransactionWalletWorkspace() {
   const { state, refreshBalances, disconnect } = useWallet();
   return (
@@ -13,6 +14,7 @@ export function TransactionWalletWorkspace() {
       <p className="page-description">
         Connect your account. Keep control of every next step.
       </p>
+      <ConfirmationPanel />
       <section
         className="wallet-session-panel"
         aria-labelledby="wallet-session-title"
@@ -73,7 +75,8 @@ export function TransactionWalletWorkspace() {
           Unsigned native XLM transfers and real Testnet simulation are
           available. Supported movement and authorization intelligence follows
           simulation. Simulate and Verify adds independent intent and security
-          policy review. XORN cannot sign or submit transactions.
+          policy review. Eligible supported transactions can be signed in Varial
+          and submitted with two separate approvals.
         </p>
         <p>The Transaction Inspector remains available without a wallet.</p>
       </section>

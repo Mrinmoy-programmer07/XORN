@@ -16,7 +16,9 @@ export function verifyAnalysisIntegrity(
     const rebuilt = buildIntelligenceReport(
       xdr,
       checked.simulation,
-      undefined,
+      checked.report.reviewedAccountSource === "EXPLICIT"
+        ? (checked.report.reviewedAccount ?? undefined)
+        : undefined,
       new Date(checked.report.generatedAt),
     );
     return (

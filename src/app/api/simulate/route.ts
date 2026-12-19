@@ -1,3 +1,4 @@
+import { apiHandler } from "@/server/api-handler";
 import { getStellarConfig } from "@/config/stellar";
 import { simulateInputSchema } from "@/core/transactions/input";
 import { simulateUnsigned } from "@/core/simulation/simulator";
@@ -9,7 +10,7 @@ import {
 } from "@/server/transaction-http";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export async function POST(request: Request) {
+async function handle(request: Request) {
   return withTransactionAccess(async () => {
     const config = getStellarConfig(),
       body = simulateInputSchema.safeParse(
@@ -35,4 +36,8 @@ export async function POST(request: Request) {
       await simulateUnsigned(body.data.xdr, body.data.network, config),
     );
   });
+}
+
+export function POST(request: Request) {
+  return apiHandler("/api/simulate", () => handle(request));
 }

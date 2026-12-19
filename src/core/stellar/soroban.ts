@@ -1,4 +1,5 @@
 import "server-only";
+import { retryRead } from "./read-retry";
 import { Server } from "@stellar/stellar-sdk/rpc";
 import type { Transaction, xdr } from "@stellar/stellar-sdk/base";
 import type { StellarConfig } from "@/config/stellar";
@@ -24,8 +25,12 @@ export function assertTestnetConfig(config: StellarConfig) {
       "Only the configured official Testnet services are supported.",
     );
 }
+const readers = new Map<string, SorobanReader>();
 export function createSorobanReader(config: StellarConfig): SorobanReader {
   assertTestnetConfig(config);
+  const key = `${config.rpcUrl}:${config.timeoutMs}`;
+  const cached = readers.get(key);
+  if (cached) return cached;
   const server = new Server(config.rpcUrl, {
     allowHttp: false,
     timeout: config.timeoutMs,
@@ -52,14 +57,21 @@ export function createSorobanReader(config: StellarConfig): SorobanReader {
     }
     return response;
   });
-  return {
+  const reader: SorobanReader = {
     authorizationMode: "RECORD",
-    getNetwork: () => server.getNetwork(),
-    getAccount: (address) => server.getAccount(address),
-    getHealth: () => server.getHealth(),
-    getLatestLedger: () => server.getLatestLedger(),
-    getLedgerEntries: (...keys) => server.getLedgerEntries(...keys),
+    getNetwork: () => retryRead(() => server.getNetwork(), config.timeoutMs),
+    getAccount: (address) =>
+      retryRead(() => server.getAccount(address), config.timeoutMs),
+    getHealth: () => retryRead(() => server.getHealth(), config.timeoutMs),
+    getLatestLedger: () =>
+      retryRead(() => server.getLatestLedger(), config.timeoutMs),
+    getLedgerEntries: (...keys) =>
+      retryRead(() => server.getLedgerEntries(...keys), config.timeoutMs),
     simulateTransaction: (transaction) =>
       server.simulateTransaction(transaction, undefined, "record"),
   };
+  // Bound retained SDK clients even under repeated runtime configuration changes.
+  if (readers.size >= 8) readers.clear();
+  readers.set(key, reader);
+  return reader;
 }

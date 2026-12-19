@@ -1,6 +1,10 @@
 import type { WalletError, WalletErrorCode } from "./types";
 
 const messages: Record<WalletErrorCode, [string, string]> = {
+  WALLET_SIGNATURE_REJECTED: [
+    "The wallet signature request was declined.",
+    "Nothing was submitted. Review again when you are ready.",
+  ],
   WALLET_NOT_INSTALLED: [
     "Varial is not available in this browser.",
     "Install the desktop extension, then retry detection.",

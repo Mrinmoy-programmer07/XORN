@@ -6,6 +6,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import { apiRequest } from "@/lib/api-client";
 import { createVarialAdapter } from "@/core/wallet/varial";
 import { createWalletSession, emptyWallet } from "@/core/wallet/session";
 import { walletAccountResponseSchema } from "@/core/wallet/account";
@@ -15,6 +16,8 @@ import type { WalletAdapter } from "@/core/wallet/types";
 const initial = emptyWallet();
 type Session = ReturnType<typeof createWalletSession>;
 const WalletContext = createContext<Session | null>(null);
+const SigningContext =
+  createContext<WalletAdapter["signTransaction"]>(undefined);
 const preference = {
   read: () => {
     try {
@@ -32,18 +35,18 @@ const preference = {
   },
 };
 export async function fetchWalletAccount(address: string, signal: AbortSignal) {
-  const response = await fetch(
-    `/api/stellar/account?address=${encodeURIComponent(address)}`,
-    {
-      signal: AbortSignal.any([signal, AbortSignal.timeout(20000)]),
-      cache: "no-store",
-    },
-  );
-  if (!response.ok) throw new WalletFailure("BALANCE_FETCH_FAILED");
-  const value = walletAccountResponseSchema.safeParse(await response.json());
-  if (!value.success || value.data.account.address !== address)
+  try {
+    const value = await apiRequest(
+      `/api/stellar/account?address=${encodeURIComponent(address)}`,
+      walletAccountResponseSchema,
+      { signal, timeoutMs: 20000 },
+    );
+    if (value.account.address !== address)
+      throw new WalletFailure("BALANCE_FETCH_FAILED");
+    return value;
+  } catch {
     throw new WalletFailure("BALANCE_FETCH_FAILED");
-  return value.data;
+  }
 }
 export function WalletProvider({
   children,
@@ -113,11 +116,18 @@ export function WalletProvider({
     };
   }, [session, walletAdapter]);
   return (
-    <WalletContext.Provider value={session}>{children}</WalletContext.Provider>
+    <WalletContext.Provider value={session}>
+      <SigningContext.Provider
+        value={walletAdapter.signTransaction?.bind(walletAdapter)}
+      >
+        {children}
+      </SigningContext.Provider>
+    </WalletContext.Provider>
   );
 }
 export function useWallet() {
   const session = useContext(WalletContext);
+  const signTransaction = useContext(SigningContext);
   if (!session) throw new Error("useWallet requires WalletProvider");
   const state = useSyncExternalStore(
     session.subscribe,
@@ -132,5 +142,6 @@ export function useWallet() {
     refresh: session.refresh,
     refreshBalances: session.refreshBalances,
     retryConnection: session.retryConnection,
+    signTransaction,
   };
 }

@@ -81,3 +81,22 @@ export function securityTransport(hash = "a".repeat(64)): SecurityResponse {
     },
   };
 }
+
+// Phase 7 unified observational transport; still synthetic and never an approval.
+export function inspectorReviewTransport(analysis = securityTransport()) {
+  return {
+    reviewId: "10000000-0000-4000-8000-000000000007",
+    mode: "INSPECT_XDR" as const,
+    draft: null,
+    originalXdr: "synthetic",
+    preparedXdr: null,
+    analysis,
+    eligibility: {
+      eligibleForSigningReview: false,
+      blockingReasons: ["Inspector is inspection-only."],
+    },
+    artifact: null,
+    expiresAt: analysis.security.expiresAt,
+    limitations: ["Synthetic UI fixture"],
+  };
+}

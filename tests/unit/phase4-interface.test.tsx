@@ -148,6 +148,61 @@ async function fill() {
   );
 }
 describe("real unsigned-workflow interface with explicit offline transport fixtures", () => {
+  it("explains disabled simulation and recovers failed asset/funding checks explicitly", async () => {
+    context.state = {
+      ...context.state,
+      fundingStatus: "UNKNOWN",
+      balanceStatus: "ERROR",
+    };
+    const { fetcher } = mockTransport();
+    let first = true;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (...args: Parameters<typeof fetcher>) => {
+        if (first) {
+          first = false;
+          return Response.json(
+            {
+              error: {
+                code: "RPC_UNAVAILABLE",
+                message: "Asset verification unavailable",
+              },
+            },
+            { status: 503 },
+          );
+        }
+        return fetcher(...args);
+      }),
+    );
+    context.refresh.mockImplementationOnce(async () => {
+      context.state = {
+        ...context.state,
+        fundingStatus: "FUNDED",
+        balanceStatus: "READY",
+      };
+    });
+    render(<TransactionForm />);
+    const retry = await screen.findByRole("button", {
+      name: "Retry wallet and asset checks",
+    });
+    await waitFor(() => expect(retry).toBeEnabled());
+    expect(
+      screen.getByRole("button", { name: "Simulate and Verify" }),
+    ).toBeDisabled();
+    expect(
+      screen.getByText(/Source funding has not been verified/),
+    ).toBeVisible();
+    await userEvent.click(retry);
+    await waitFor(() =>
+      expect(
+        screen.getByRole("button", { name: "Simulate and Verify" }),
+      ).toBeEnabled(),
+    );
+    expect(context.refresh).toHaveBeenCalled();
+    expect(
+      screen.queryByText("Simulation is waiting for:"),
+    ).not.toBeInTheDocument();
+  });
   it("captures a declaration, builds/simulates and renders neutral result coverage", async () => {
     const { fetcher } = mockTransport();
     render(<TransactionForm />);

@@ -64,6 +64,18 @@ describe("Phase 6 real Testnet security scenarios (no signing/submission)", () =
           config,
         );
         expect(r.intelligence.simulation.status).toBe("SUCCESS");
+        if (r.security.verdict !== scenario.verdict)
+          process.stdout.write(
+            JSON.stringify({
+              event: "live_security_unexpected_verdict",
+              scenario: scenario.name,
+              verdict: r.security.verdict,
+              findings: r.security.findings,
+              simulationLedger: r.security.simulationLedger,
+              latestLedger: r.security.latestLedger,
+              ledgerCloseTime: r.security.ledgerCloseTime,
+            }) + "\n",
+          );
         expect(r.security.verdict).toBe(scenario.verdict);
         expect(r.security.eligibility.eligibleForSigningReview).toBe(
           scenario.name === "A",

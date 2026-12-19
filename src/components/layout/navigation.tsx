@@ -11,12 +11,14 @@ import {
   Code2,
   BookOpen,
   Settings2,
+  History,
 } from "lucide-react";
 
 const destinations = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/transactions", label: "Transactions", icon: ArrowLeftRight },
   { href: "/inspector", label: "Transaction Inspector", icon: ScanLine },
+  { href: "/activity", label: "Activity", icon: History },
   { href: "/playground", label: "Playground", icon: FlaskConical },
   { href: "/developers", label: "Developer Hub", icon: Code2 },
   { href: "/docs", label: "Documentation", icon: BookOpen },

@@ -237,7 +237,7 @@ export function evaluateSecurity(input: SecurityEngineInput): SecurityReport {
       "Recording-mode simulation does not enforce authorization. Only source-account requested credentials are eligible for future signing review in this scope; no signature or grant is verified.",
       "Wallet context is a validated client assertion, not server-authenticated ownership. Future signing must independently verify the live wallet and exact prepared payload.",
       "Report and intent hashes are unkeyed consistency fingerprints, not authenticity. Future execution must revalidate server-side or use authenticated review artifacts.",
-      "Latest ledger freshness is observed at review time; the browser expires by time and must reanalyze before future execution. No signing or submission is implemented.",
+      "Latest ledger freshness is observed at review time; the browser expires by time. Signing and submission require separate current server and wallet validation; this report does not execute anything.",
     ],
   };
   const checked = securityReportSchema.parse({

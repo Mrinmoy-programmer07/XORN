@@ -43,12 +43,19 @@ export default function DocumentationPage() {
             simulation/preparation. Phase 5 adds supported movement,
             authorization, diagnostic and coverage intelligence. Phase 6 adds
             independent intent verification, deterministic policies and security
-            reports. Demonstration contracts and the SDK remain planned. The{" "}
-            <Link href="/playground">playground</Link> shows a development
-            state. Secure transactions now connects Varial and displays
-            supported Testnet balances. Developer Hub and Settings remain
-            development states. The global wallet control requests public
-            account access only; signing and submission remain unavailable.
+            reports. Phase 7 adds unified server review, authenticated
+            short-lived artifacts and exact prepared-transaction validation.
+            Inspector remains inspection-only. Demonstration contracts and the
+            SDK remain planned. The <Link href="/playground">playground</Link>{" "}
+            runs six wallet-free, unsigned Testnet scenarios with real analysis
+            and no execution authorization. Secure transactions now connects
+            Varial and displays supported Testnet balances. Phase 8 adds native
+            XLM SAC envelope signing, trusted signature validation and
+            separately approved Testnet submission, confirmation and receipts.
+            Activity contains local metadata; Settings offers restrictive policy
+            and connection preferences. Developer Hub remains planned. The
+            global wallet control requests public account access; execution
+            requires two separate approvals in Transactions.
           </p>
         </section>
         <section id="architecture">

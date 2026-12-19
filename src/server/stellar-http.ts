@@ -1,7 +1,42 @@
 import "server-only";
 import { BlockchainError, safeBlockchainError } from "@/core/stellar/errors";
+import { ApiError } from "@/core/api/errors";
+import { ZodError } from "zod";
 
 export function errorResponse(error: unknown) {
+  if (error instanceof ApiError)
+    return Response.json(
+      {
+        error: {
+          code: error.code,
+          message: error.message,
+          retryable: error.retryable,
+        },
+      },
+      { status: error.status, headers: { "Cache-Control": "no-store" } },
+    );
+  if (error instanceof ZodError)
+    return Response.json(
+      {
+        error: {
+          code: "INVALID_REQUEST",
+          message: "The request does not match the supported schema.",
+          retryable: false,
+        },
+      },
+      { status: 400, headers: { "Cache-Control": "no-store" } },
+    );
+  if (!(error instanceof BlockchainError))
+    return Response.json(
+      {
+        error: {
+          code: "INTERNAL_ERROR",
+          message: "The request could not be completed.",
+          retryable: false,
+        },
+      },
+      { status: 500, headers: { "Cache-Control": "no-store" } },
+    );
   const safe = safeBlockchainError(error);
   const status =
     safe.code === "XDR_SIZE_LIMIT_EXCEEDED"

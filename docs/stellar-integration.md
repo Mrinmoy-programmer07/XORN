@@ -80,3 +80,7 @@ Observed on 2026-12-15: actual RPC HEALTHY, Testnet passphrase verified, ledger 
 Phase 4 adds a separate server-only Soroban simulation reader, verified native asset registry, unsigned builder and assembly. Existing read-only wrappers and classic inspection remain intact. See [transaction builder](transaction-builder.md) and [simulation engine](simulation-engine.md) for current support and actual RPC shape/fee/restoration semantics.
 
 Phase 5 retains the read-only foundation and Phase 4 simulation service. See [transaction intelligence](transaction-intelligence.md) for verified native event semantics, bounded authorization analysis, native balance corroboration and actual live evidence.
+
+## Phase 9 simulation-only Playground
+
+Phase 9 reuses the existing installed SDK 17.5.0 unsigned builder, recording-mode simulation adapter and verified Horizon/RPC readers. No new SDK methods or contract IDs are invented. The native SAC ID is derived with Networks.TESTNET and verified on-chain each build. Public demo accounts are operator-configured and independent of Varial. See [Playground](playground.md) and [setup](testnet-setup.md).

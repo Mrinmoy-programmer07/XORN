@@ -62,3 +62,7 @@ FORM: seed: none (pinned). The user's detailed Phase 2 specification explicitly 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 Keep the incumbent DESIGN.md system; integration architecture/behavior and actual checks are documented in docs/stellar-integration.md and IMPLEMENTATION.md.
+
+## Phase 7 ordinary Operate extension
+
+Preserve the incumbent black-green liquid glass, lime/cyan semantics, Geist, navigation and existing forms. No redesign, imagery, purple or emojis. Transactions adds a primary unified Simulate and Verify action and a separate explicit Revalidate review integrity action; original Build and Simulate remains compatible. Results distinguish deterministic verdict from authenticated server issuance eligibility, expiry and blocking configuration/evidence. Inspector remains wallet-free and inspection-only, with no artifact or execution authorization. Edits/session changes/expiry abort and clear review. No new continuous motion or signing/submission control. Code-led local extension; DESIGN.md and sidecar stay unchanged. Verify desktop/mobile rendering and report any populated-state capture limits honestly.

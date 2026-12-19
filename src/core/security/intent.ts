@@ -47,10 +47,7 @@ export const securityIntentSchema = intentSnapshotSchema
     minimumReceipt: amountUnits.optional(),
     maximumFee: feeUnits,
     permittedContracts: z.array(contractAddress).min(1).max(16),
-    permittedAuthorizationActions: z
-      .array(z.enum(["transfer"]))
-      .min(1)
-      .max(1),
+    permittedAuthorizationActions: z.array(z.enum(["transfer"])).max(1),
     expiresAt: z.iso.datetime(),
   })
   .strict()

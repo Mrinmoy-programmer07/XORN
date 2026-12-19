@@ -66,3 +66,50 @@ FORM: seed: none (pinned). User: "Preserve XORN's current branding and desktop-f
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
 Documentation boundary: preserve DESIGN.md and its tokens. Record Phase 3 mechanics and verification in wallet/architecture/security docs and IMPLEMENTATION.md. Screenshots are local review evidence, never fabricated product evidence.
+
+## Phase 7 ordinary Operate extension
+
+Preserve the incumbent black-green liquid glass, lime/cyan semantics, Geist, navigation and existing forms. No redesign, imagery, purple or emojis. Transactions adds a primary unified Simulate and Verify action and a separate explicit Revalidate review integrity action; original Build and Simulate remains compatible. Results distinguish deterministic verdict from authenticated server issuance eligibility, expiry and blocking configuration/evidence. Inspector remains wallet-free and inspection-only, with no artifact or execution authorization. Edits/session changes/expiry abort and clear review. No new continuous motion or signing/submission control. Code-led local extension; DESIGN.md and sidecar stay unchanged. Verify desktop/mobile rendering and report any populated-state capture limits honestly.
+
+
+## Phase 8 direction contract
+
+THESIS: Make reviewed Testnet execution deliberate: sign and submit require separate protected confirmations, with exact payload identity and honest network outcomes.
+
+OWN-WORLD: Preserve black-green liquid glass, lime actions, cyan evidence, Geist and exact wrapping identifiers. User confirmed no purple or emojis. Ordinary code-led Operate extension; preserve DESIGN.md and sidecar.
+
+STORY: Declare intent, simulate/review, inspect supported evidence, explicitly request Varial signing, verify the returned signature, separately approve broadcast, then track the original hash and network receipt. Never imply simulation guarantees safety.
+
+FIRST VIEWPORT: Retain sidebar/header and public account summary. Existing form gains explicit readiness blockers and recovery. Eligible review includes signing/submission actions and native dialogs with exact source/recipient/amount/fee/hash/expiry. Confirmation tracking sits outside session-keyed form state so disconnect cannot hide the submitted hash. Activity and Settings extend the same system; Overview leads with real readiness/balances. Signature interaction: two separate confirmations followed by real network outcome; no new continuous motion.
+
+FORM: seed: none (pinned). The Phase 8 brief specifies the task, navigation, confirmations and scope; user explicitly confirmed preserving the existing lime/cyan palette. No raster or comp required.
+
+FINISH: unreviewed and undocumented is unfinished. Review actual desktop/mobile captures and distinguish startup/empty screenshots from unverified populated wallet/dialog/receipt states. Preserve incumbent design tokens and report pre-existing drift.
+
+## Phase 8 implementation evidence
+
+### Independent review correction comparison (2026-12-18)
+
+Compared `execution-panel.tsx`, `varial.ts`, `execution-provider.tsx`, `execution-model.ts`, `security-report.tsx` and their `phase8-interface`, `phase8-execution` and `varial-adapter` unit test sources. Required review guards place the trusted prepare-signing request after asynchronous wallet reads, immediately before the SDK signature request. Expiry and cancellation are checked before and after wallet approval; stale responses cannot advance to submission approval. The eligibility copy now describes separately approved supported signing and fresh checks. These are code/test-source observations; this documentation pass did not execute the tests or observe a wallet popup.
+
+Previously verified terminal status and its receipt remain visible when a later RPC lookup is nonterminal, with the earlier observation time and an explicit bounded-history notice. Status/receipt schemas cross-bind transaction hash and ledger and reject unsupported confirmation claims. Tests cover retained receipt evidence, malformed confirmation and account-scoped Activity refresh/cancellation. No new palette, layout, tokens, motion or raster treatment is introduced; DESIGN.md and `.impeccable/design.json` are preserved entirely.
+
+Opened every supplied full-page image in `.impeccable/review/phase-8-independent/`: Transactions and Inspector each at `1024x768`, `1366x768`, `1440x900`, `1920x1080` and `390x844`; Activity and Settings each at `1440x900` and `390x844` (all filenames end `-full.png`). The actual pages match the names, show readable incumbent black-green/lime/cyan surfaces and wrapping navigation, and contain startup wallet checking/disconnected or empty Inspector content. These 14 captures certify only those static states. They do not visually certify connected forms, populated reviews, signing/submission dialogs, terminal receipts, account-switch races or keyboard/focus behavior. Existing user-reported/trusted-network confirmation evidence above remains separate from this screenshot evidence.
+
+Pre-existing documentation drift remains: DESIGN.md/sidecar describe earlier shell geometry and planned-only capabilities, while the incumbent uses the sidebar and implemented review/execution. No global documentation or system repair is authorized or performed in this ordinary extension.
+
+### Tracking correction follow-up (latest evidence)
+
+Rechecked `execution-panel.tsx` and `execution-provider.tsx`: the lower execution status uses the actual tracked outcome after submission, links to `#transaction-confirmation`, and the confirmation region receives focus when a new tracked hash mounts. Safe submission-error detail remains in memory across read-only refresh and is shown alongside network evidence. Review expiry does not imply cancellation of a submitted transaction. This ordinary extension changes outcome clarity and navigation without palette, layout, token or artwork changes; DESIGN.md and sidecar remain preserved.
+
+Viewed `.impeccable/review/phase-8/tracking-correction/{1440x900,390x844}-full.png`. These freshly captured startup/disconnected layouts preserve the incumbent world and readable wrapping. They contain no outcome/receipt state and cannot certify populated rendering or focus behavior. No comp or shipping raster was added.
+
+Evidence scope has advanced since the initial comparison below: the user supplied confirmed receipt text and reported refreshed wallet funds and matching confirmed Activity. The primary agent's read-only trusted Testnet verification, recorded at the top of IMPLEMENTATION.md, corroborates two distinct included native SAC transfers and matching committed events. This documents functional confirmation evidence without claiming this documentation pass independently observed wallet approval popups, the earlier transfer interaction, a confirmed screenshot, or the full populated responsive matrix. The earlier statements about uncertified manual transfers below describe the initial capture pass and are superseded only to this explicit extent.
+
+Final correction comparison: execution lifecycle now uses the typed reducer and explicit allowed transitions in `src/core/transactions/execution-state.ts`. Submission returns visibly to VALIDATING REVIEW while refreshing wallet state before broadcast. The transfer form explains readiness blockers and offers Retry wallet and asset checks. The shared API client accepts the successful envelope's `error: null`. These code changes preserve the existing visual world; startup captures remain representative of the captured state, while populated/recovery/dialog/receipt states remain visually uncertified. No new comp or shipping raster was created.
+
+Compared the direction contract with `execution-panel.tsx` and Phase 8 CSS. Eligible build-and-review output exposes separate native signing and submission dialogs containing source, recipient, exact base units, prepared fee cap, reviewed hash and expiry. Cancel receives initial focus. Signed XDR is held in memory; the discard action explains that deleting XORN's copy cannot revoke a signature. Confirmation UI retains the original hash, explicit refresh/stop controls and receipt JSON/explorer affordances. These are implementation observations, not live execution certification.
+
+Viewed `.impeccable/review/phase-8/current-transactions/{1440x900,390x844}-full.png`. Both show wallet startup checking/disconnected content and the honest supported-execution explanation. They establish shell, wrapping and empty-state rendering only. No connected transfer form, eligible review, signing/submission dialog, rejection, tracking or receipt state was visually certified. No manual signing or confirmed transfer is certified.
+
+The black-green/lime/cyan palette, Geist and shared shell match the incumbent world. Local 16px execution panels/dialogs and solid readable dialog backing are bounded route treatments, not an approved replacement of shared glass tokens. DESIGN.md and `.impeccable/design.json` remain unchanged. Pre-existing design-document drift (earlier shell geometry and planned-only capabilities versus the incumbent sidebar and implemented review) is recorded without token repairs. No comp or shipping raster was created; captures are review evidence only.

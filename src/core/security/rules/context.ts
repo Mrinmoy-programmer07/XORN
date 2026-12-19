@@ -89,7 +89,9 @@ export const contextRules: SecurityRule[] = [
         `Age below ${c.policy.maximumAgeMs} ms; ledger drift at most ${c.policy.maximumLedgerDrift}.`,
         `Age ${age} ms; ledger drift ${drift}; latest ledger age ${closeAge} ms.`,
         bad
-          ? "Obtain a fresh simulation and ledger observation."
+          ? closeAge < -2000
+            ? "The verified ledger timestamp is more than two seconds ahead of the server clock. Check server time and RPC observations; execution remains blocked."
+            : "Obtain a fresh simulation and ledger observation."
           : "Freshness is bounded observation, not a safety or execution guarantee.",
       );
     },

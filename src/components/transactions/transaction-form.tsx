@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { z } from "zod";
+import { Networks } from "@stellar/stellar-sdk/base";
+import { apiRequest } from "@/lib/api-client";
 import { useWallet } from "@/providers/wallet-provider";
-import { useSecurityAnalysis } from "@/hooks/use-security-analysis";
+import { useTransactionReview } from "@/hooks/use-transaction-review";
 import { SecurityReportPanel } from "@/components/security/security-report";
 import { useSimulation } from "@/hooks/use-simulation";
 import { captureIntent, type IntentSnapshot } from "@/core/transactions/intent";
@@ -19,19 +21,23 @@ import type { TransactionDraft } from "@/core/transactions/draft";
 import { IntentSummary } from "./intent-summary";
 import { SimulationResult } from "./simulation-result";
 import { CopyEvidence } from "./copy-evidence";
+import { ExecutionPanel } from "./execution-panel";
+import { usePolicyPreferences } from "@/hooks/use-policy-preferences";
 type Asset = z.infer<typeof registrySchema>["assets"][number];
 export function TransactionForm() {
   const { state } = useWallet();
+  const policy = usePolicyPreferences();
   return (
     <TransferForm
-      key={`${state.status}:${state.address}:${state.networkStatus}:${state.network?.passphrase}`}
+      key={`${state.status}:${state.address}:${state.networkStatus}:${state.network?.passphrase}:${JSON.stringify(policy)}`}
     />
   );
 }
 function TransferForm() {
+  const policy = usePolicyPreferences();
   const { state, refresh, getSnapshot } = useWallet();
   const simulation = useSimulation({ intelligence: true });
-  const security = useSecurityAnalysis();
+  const security = useTransactionReview();
   const [recipient, setRecipient] = useState(""),
     [amount, setAmount] = useState(""),
     [fee, setFee] = useState(""),
@@ -45,18 +51,36 @@ function TransferForm() {
     [error, setError] = useState(""),
     [loading, setLoading] = useState(false);
   const active = useRef<AbortController | null>(null);
+  const readinessReasons = [
+    ...(loading || simulation.loading || security.loading
+      ? ["A build, simulation or review request is in progress."]
+      : []),
+    ...(!asset
+      ? [
+          assetsLoading
+            ? "Native XLM contract verification is still loading."
+            : assetError || "Native XLM contract verification is unavailable.",
+        ]
+      : []),
+    ...(state.networkStatus !== "TESTNET"
+      ? ["Varial must report the Stellar Testnet passphrase."]
+      : []),
+    ...(state.fundingStatus !== "FUNDED"
+      ? [
+          state.balanceStatus === "LOADING"
+            ? "The source account funding check is still loading."
+            : "Source funding has not been verified. Refresh account information; an unavailable balance does not mean zero.",
+        ]
+      : []),
+  ];
   useEffect(() => {
     const controller = new AbortController();
-    void fetch("/api/stellar/assets", {
-      cache: "no-store",
+    void apiRequest("/api/stellar/assets", registrySchema, {
       signal: controller.signal,
     })
-      .then(async (response) => {
-        const value = registrySchema.safeParse(await response.json());
+      .then((value) => {
         if (controller.signal.aborted) return;
-        if (!response.ok || !value.success)
-          throw new Error("The Testnet asset registry is unavailable.");
-        const supported = value.data.assets[0];
+        const supported = value.assets[0];
         if (
           !supported ||
           supported.verification !== "VERIFIED" ||
@@ -120,9 +144,12 @@ function TransferForm() {
     invalidateSimulation();
     invalidateSecurity();
   }
-  async function build(event: FormEvent) {
+  async function build(event: FormEvent<HTMLFormElement>) {
+    const verify =
+      (event.nativeEvent as SubmitEvent).submitter?.getAttribute("value") ===
+      "review";
     event.preventDefault();
-    if (active.current || simulation.loading) return;
+    if (active.current || simulation.loading || security.loading) return;
     setError("");
     const form = transferInputSchema.safeParse({
       network: "TESTNET",
@@ -167,6 +194,10 @@ function TransferForm() {
       );
       return;
     }
+    if (verify && !fee) {
+      setError("Declare a maximum fee in stroops before verification.");
+      return;
+    }
     const snapshot = captureIntent(form.data);
     setIntent(snapshot);
     setDraft(null);
@@ -188,24 +219,31 @@ function TransferForm() {
         throw new Error(
           "The wallet account or network changed. Capture a new intent.",
         );
-      const response = await fetch("/api/transactions/build", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        signal: AbortSignal.any([
-          controller.signal,
-          AbortSignal.timeout(45000),
-        ]),
-        body: JSON.stringify({ input: form.data, intent: snapshot }),
-      });
-      const body = await response.json();
+      if (verify) {
+        const value = await security.run({
+          mode: "BUILD_AND_REVIEW",
+          input: form.data,
+          intent: snapshot,
+          policy,
+          wallet: {
+            account: current.address,
+            passphrase: current.network?.passphrase,
+          },
+        });
+        if (controller.signal.aborted || active.current !== controller) return;
+        if (value?.draft) setDraft(value.draft);
+        return;
+      }
+      const builtResponse = await apiRequest(
+        "/api/transactions/build",
+        buildResultSchema,
+        {
+          signal: controller.signal,
+          body: { input: form.data, intent: snapshot },
+        },
+      );
       if (controller.signal.aborted) return;
-      if (!response.ok)
-        throw new Error(
-          typeof body?.error?.message === "string"
-            ? `${body.error.code}: ${body.error.message} ${body.error.action ?? ""}`
-            : "Transaction construction is unavailable.",
-        );
-      const value = buildResultSchema.safeParse(body);
+      const value = { success: true, data: builtResponse };
       if (
         !value.success ||
         value.data.intent.id !== snapshot.id ||
@@ -247,12 +285,13 @@ function TransferForm() {
       <h2 id="transfer-title">Build an unsigned XLM transfer</h2>
       <p>
         One direct native XLM Stellar Asset Contract transfer on Testnet. No
-        account creation, trustline changes, signing or submission.
+        account creation or trustline changes. Eligible reviews support
+        separately approved signing and submission.
       </p>
       <form
         className="transaction-form"
         onSubmit={build}
-        aria-busy={loading || simulation.loading}
+        aria-busy={loading || simulation.loading || security.loading}
       >
         <label htmlFor="transfer-asset">Verified test asset</label>
         <select
@@ -359,6 +398,7 @@ function TransferForm() {
               active.current = null;
               setLoading(false);
               invalidateSimulation();
+              invalidateSecurity();
             }}
           />
           I declare a transfer of {amount || "the entered amount"} XLM to{" "}
@@ -381,12 +421,76 @@ function TransferForm() {
             {error}
           </p>
         )}
+        {readinessReasons.length > 0 && (
+          <div id="transfer-readiness" className="wallet-warning" role="status">
+            <p>Simulation is waiting for:</p>
+            <ul>
+              {readinessReasons.map((reason) => (
+                <li key={reason}>{reason}</li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              className="wallet-text-action"
+              disabled={
+                loading ||
+                simulation.loading ||
+                security.loading ||
+                assetsLoading
+              }
+              onClick={async () => {
+                if (active.current) return;
+                edit();
+                const controller = new AbortController();
+                active.current = controller;
+                setLoading(true);
+                try {
+                  await refresh();
+                  if (controller.signal.aborted) return;
+                  setAsset(null);
+                  setAssetError("");
+                  setAssetsLoading(true);
+                  setRegistryRevision((value) => value + 1);
+                } finally {
+                  if (active.current === controller) {
+                    active.current = null;
+                    setLoading(false);
+                  }
+                }
+              }}
+            >
+              Retry wallet and asset checks
+            </button>
+          </div>
+        )}
+        <button
+          type="submit"
+          name="workflow"
+          value="review"
+          className="wallet-action"
+          aria-describedby={
+            readinessReasons.length ? "transfer-readiness" : undefined
+          }
+          disabled={
+            loading ||
+            simulation.loading ||
+            security.loading ||
+            !asset ||
+            state.networkStatus !== "TESTNET" ||
+            state.fundingStatus !== "FUNDED"
+          }
+        >
+          {security.loading
+            ? "Reviewing transaction..."
+            : "Simulate and Verify"}
+        </button>
         <button
           type="submit"
           className="wallet-action"
           disabled={
             loading ||
             simulation.loading ||
+            security.loading ||
             !asset ||
             state.networkStatus !== "TESTNET" ||
             state.fundingStatus !== "FUNDED"
@@ -418,71 +522,78 @@ function TransferForm() {
           </details>
         </section>
       )}
-      {draft && intent && (
-        <div className="inspector-actions">
-          <button
-            type="button"
-            disabled={loading || simulation.loading || security.loading}
-            onClick={async () => {
-              invalidateSimulation();
-              invalidateSecurity();
-              if (!intent.maximumFee) {
-                setError(
-                  "Declare a maximum fee in stroops and build a new intent before verification.",
-                );
-                return;
-              }
-              const controller = new AbortController();
-              active.current = controller;
-              setLoading(true);
-              try {
-                await refresh();
-                if (controller.signal.aborted || active.current !== controller)
-                  return;
-                const current = getSnapshot();
-                if (
-                  current.status !== "CONNECTED" ||
-                  current.address !== intent.sourceAccount ||
-                  current.networkStatus !== "TESTNET" ||
-                  !current.authorized ||
-                  !current.network?.passphrase
-                ) {
-                  setError(
-                    "Wallet identity or network changed. Build and verify again on Stellar Testnet.",
-                  );
-                  return;
-                }
-                await security.run({
-                  xdr: draft.unsignedXdr,
-                  expectedHash: draft.hash,
-                  intent,
-                  wallet: {
-                    account: current.address,
-                    passphrase: current.network.passphrase,
-                  },
-                });
-              } catch (failure) {
-                if (!controller.signal.aborted)
-                  setError(
-                    failure instanceof Error
-                      ? failure.message
-                      : "Wallet refresh failed.",
-                  );
-              } finally {
-                if (active.current === controller) {
-                  active.current = null;
-                  setLoading(false);
-                }
-              }
-            }}
-          >
-            {security.loading ? "Verifying..." : "Simulate and Verify"}
-          </button>
+      {security.review && (
+        <section
+          aria-label="Authenticated review status"
+          className="unsigned-draft"
+        >
+          <h3>Server review: {security.status}</h3>
           <p>
-            Verification requires an explicit maximum fee. Signing and
-            submission are unavailable.
+            {security.review.eligibility.eligibleForSigningReview
+              ? "Security review complete. Ready for signing review."
+              : "Signing review blocked."}
           </p>
-        </div>
+          <ExecutionPanel
+            key={security.review.reviewId}
+            review={security.review}
+          />
+          <p>
+            Review expires {security.review.expiresAt}. This prediction does not
+            guarantee safety or future execution.
+          </p>
+          {security.review.eligibility.blockingReasons.map((reason) => (
+            <p key={reason}>{reason}</p>
+          ))}
+          {security.review.artifact && (
+            <button
+              type="button"
+              disabled={loading || security.loading}
+              onClick={async () => {
+                if (active.current) return;
+                const controller = new AbortController();
+                active.current = controller;
+                setLoading(true);
+                try {
+                  await refresh();
+                  if (
+                    controller.signal.aborted ||
+                    active.current !== controller
+                  )
+                    return;
+                  const current = getSnapshot();
+                  if (
+                    current.status !== "CONNECTED" ||
+                    current.networkStatus !== "TESTNET" ||
+                    current.network?.passphrase !== Networks.TESTNET ||
+                    current.address !== intent?.sourceAccount ||
+                    !current.authorized
+                  ) {
+                    invalidateSecurity(
+                      "Wallet changed. Review again on Stellar Testnet.",
+                    );
+                    return;
+                  }
+                  await security.revalidate();
+                } catch {
+                  if (!controller.signal.aborted)
+                    invalidateSecurity(
+                      "Wallet refresh failed. Review again on Stellar Testnet.",
+                    );
+                } finally {
+                  if (active.current === controller) {
+                    active.current = null;
+                    setLoading(false);
+                  }
+                }
+              }}
+            >
+              {security.status === "VALIDATING_ARTIFACT"
+                ? "Validating review..."
+                : "Revalidate review integrity"}
+            </button>
+          )}
+          {security.validation && <p role="status">{security.validation}</p>}
+        </section>
       )}
       {security.error && (
         <p className="inspector-error" role="alert">
@@ -491,7 +602,12 @@ function TransferForm() {
       )}
       {security.response && draft && (
         <>
-          <SecurityReportPanel report={security.response.security} />
+          <SecurityReportPanel
+            report={security.response.security}
+            eligible={
+              security.review?.eligibility.eligibleForSigningReview ?? false
+            }
+          />
           <SimulationResult
             result={security.response.intelligence.simulation}
             intelligence={security.response.intelligence.report}

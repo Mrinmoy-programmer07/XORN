@@ -1,3 +1,4 @@
+import { apiHandler } from "@/server/api-handler";
 import { getStellarConfig } from "@/config/stellar";
 import { securityInputSchema, analyzeSecurity } from "@/core/security/service";
 import { readLimitedJson } from "@/server/stellar-http";
@@ -8,7 +9,7 @@ import {
 import { BlockchainError } from "@/core/stellar/errors";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export async function POST(request: Request) {
+async function handle(request: Request) {
   return withTransactionAccess(async () => {
     const config = getStellarConfig(),
       parsed = securityInputSchema.safeParse(
@@ -24,4 +25,8 @@ export async function POST(request: Request) {
       );
     return transactionJson(await analyzeSecurity(parsed.data, config));
   });
+}
+
+export function POST(request: Request) {
+  return apiHandler("/api/security/analyze", () => handle(request));
 }

@@ -1,5 +1,67 @@
 # Changelog
 
+## Unreleased - Phase 9 independent technical, security and usability review
+
+- Assessment: PARTIAL PASS overall; all six genuine live scenarios matched targets, full read-only Testnet suite 20/20 and offline suite 539/539 across 38 files passed. Lint/typecheck/format/build passed; final formatting result and actual ledgers/hashes are recorded in IMPLEMENTATION.md. Populated browser/keyboard verification remains open.
+- Fixed misleading health readiness when the alternate recipient was missing: health now returns network-observed prerequisites per scenario and requires all six for overall ready. It explicitly makes no spendability or later-success guarantee.
+- Added five mocked health endpoint regressions, including reproduced missing-alternate failure, absent account, complete prerequisites, missing configuration and sanitized upstream errors. Updated API/Playground documentation.
+- Rechecked strict Testnet/native identity, independent frozen intent, one real simulation, existing engine outcomes, requested authorization semantics, local integrity comparison, honest failed/incomplete evidence and public mode labels. No Playground signing/submission/artifact capability or Phase 8 bypass found within reviewed scope.
+- Independently re-read the earlier real receipt and exercised Phase 8 read-only pre-sign controls. No new wallet signing, submission, funding, deployment, dependency change, commit, push or Phase 10 functionality.
+
+## Unreleased - Phase 9 live simulation-only Security Playground
+
+- Added six predefined wallet-free native XLM SAC demonstrations using operator public Testnet accounts, immutable independent expectations and the existing builder/simulation/intelligence/security engines. Expected teaching targets never determine actual verdicts.
+- Added catalog/run/real-health APIs with strict ID-only input, 1 KiB body limit, no-store envelopes, safe logs and dedicated honest process-local abuse/concurrency limits. No signing, submission, funding, deployment, visitor wallet balances or execution artifacts.
+- Added expected/actual reports, provenance/ledger/hash evidence, diagnostics/authorization/coverage, copy/download, duplicate prevention, real error recovery and unsigned-only one-use Inspector handoff. Preserved lime/cyan glass and all previous execution gates.
+- Allowed an empty permitted authorization action set as a stricter intent declaration; real native transfer scope is flagged, with fail-closed regressions. No additional authorization or token interface support.
+- Final lint/typecheck/format/build passed, with 534 offline tests across 37 files. All six genuine unsigned Testnet scenarios and the actual HTTP/frontend schema passed 7/7; broader read-only integration suite passed 19/19 before the added HTTP case. Mocked results are separate. PARTIAL PASS overall reflects the explicit populated-browser verification limit in IMPLEMENTATION.md.
+- Reject unavailable, unsupported or ledgerless adapter results rather than labelling them live Testnet evidence; added provenance regressions and complete scenario/category metadata.
+- Added reproducible Testnet setup, Playground architecture/API boundaries and three-minute judge guide. Optional Rust contracts/advanced authorization/recorded replay deferred. No Phase 10 work, commits or deployment.
+
+## Unreleased - Phase 8 independent security/functionality/interface review
+
+- Review assessment: PARTIAL PASS overall. Final lint, formatting, typecheck, 508 offline tests/34 files and production build passed; full read-only live suite13/13 and final targeted Phase8 suite4/4 passed. Remaining post-fix wallet/populated visual and clock-operation limits are explicit in IMPLEMENTATION.md.
+
+- Closed an expiry/cancellation window by moving trusted pre-sign validation after asynchronous wallet reads/SDK initialization and requiring current-review guards around the actual Varial request and returned signature. Added SDK and UI-clock regressions; official SDK options unchanged.
+- Cross-bound confirmation/submission evidence to matching hashes, ledgers and receipts; retained verified inclusion on later absent RPC lookups; contradictory send acknowledgements remain unknown without retries.
+- Corrected Activity refresh persistence and account-change cancellation; both successful/failed updates require source identity from hash-verified network evidence, with regressions for tampered/missing ownership. No signed envelopes/artifacts added to storage.
+- Expanded adversarial signed-body tests with correctly re-signed changed arguments/contracts/authorization, plus fabricated confirmation, metadata isolation and late response cases. Corrected stale signing-unavailable copy and current architecture docs.
+- Identified intermittent freshness block as a ledger timestamp2072ms ahead of server beyond the existing2000ms allowance. Kept the guard unchanged, added REVIEW_CLOCK_SKEW diagnostics and regression. Later full read-only live run passed13/13; earlier blocked run is recorded honestly. No new signing, broadcast, replacement, funding, deployment or Phase9 work.
+
+## Unreleased - Phase 8 confirmed-transfer tracking correction
+
+- Independently verified the user-reported confirmed Testnet transfer and an earlier distinct confirmed transfer, each 0.0000002 XLM to the declared recipient. The user verified wallet refresh and matching confirmed local Activity. Actual hashes, ledgers, fees and verification limits are recorded in IMPLEMENTATION.md.
+- Replaced the misleading lower TRACKING label with the actual network tracking status, linked the receipt and focused the outcome region after it mounts. Review expiry does not erase confirmation or trigger another payment.
+- Preserved safe submission-request error details across status refresh without persisting signed payloads or treating uncertainty as failure. Added regression coverage and opt-in read-only confirmed-hash verification. No automatic signing/submission/retry or Phase 9 work.
+
+## Unreleased - Phase 8 secure Testnet execution
+
+- Added explicit Varial envelope signing and separate Testnet broadcast approval for one verified native XLM SAC transfer, supported source-account authorization and a single supported master-key account.
+- Added trusted pre-sign, signed-validation and submission gates binding authenticated prepared bytes, intent/policy, current Testnet identity/ledger/bounds/expiry and source sequence/thresholds; cryptographically verify the source signature. Existing read-only wrappers remain write-free; Inspector stays inspection-only.
+- Added dedicated send/status RPC adapter, original-hash timeout reconciliation, bounded confirmation polling, real-evidence receipt export, confirmation-only balance refresh and honest process-local duplicate controls.
+- Added account-scoped local metadata Activity, live readiness/balance Overview, restrictive Settings and eight-route navigation while preserving lime/cyan liquid glass. No purple, emojis, automatic execution or Phase 9 work.
+- Fixed real SDK timestamp string/number mismatch and successful legacy `error:null` API envelope rejection that prevented asset verification and locked simulation. Added visible readiness blockers/retry and verified generated local server review configuration without printing its Git-ignored key.
+- Added offline cryptographic/security/API/interface regression coverage and read-only real Testnet pre-sign/status/typed-client checks. Lint, typecheck, formatting, 486 offline tests/34 files and production build passed; targeted Phase 8 read-only live tests passed 3/3. Manual Varial signing and a confirmed live transfer remain pending; latest complete live runs each contain one blocking freshness result and are not recorded as all passing. See IMPLEMENTATION.md for exact results and limits.
+
+## Unreleased - Phase 7 independent technical and security review
+
+- Fixed typed-client fallback that could reinterpret malformed/unsupported API envelopes as legacy eligibility responses. Advertised envelope metadata must now validate; genuine legacy responses remain compatible.
+- Bound client revalidation to the exact original artifact expiration; changed expiry clears eligibility. Server validation continues to reject stale/expired/changed context without renewal.
+- Prevented read-only metadata retry starts after the configured caller budget, using monotonic pre/post-backoff checks. Clarified that process-local quotas bound handlers, not distributed clients or all upstream sockets; started SDK calls retain their transport timeout.
+- Added regression coverage for fabricated eligibility envelopes, changed expiry, late retry, spoofed proxy/request-ID headers, authentication before RPC, expiry during ledger retrieval and documented reusable validation. Extended real Testnet checks with modified payload/tag rejection.
+- Passed lint, strict type checking, 449 offline tests/31 files, nine genuine Testnet tests/five files without skips and production build. Production HTTP rejected altered artifacts/transactions/intent/policy, fabricated approval, Mainnet and oversized input; unchanged validation stayed reusable and actual expiry returned 410. Full evidence and final formatting results are in IMPLEMENTATION.md.
+- Overall PARTIAL PASS preserves the existing connected-wallet/populated visual verification limits. No dependency, wallet/private-key handling, signing, submission, funding, deployment or Phase 8 feature was introduced.
+
+## Unreleased - Phase 7 backend orchestration and authenticated reviews
+
+- Added framework-independent TransactionReviewService and unified BUILD_AND_REVIEW / wallet-free INSPECT_XDR API, reusing one actual simulation across intelligence, deterministic rules and reports. Inspector remains inspection-only and never issues execution artifacts.
+- Added server-only HMAC-SHA-256 review artifacts binding exact prepared transaction, source, independent intent, restrictive policy, report/version/ledger/time context; runtime secret readiness and fail-closed missing-key behavior. No predictable/default/persisted secret.
+- Added authenticated prepared-payload validation with exact hashes, intent/policy matching, fresh verified Testnet ledger/bounds and expiry rejection without renewal. Stateless artifacts are reusable until expiration, never wallet signatures or automatic execution permission.
+- Standardized request-ID/schema/safe-error/no-store API envelopes with legacy fields retained, bounded serialization, operational-only logs and shared quotas. Pooled trusted SDK transport, request-scoped metadata reuse and one bounded transient read retry; no simulation cache or automatic simulation retry.
+- Consolidated typed frontend requests, unified Transactions Simulate and Verify, explicit integrity revalidation, lifecycle cancellation/expiry/session invalidation and inspection-only report wording. Preserved existing visual system and compatibility build/raw-inspection paths.
+- Passed 440 offline tests/30 files and nine genuine Testnet tests/five files, plus production review/validation/tamper/network/forgery checks and real wall-clock expiry HTTP 410. Native wallet-free observational Inspector review was observed. Final checks and visual/manual limitations are recorded in IMPLEMENTATION.md; populated visual/connected Varial matrix remains unverified.
+- Added API, backend orchestration, artifact/secret/replay/freshness and Phase 8 execution-design documentation. No dependency addition, signing, submission, funding, deployment, database, user authentication or Phase 8 implementation.
+
 ## Unreleased - Phase 6 intent verification and security rules
 
 - Added sixteen independently testable deterministic rules, restrictive server-validated policies, explainable findings, deterministic verdicts and separate fail-closed future signing-review eligibility.

@@ -1,4 +1,5 @@
 "use client";
+import { apiRequest } from "@/lib/api-client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   simulationResultSchema,
@@ -53,27 +54,23 @@ export function useSimulation(options?: {
       setError("");
       setLoading(true);
       try {
-        const response = await fetch(
-          intelligenceEnabled
-            ? "/api/transactions/intelligence"
-            : "/api/simulate",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              xdr,
-              network: "TESTNET",
-              ...(intelligenceEnabled && reviewedAccount
-                ? { reviewedAccount: reviewedAccount }
-                : {}),
-            }),
-            signal: AbortSignal.any([
-              controller.signal,
-              AbortSignal.timeout(45000),
-            ]),
+        const options = {
+          body: {
+            xdr,
+            network: "TESTNET",
+            ...(intelligenceEnabled && reviewedAccount
+              ? { reviewedAccount }
+              : {}),
           },
-        );
-        const body: unknown = await response.json();
+          signal: controller.signal,
+        };
+        const body = intelligenceEnabled
+          ? await apiRequest(
+              "/api/transactions/intelligence",
+              intelligenceResponseSchema,
+              options,
+            )
+          : await apiRequest("/api/simulate", simulationResultSchema, options);
         if (controller.signal.aborted) return null;
         const intelligence = intelligenceEnabled
           ? intelligenceResponseSchema.safeParse(body)
@@ -87,7 +84,7 @@ export function useSimulation(options?: {
           throw new Error(
             "Transaction intelligence is unavailable or invalid.",
           );
-        if (!response.ok || !parsed.success)
+        if (!parsed.success)
           throw new Error(
             "Simulation evidence is unavailable or invalid. Check Testnet connectivity and retry.",
           );

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { z } from "zod";
+import { apiRequest } from "@/lib/api-client";
 import { Copy, ScanLine, Info } from "lucide-react";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import type { DecodedTransaction } from "@/core/transaction";
@@ -12,6 +14,7 @@ import {
 } from "@/components/security/independent-intent";
 import { useSimulation } from "@/hooks/use-simulation";
 import { SimulationResult } from "@/components/transactions/simulation-result";
+import { decodeTransaction } from "@/core/stellar/decoder";
 
 interface DecodeResponse {
   transaction: DecodedTransaction;
@@ -28,6 +31,41 @@ export function TransactionInspector() {
     reviewedAccount: reviewedAccount || undefined,
   });
   const [input, setInput] = useState("");
+  const [playgroundSource, setPlaygroundSource] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    // Browser storage is read after hydration; Strict Mode cleanup cannot consume
+    // a handoff before the surviving effect receives it.
+    queueMicrotask(() => {
+      if (
+        !mounted ||
+        new URLSearchParams(window.location.search).get("source") !==
+          "playground"
+      )
+        return;
+      try {
+        const stored = sessionStorage.getItem("xorn.inspector.handoff");
+        sessionStorage.removeItem("xorn.inspector.handoff");
+        if (!stored || stored.length > 92000) return;
+        const handoff = z
+          .strictObject({
+            origin: z.literal("PLAYGROUND"),
+            network: z.literal("TESTNET"),
+            xdr: z.string().max(91480),
+          })
+          .parse(JSON.parse(stored));
+        const decoded = decodeTransaction(handoff.xdr, "TESTNET");
+        if (decoded.signatures.present) return;
+        setInput(handoff.xdr);
+        setPlaygroundSource(true);
+      } catch {
+        /* Invalid or unavailable handoff never authorizes anything. */
+      }
+    });
+    return () => {
+      mounted = false;
+    };
+  }, []);
   const [result, setResult] = useState<DecodeResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -55,26 +93,19 @@ export function TransactionInspector() {
     active.current = controller;
     setLoading(true);
     try {
-      const response = await fetch("/api/stellar/decode", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ xdr: input, network: "TESTNET" }),
-        signal: controller.signal,
-      });
-      const body = await response.json();
+      const body = await apiRequest(
+        "/api/stellar/decode",
+        z.custom<DecodeResponse>((v) => {
+          const value = v as DecodeResponse | null;
+          return (
+            !!value?.transaction?.hash &&
+            Array.isArray(value.transaction.operations) &&
+            Array.isArray(value.warnings)
+          );
+        }),
+        { body: { xdr: input, network: "TESTNET" }, signal: controller.signal },
+      );
       if (controller.signal.aborted) return;
-      if (!response.ok)
-        throw new Error(
-          typeof body?.error?.message === "string"
-            ? body.error.message
-            : "The envelope could not be decoded.",
-        );
-      if (
-        !body?.transaction?.hash ||
-        !Array.isArray(body.transaction.operations) ||
-        !Array.isArray(body.warnings)
-      )
-        throw new Error("The decoder returned an invalid response. Try again.");
       setResult(body);
     } catch (failure) {
       if (!controller.signal.aborted)
@@ -103,6 +134,13 @@ export function TransactionInspector() {
   }
   return (
     <div className="inspector-workspace">
+      {playgroundSource && (
+        <p role="status">
+          Unsigned Playground example loaded. Inspector remains inspection-only.
+          Decode or simulate explicitly; no approval or execution eligibility
+          was transferred.
+        </p>
+      )}
       <GlassPanel className="inspection-boundary">
         <Info size={22} aria-hidden="true" />
         <p>
@@ -198,7 +236,7 @@ export function TransactionInspector() {
             {loading
               ? "Decoding transaction structure…"
               : result
-                ? "Structure decoded. Security analysis has not run."
+                ? "Structure decoded. Separately requested security review appears below."
                 : ""}
           </span>
         </div>
@@ -219,6 +257,7 @@ export function TransactionInspector() {
               xdr: input,
               expectedHash: result!.transaction.hash,
               intent: expectations.snapshot(),
+              reviewedAccount: reviewedAccount || undefined,
             });
           }}
         >
@@ -236,7 +275,10 @@ export function TransactionInspector() {
       )}
       {security.response && (
         <>
-          <SecurityReportPanel report={security.response.security} />
+          <SecurityReportPanel
+            report={security.response.security}
+            inspectionOnly
+          />
           <SimulationResult
             result={security.response.intelligence.simulation}
             intelligence={security.response.intelligence.report}

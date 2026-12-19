@@ -1,3 +1,4 @@
+import { ExecutionProvider } from "@/providers/execution-provider";
 import { StrictMode } from "react";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -25,7 +26,9 @@ describe("global wallet interface", () => {
         adapter={adapter}
         accountReader={vi.fn().mockResolvedValue(walletAccount())}
       >
-        <TransactionWalletWorkspace />
+        <ExecutionProvider>
+          <TransactionWalletWorkspace />
+        </ExecutionProvider>
       </WalletProvider>,
     );
     expect(await screen.findByText("10.25 XLM")).toBeVisible();
@@ -60,7 +63,9 @@ describe("global wallet interface", () => {
     sessionStorage.setItem("xorn.wallet.restore", "off");
     render(
       <WalletProvider adapter={walletAdapter()}>
-        <TransactionWalletWorkspace />
+        <ExecutionProvider>
+          <TransactionWalletWorkspace />
+        </ExecutionProvider>
       </WalletProvider>,
     );
     expect(
@@ -80,7 +85,9 @@ describe("global wallet interface", () => {
     const user = userEvent.setup();
     render(
       <WalletProvider adapter={adapter} accountReader={read}>
-        <TransactionWalletWorkspace />
+        <ExecutionProvider>
+          <TransactionWalletWorkspace />
+        </ExecutionProvider>
       </WalletProvider>,
     );
     await user.click(
@@ -104,7 +111,9 @@ describe("global wallet interface", () => {
     const read = vi.fn();
     render(
       <WalletProvider adapter={adapter} accountReader={read}>
-        <TransactionWalletWorkspace />
+        <ExecutionProvider>
+          <TransactionWalletWorkspace />
+        </ExecutionProvider>
       </WalletProvider>,
     );
     expect(await screen.findByText(/Balance reads are paused/)).toBeVisible();
@@ -130,7 +139,9 @@ describe("global wallet interface", () => {
         adapter={walletAdapter()}
         accountReader={vi.fn().mockResolvedValue(result)}
       >
-        <TransactionWalletWorkspace />
+        <ExecutionProvider>
+          <TransactionWalletWorkspace />
+        </ExecutionProvider>
       </WalletProvider>,
     );
     expect(
@@ -170,7 +181,13 @@ describe("global wallet interface", () => {
         </WalletProvider>
       </StrictMode>
     );
-    const view = render(tree(<TransactionWalletWorkspace />));
+    const view = render(
+      tree(
+        <ExecutionProvider>
+          <TransactionWalletWorkspace />
+        </ExecutionProvider>,
+      ),
+    );
     expect(await screen.findByText("10.25 XLM")).toBeVisible();
     view.rerender(tree(<InspectorPage />));
     expect(

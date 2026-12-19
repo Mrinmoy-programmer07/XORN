@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteSidebar } from "@/components/layout/site-sidebar";
 import { WalletProvider } from "@/providers/wallet-provider";
+import { ExecutionProvider } from "@/providers/execution-provider";
 
 export const metadata: Metadata = {
   title: {
@@ -31,18 +32,20 @@ export default function RootLayout({
           Skip to content
         </a>
         <WalletProvider>
-          <div className="workspace">
-            <SiteHeader />
-            <SiteSidebar />
-            <main
-              id="main-content"
-              tabIndex={-1}
-              className="shell main-content"
-            >
-              {children}
-            </main>
-            <SiteFooter />
-          </div>
+          <ExecutionProvider>
+            <div className="workspace">
+              <SiteHeader />
+              <SiteSidebar />
+              <main
+                id="main-content"
+                tabIndex={-1}
+                className="shell main-content"
+              >
+                {children}
+              </main>
+              <SiteFooter />
+            </div>
+          </ExecutionProvider>
         </WalletProvider>
       </body>
     </html>

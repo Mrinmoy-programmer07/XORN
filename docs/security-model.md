@@ -1,10 +1,10 @@
 # XORN security model
 
-Current review capability is documented in the Phase 6 section below and security-engine.md. Earlier numbered phase sections preserve their stage-specific controls/limitations; raw decoding, simulation and intelligence do not themselves issue security decisions.
+Current trusted review and narrow execution capability is documented in the Phase 7/8 sections below, review-artifacts.md and secure-execution.md. Earlier numbered phase sections preserve their stage-specific controls/limitations; raw decoding, simulation and intelligence do not themselves issue security decisions.
 
 ## Phase 2 trust boundary
 
-The application now accepts bounded envelope XDR for structural decoding and performs read-only Testnet connectivity/account reads. Phase 4 simulates supported unsigned native XLM SAC transfers without executing them. It cannot analyze security, approve, sign or submit transactions. The Inspector is functional; other future execution/playground/settings states remain honest placeholders. Phase 3 connects Varial for public-account permission only; account totals remain independent Testnet service reads. The shared Testnet label is configured context; actual node identity is separately verified by the Stellar health, account, asset, builder and simulation services rather than inferred from that label. No wallet credentials, transaction histories or stored reports exist.
+The application now accepts bounded envelope XDR for structural decoding and performs read-only Testnet connectivity/account reads. Phase 4 simulates supported unsigned native XLM SAC transfers without executing them. The Phase 4 simulation service cannot approve, sign or submit; later security and execution services retain separate boundaries. The Inspector remains wallet-free. Phase 8 execution uses a separate strictly gated service; Phase 9 Playground is simulation-only and Settings provides restrictive preferences. Phase 3 connects Varial for public-account permission only; account totals remain independent Testnet service reads. The shared Testnet label is configured context; actual node identity is separately verified by the Stellar health, account, asset, builder and simulation services rather than inferred from that label. Wallet credentials are never requested or retained. Phase 8 Activity stores bounded public metadata only, never signed envelopes or authentication artifacts.
 
 ## Assets and adversaries
 
@@ -27,7 +27,7 @@ Future protected assets are user intent, signing decisions, accurate normalized 
 - Keep requested and granted authorization distinct. Neither authorization trees nor diagnostics are complete internal execution traces.
 - Keep coverage, provenance and limitations attached to the result. Partial, unsupported or unavailable analysis is never safe by default.
 
-## Verdict semantics (future engine)
+## Verdict semantics
 
 | Verdict             | Meaning                                                              |
 | ------------------- | -------------------------------------------------------------------- |
@@ -37,7 +37,7 @@ Future protected assets are user intent, signing decisions, accurate normalized 
 | `SIMULATION_FAILED` | Simulation failed; not a prediction of all future executions         |
 | `INCONCLUSIVE`      | Evidence or supported coverage is insufficient                       |
 
-The current foundation defines these names, but generates no verdicts. `SUCCESS` simulation cannot alone imply `NO_FLAGS`. Future orchestration must enforce consistency between coverage, simulation status, findings, and verdict; TypeScript models alone cannot establish this invariant.
+The Phase 6 engine evaluates these verdicts; raw decoding, simulation and intelligence alone generate no security verdict. `SUCCESS` simulation cannot alone imply `NO_FLAGS`. Future orchestration must enforce consistency between coverage, simulation status, findings, and verdict; TypeScript models alone cannot establish this invariant.
 
 ## Future signing and submission threat boundary
 
@@ -47,7 +47,7 @@ No-flags is no guarantee of safety. Simulation predicts against a ledger and can
 
 ## Implemented controls
 
-Strict TypeScript, Testnet-only Zod configuration, strict intent/asset schemas, canonical bounded amount strings, explicit unsupported operation type, explicit simulation outcome union, no signing/submission paths, no secrets, minimal dependencies, server-allowlisted public Testnet RPC/Horizon reads, non-cached health output, and basic response hardening headers. Errors do not echo environment values. Header navigation includes keyboard focus and a skip link.
+Strict TypeScript, Testnet-only Zod configuration, strict intent/asset schemas, canonical bounded amount strings, explicit unsupported operation type, explicit simulation outcome union, dedicated authenticated signing/submission gates separated from read-only wrappers, server-only review authentication configuration, minimal dependencies, server-allowlisted public Testnet RPC/Horizon reads, non-cached health output, and basic response hardening headers. Errors do not echo environment values. Header navigation includes keyboard focus and a skip link.
 
 ## Limits and future controls
 
@@ -109,8 +109,28 @@ Reports bind to original XDR, simulation UUID/hash/ledger/time, reviewed account
 
 The initial security scope is an unsigned single direct native XLM SAC transfer between standard G-accounts, with one source-account requested transfer scope. All sixteen rules run with PASS/FAIL/INCONCLUSIVE/NOT_APPLICABLE outcomes. Unsupported nested/address/delegate/creation behavior stays blocked; nested scope mismatches are detected where decoded. Exact event/ledger corroboration, verified contract identity and independently supplied expectations are required. Native approve requests can be flagged when their verified interface and argument types match; comprehensive allowance state is unsupported.
 
-Verdict precedence: confirmed HIGH/CRITICAL failure, unsuccessful simulation, incomplete evidence, other violations/warnings, then NO_FLAGS. Only fresh complete NO_FLAGS with valid independent intent and bound unsigned prepared bytes is eligible for future signing review. No signing, submission, bypass or override is implemented. Report hashes establish local consistency only; the public API never accepts client-manufactured evidence. Future execution must revalidate on a trusted server or introduce authenticated review artifacts and independently verify the live wallet and exact signed payload.
+Verdict precedence: confirmed HIGH/CRITICAL failure, unsuccessful simulation, incomplete evidence, other violations/warnings, then NO_FLAGS. Only fresh complete NO_FLAGS with valid independent intent and bound unsigned prepared bytes is eligible for future signing review. Phase 8 adds only supported, explicitly approved execution through trusted gates; no bypass or override is implemented. Report hashes establish local consistency only; the public API never accepts client-manufactured evidence. Future execution must revalidate on a trusted server or introduce authenticated review artifacts and independently verify the live wallet and exact signed payload.
 
-Default freshness is less than 60000 ms, at most 12 observed ledgers of drift, a latest ledger close time within that age (up to 2 seconds future clock tolerance), and earlier intent/transaction/simulation expiration. Policies can only tighten this. Reports record the ledger check at generation; the UI expires them by time, not continuous ledger monitoring. Phase 8 must recheck ledger/network/session immediately before signing. RPC RECORD mode is not authorization enforcement; source-account credentials defer actual authorization to future signature verification. NO_FLAGS never guarantees execution, sequence/reserve/fee validity or safety.
+Default freshness is less than 60000 ms, at most 12 observed ledgers of drift, a latest ledger close time within that age (up to 2 seconds future clock tolerance), and earlier intent/transaction/simulation expiration. Policies can only tighten this. Reports record the ledger check at generation; the UI expires them by time, not continuous ledger monitoring. Phase 8 rechecks ledger/network/session and source signing configuration immediately before signing and submission. RPC RECORD mode is not authorization enforcement; source-account credentials defer actual authorization to future signature verification. NO_FLAGS never guarantees execution, sequence/reserve/fee validity or safety.
 
 The security API validates checksum addresses, contract identities, exact int64-range native amounts, uint32 fee caps, canonical decimal strings, five-minute intent lifetime and strict policy fields. Invalid/unsupported intent receives a structured request error rather than a positive review. Missing intent is valid observational mode, always ineligible. No report, simulation or eligibility is persisted or authenticated; process-local quotas and upstream proxy/retention review remain deployment limitations.
+
+## Phase 7 authenticated server boundary (current)
+
+Only trusted BUILD_AND_REVIEW obtains an authenticated signing-review artifact. Browser reports, unkeyed hashes and browser eligibility never authorize issuance. The HMAC binds exact prepared hash, original identity, independent intent, restrictive policy, report, source, Testnet, engine/rules, ledger/time and expiry. Missing/invalid secret, unknown latest ledger, unsupported or incomplete evidence, any blocked verdict and all Inspector requests fail closed for artifact issuance. The Inspector stays wallet-independent and inspection-only. Top-level unified eligibility is authoritative; nested engine prerequisite eligibility is not an execution permit.
+
+The verifier authenticates bounded canonical tokens with Node cryptography, enforces strict context/versions, recomputes exact prepared unsigned hash and intent/policy fingerprints and independently refreshes actual Testnet identity/latest ledger. Expiry, simulation age/drift, close time and transaction/intent bounds are checked without renewing. Complete artifact/report bindings do not establish ownership, granted authorization, safety or future success. No wallet signature is requested and no transaction can be submitted in this phase.
+
+The server secret stays outside frontend imports, logs and Git; runtime key shape validation cannot prove operator-generated entropy. Configure random 256-bit canonical base64url on all instances and rotate to invalidate outstanding artifacts. Tokens are authenticated but not encrypted, short-lived and reusable until expiration; no single-use claim is made. Cross-instance submission idempotency, exact signed-body/signature verification, current sequence and separate user approval remain Phase 8 prerequisites. No database has been added.
+
+Structured logs are allowlisted operational categories only; request IDs are generated server-side. Bounded bodies/responses/deadlines, strict schemas, allowlisted RPC, bounded read retries and process-local shared quotas apply. No arbitrary client forwarding-header trust. Distributed abuse protection, hosting/proxy retention and complete extension/visual testing remain deployment/manual limitations. See [backend orchestration](backend-orchestration.md), [artifact authentication](review-artifacts.md) and [future execution](secure-execution-design.md).
+
+## Phase 8 execution controls
+
+Only authenticated eligible secure builds can reach separate explicit signing/submission approvals. Complete prepared-body Testnet hash binding, current source master/threshold/sequence state, exact intent/policy fingerprints, fresh verified RPC ledger/bounds/expiry and one valid source Ed25519 signature are independently checked before broadcast. Independent Soroban address/delegate authorization signing, multisig/additional signers, fee bumps and arbitrary operations are rejected. No private wallet keys are accessed; Varial signs, and signed XDR stays in memory. The SDK write method exists only in the dedicated gated execution adapter, without write retries.
+
+Uncertain submission retains and queries its original hash. Actual matching successful RPC inclusion/result is required for confirmation; NOT_FOUND is never proof of failure. Read-only results, local metadata and client booleans cannot authorize execution. Local activity is untrusted account-scoped public metadata, never signed envelopes/artifacts. Duplicate locks/caches and quotas are process-local, not durable/distributed controls. Full reload loses the in-memory payment lock; reconcile stored hashes before another payment. Review expiry never renews, even during wallet approval. Network state can change after validation; safety and execution are never guaranteed. See secure-execution.md and manual-wallet-testing.md for limits and actual certification requirements.
+
+## Phase 9 simulation-only Playground
+
+The Phase 9 public Playground is simulation-only. No signing/submission, authenticated review issuance, funding, deployment or visitor wallet balances. Every response explicitly disables execution; untouched engine prerequisites are not authorization. Strict IDs, bounded JSON, verified Testnet/native SAC and account existence, immutable independent intent, honest failed/missing evidence and dedicated process-local limits apply. Unsigned XDR-only Inspector handoff transfers no approval. See [Playground security boundaries](playground.md).

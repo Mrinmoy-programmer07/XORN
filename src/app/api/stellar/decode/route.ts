@@ -1,3 +1,5 @@
+import { withTransactionAccess } from "@/server/transaction-http";
+import { apiHandler } from "@/server/api-handler";
 import { z } from "zod";
 import { getStellarConfig } from "@/config/stellar";
 import { stellarNetworkSchema } from "@/core/shared";
@@ -9,7 +11,7 @@ import { errorResponse, readLimitedJson } from "@/server/stellar-http";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function POST(request: Request) {
+async function handle(request: Request) {
   try {
     const config = getStellarConfig();
     const body = await readLimitedJson(
@@ -52,4 +54,10 @@ export async function POST(request: Request) {
   } catch (error) {
     return errorResponse(error);
   }
+}
+
+export function POST(request: Request) {
+  return apiHandler("/api/stellar/decode", () =>
+    withTransactionAccess(() => handle(request)),
+  );
 }

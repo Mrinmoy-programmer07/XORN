@@ -1,3 +1,4 @@
+import { apiHandler } from "@/server/api-handler";
 import { getStellarConfig } from "@/config/stellar";
 import { nativeAsset, verifyNativeAsset } from "@/core/stellar/assets";
 import { BlockchainError, safeBlockchainError } from "@/core/stellar/errors";
@@ -7,7 +8,7 @@ import {
 } from "@/server/transaction-http";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export async function GET(request: Request) {
+async function handle(request: Request) {
   return withTransactionAccess(async () => {
     if (new URL(request.url).searchParams.size)
       throw new BlockchainError(
@@ -29,4 +30,8 @@ export async function GET(request: Request) {
       });
     }
   });
+}
+
+export function GET(request: Request) {
+  return apiHandler("/api/stellar/assets", () => handle(request));
 }

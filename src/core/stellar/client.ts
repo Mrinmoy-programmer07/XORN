@@ -1,4 +1,5 @@
 import "server-only";
+import { retryRead } from "./read-retry";
 import { Server } from "@stellar/stellar-sdk/rpc";
 import { Account } from "@stellar/stellar-sdk/base";
 import { z } from "zod";
@@ -81,7 +82,20 @@ export async function boundedRequest<T>(
     if (timer) clearTimeout(timer);
   }
 }
+const readers = new Map<string, RpcReader>();
 export function createRpcReader(config: StellarConfig): RpcReader {
+  verifyTestnet(config.passphrase);
+  if (
+    config.network !== "TESTNET" ||
+    config.rpcUrl !== "https://soroban-testnet.stellar.org"
+  )
+    throw new BlockchainError(
+      "NETWORK_MISMATCH",
+      "Only the official Testnet RPC is supported.",
+    );
+  const key = `${config.rpcUrl}:${config.timeoutMs}`;
+  const cached = readers.get(key);
+  if (cached) return cached;
   const server = new Server(config.rpcUrl, {
     allowHttp: false,
     timeout: config.timeoutMs,
@@ -89,17 +103,31 @@ export function createRpcReader(config: StellarConfig): RpcReader {
   server.httpClient.defaults.maxRedirects = 0;
   server.httpClient.defaults.maxContentLength = 2 * 1024 * 1024;
   // Expose read-only methods, never the SDK simulation/submission surface.
-  return {
-    getHealth: () => server.getHealth(),
-    getNetwork: () => server.getNetwork(),
-    getLatestLedger: () => server.getLatestLedger(),
-    getAccount: (address) => server.getAccount(address),
+  const reader: RpcReader = {
+    getHealth: () => retryRead(() => server.getHealth(), config.timeoutMs),
+    getNetwork: () => retryRead(() => server.getNetwork(), config.timeoutMs),
+    getLatestLedger: () =>
+      retryRead(() => server.getLatestLedger(), config.timeoutMs),
+    getAccount: (address) =>
+      retryRead(() => server.getAccount(address), config.timeoutMs),
   };
+  if (readers.size >= 8) readers.clear();
+  readers.set(key, reader);
+  return reader;
 }
 export function createStellarClient(
   config: StellarConfig,
   reader = createRpcReader(config),
 ) {
+  verifyTestnet(config.passphrase);
+  if (
+    config.network !== "TESTNET" ||
+    config.rpcUrl !== "https://soroban-testnet.stellar.org"
+  )
+    throw new BlockchainError(
+      "NETWORK_MISMATCH",
+      "Only the official Testnet RPC is supported.",
+    );
   const call = <T>(request: () => Promise<T>) =>
     boundedRequest(request, config.timeoutMs);
   async function getNetwork() {

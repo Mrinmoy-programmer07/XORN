@@ -4,10 +4,12 @@ import { buttonVariants } from "@/components/ui/button";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { WorkflowSculpture } from "@/components/overview/workflow-sculpture";
 import { CapabilityGrid } from "@/components/overview/capability-grid";
+import { LiveOverview } from "@/components/overview/live-overview";
 
 export default function Home() {
   return (
     <>
+      <LiveOverview />
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <h1 id="hero-title">
@@ -45,11 +47,13 @@ export default function Home() {
           <Info size={23} aria-hidden="true" />
         </div>
         <div>
-          <h2>The foundation is here. The engine comes next.</h2>
+          <h2>Evidence before each Testnet signature.</h2>
           <p>
             Structural XDR inspection, Varial public-account access and
-            supported Testnet simulation are available. Full security analysis
-            and execution are not yet available.
+            supported Testnet simulation and independent intent review are
+            available. Eligible native XLM SAC transfers support separately
+            approved Varial signing and Testnet submission. Scope and evidence
+            limits remain explicit.
           </p>
         </div>
         <Link href="/docs">Explore the scope</Link>

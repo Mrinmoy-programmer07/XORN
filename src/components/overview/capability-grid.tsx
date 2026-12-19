@@ -11,7 +11,7 @@ export function CapabilityGrid() {
           <span className="muted">More understanding.</span>
         </h2>
         <div>
-          <span className="planned-label">Planned capabilities</span>
+          <span className="planned-label">Supported analysis scope</span>
           <p>
             The infrastructure for a more
             <br />
@@ -31,8 +31,8 @@ export function CapabilityGrid() {
             transaction.
           </h3>
           <p>
-            Decode declared transaction structure now. Asset movement analysis
-            follows in Phase 5, before reviewed execution.
+            Decode transaction structure and compare supported predicted asset
+            movements before reviewed Testnet execution.
           </p>
           <div className="decoder-visual" aria-hidden="true">
             <span className="code-fragment">XDR</span>
@@ -48,7 +48,7 @@ export function CapabilityGrid() {
         <GlassPanel className="capability-card authorization-card">
           <div className="capability-topline">
             <GitBranch size={27} aria-hidden="true" />
-            <span>Phase 5 · Planned</span>
+            <span>Authorization evidence available</span>
           </div>
           <h3>
             Follow the
@@ -72,7 +72,7 @@ export function CapabilityGrid() {
         <GlassPanel className="capability-card intent-card">
           <div className="capability-topline">
             <Fingerprint size={27} aria-hidden="true" />
-            <span>Phase 6 · Planned</span>
+            <span>Intent verification available</span>
           </div>
           <h3>
             Keep intent

@@ -4,6 +4,7 @@ export type WalletErrorCode =
   | "WALLET_NOT_INSTALLED"
   | "WALLET_NOT_AUTHORIZED"
   | "WALLET_CONNECTION_REJECTED"
+  | "WALLET_SIGNATURE_REJECTED"
   | "WALLET_CONNECTION_FAILED"
   | "WALLET_LOCKED"
   | "WALLET_DISCONNECTED"
@@ -25,6 +26,12 @@ export interface WalletNetwork {
   name: string;
   passphrase: string;
 }
+export interface SigningReviewGuard {
+  /** Trusted fresh preflight, after asynchronous wallet reads and before the popup. */
+  beforeRequest(): Promise<void>;
+  /** Reject invalidated sessions/reviews, including expiry during wallet approval. */
+  assertCurrent(): void;
+}
 export interface WalletAdapter {
   installed(): Promise<boolean>;
   allowed(): Promise<boolean>;
@@ -33,6 +40,12 @@ export interface WalletAdapter {
   network(): Promise<WalletNetwork>;
   disconnect(): Promise<void>;
   watchChanges?(onChange: () => void): Promise<() => void>;
+  /** Explicit user-confirmed envelope signing only; never submission. */
+  signTransaction?(
+    preparedXdr: string,
+    address: string,
+    review: SigningReviewGuard,
+  ): Promise<string>;
 }
 export interface WalletState {
   provider: "VARIAL";

@@ -1,3 +1,4 @@
+import { apiHandler } from "@/server/api-handler";
 import { getStellarConfig } from "@/config/stellar";
 import { buildInputSchema } from "@/core/transactions/contracts";
 import { buildTransfer } from "@/core/transactions/builder";
@@ -9,7 +10,7 @@ import {
 import { BlockchainError } from "@/core/stellar/errors";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-export async function POST(request: Request) {
+async function handle(request: Request) {
   return withTransactionAccess(async () => {
     const body = buildInputSchema.safeParse(
       await readLimitedJson(request, 8192),
@@ -32,4 +33,8 @@ export async function POST(request: Request) {
       ),
     );
   });
+}
+
+export function POST(request: Request) {
+  return apiHandler("/api/transactions/build", () => handle(request));
 }

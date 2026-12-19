@@ -1,6 +1,6 @@
-# Secure transaction lifecycle (planned)
+# Secure transaction lifecycle
 
-No steps below are implemented in Phase 1.1. They define the future Secure Transactions mode, separate from wallet-free unsigned XDR inspection and controlled Security Playground scenarios. The MVP remains Testnet-only. There is no interception of transactions from unrelated applications and no system-wide transaction firewall.
+Phase 1.1 originally defined these steps; Phase 8 now implements them for the narrow native XLM SAC execution scope, separate from wallet-free unsigned XDR inspection and controlled Security Playground scenarios. The MVP remains Testnet-only. There is no interception of transactions from unrelated applications and no system-wide transaction firewall.
 
 ## Required sequence
 
@@ -21,11 +21,11 @@ No steps below are implemented in Phase 1.1. They define the future Secure Trans
 
 ## Review binding and invalidation
 
-The future review record must bind the immutable transaction payload/hash, independent intent, source/public wallet account, network passphrase, simulation ledger/time and expiry rules, evidence coverage, and policy/version. Exact canonical envelope comparison and hash rules must be verified against official Stellar SDK types in their implementation phases. Do not invent serialization or signature semantics in this refinement.
+The authenticated review record binds the immutable transaction payload/hash, independent intent, source/public wallet account, network passphrase, simulation ledger/time and expiry rules, evidence coverage, and policy/version. Exact canonical envelope comparison and hash rules must be verified against official Stellar SDK types in their implementation phases. Do not invent serialization or signature semantics in this refinement.
 
 Account changes, network changes, transaction modifications and stale simulation results invalidate the previous review and both approvals. Intent/policy changes, disconnect, rejected signatures and unexpected wallet responses do likewise. Discard pending results for obsolete sessions. Never silently mutate a reviewed transaction, even to refresh fees, sequence or expiration; return to construction/simulation/review and obtain new approvals.
 
-Staleness thresholds and ledger validity rules must be defined and tested before execution is enabled. No universal freshness duration is asserted here. A review remaining on screen does not imply it remains valid.
+Default review freshness is strictly less than 60 seconds with at most 12 ledgers of drift, further bounded by intent/transaction expiry. Restrictive policy preferences can tighten these limits. Signing and submission revalidate current evidence; expiry never renews. A review remaining on screen does not imply it remains valid.
 
 ## Fail-closed execution boundary
 

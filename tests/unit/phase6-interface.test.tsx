@@ -11,7 +11,10 @@ import { afterEach, describe, it, expect, vi } from "vitest";
 import { useSecurityAnalysis } from "@/hooks/use-security-analysis";
 import { SecurityReportPanel } from "@/components/security/security-report";
 import { TransactionInspector } from "@/components/inspector/transaction-inspector";
-import { securityTransport } from "../fixtures/security-transport";
+import {
+  inspectorReviewTransport,
+  securityTransport,
+} from "../fixtures/security-transport";
 import { SOURCE } from "../fixtures/stellar";
 afterEach(() => {
   vi.useRealTimers();
@@ -61,7 +64,9 @@ describe("Phase 6 security interface with explicit synthetic transport", () => {
   });
   it("posts only trusted-pipeline inputs and validates observational report context", async () => {
     const fixture = securityTransport(),
-      fetcher = vi.fn().mockResolvedValue(Response.json(fixture));
+      fetcher = vi
+        .fn()
+        .mockResolvedValue(Response.json(inspectorReviewTransport(fixture)));
     vi.stubGlobal("fetch", fetcher);
     const { result } = renderHook(() => useSecurityAnalysis());
     await act(async () => {
@@ -72,6 +77,7 @@ describe("Phase 6 security interface with explicit synthetic transport", () => {
     });
     expect(result.current.response?.security.verdict).toBe("INCONCLUSIVE");
     expect(JSON.parse(fetcher.mock.calls[0]![1].body)).toEqual({
+      mode: "INSPECT_XDR",
       xdr: "synthetic unsigned XDR",
       network: "TESTNET",
     });
@@ -101,12 +107,17 @@ describe("Phase 6 security interface with explicit synthetic transport", () => {
     });
     act(() => result.current.invalidate());
     await act(async () => {
-      finish(Response.json(fixture));
+      finish(Response.json(inspectorReviewTransport(fixture)));
       await pending;
     });
     expect(result.current.response).toBeNull();
     vi.useFakeTimers();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(fixture)));
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(Response.json(inspectorReviewTransport(fixture))),
+    );
     await act(async () => {
       await result.current.run({
         xdr: "fixture",
@@ -120,7 +131,12 @@ describe("Phase 6 security interface with explicit synthetic transport", () => {
   });
   it("rejects a report for a changed hash and clears old results", async () => {
     const fixture = securityTransport();
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(fixture)));
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue(Response.json(inspectorReviewTransport(fixture))),
+    );
     const { result } = renderHook(() => useSecurityAnalysis());
     await act(async () => {
       await result.current.run({
@@ -158,7 +174,7 @@ describe("Phase 6 security interface with explicit synthetic transport", () => {
               },
               simulation: { eligible: false, reason: "Synthetic UI scope" },
             })
-          : Response.json(fixture),
+          : Response.json(inspectorReviewTransport(fixture)),
       ),
     );
     render(<TransactionInspector />);
