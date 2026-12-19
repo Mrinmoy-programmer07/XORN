@@ -12,7 +12,16 @@ export function determineVerdict(
     return "HIGH_RISK";
   if (rules.some((r) => r.ruleId === "XORN-009" && r.outcome === "FAIL"))
     return "SIMULATION_FAILED";
-  if (rules.length !== 16 || new Set(rules.map((r) => r.ruleId)).size !== 16)
+  const ids = new Set(rules.map((r) => r.ruleId));
+  if (
+    rules.length !== 16 ||
+    ids.size !== 16 ||
+    Array.from(
+      { length: 16 },
+      (_, i) => `XORN-${String(i + 1).padStart(3, "0")}`,
+    ).some((id) => !ids.has(id)) ||
+    rules.some((r) => r.outcome === "NOT_APPLICABLE" && r.ruleId !== "XORN-006")
+  )
     return "INCONCLUSIVE";
   if (rules.some((r) => r.outcome === "INCONCLUSIVE")) return "INCONCLUSIVE";
   if (rules.some((r) => r.outcome === "FAIL")) return "WARNING";

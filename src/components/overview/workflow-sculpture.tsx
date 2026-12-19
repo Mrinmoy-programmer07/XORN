@@ -11,7 +11,7 @@ const stages = [
     icon: Fingerprint,
     title: "Your intent comes first.",
     description:
-      "Independently declare the action, asset, recipient, and limits you expect. This planned workflow never takes intent from an untrusted transaction.",
+      "Independently declare the action, asset, recipient, and limits you expect. This workflow never takes intent from an untrusted transaction.",
   },
   {
     name: "Evidence",
@@ -56,13 +56,13 @@ export function WorkflowSculpture() {
       </GlassPanel>
       <GlassPanel className="workflow-console">
         <div className="workflow-console-top">
-          <span>Planned workflow</span>
+          <span>Review workflow</span>
           <span>Stellar / Soroban</span>
         </div>
         <div
           className="workflow-switch"
           role="group"
-          aria-label="Explore the planned workflow"
+          aria-label="Explore the review workflow"
         >
           {stages.map(({ name }, index) => (
             <button

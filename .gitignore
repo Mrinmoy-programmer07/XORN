@@ -37,3 +37,6 @@ wallets/
 .impeccable/live/sessions/
 .impeccable/live/previews/
 .impeccable/live/cache/
+
+packages/sdk/dist/
+*.tgz

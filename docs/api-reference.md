@@ -1,5 +1,23 @@
 # XORN API — schema 1.0
 
+## Phase 10 versioned analysis API
+
+Five wallet-independent endpoints use an explicit v1 envelope: `{apiVersion:"1",schemaVersion:"1.0",requestId,success,data}` or `{apiVersion:"1",schemaVersion:"1.0",requestId,success:false,error:{code,message,retryable}}`. Request IDs are returned in X-Request-Id. No-store applies to all responses. Existing unversioned application routes retain their original contracts.
+
+| Method/path                | Input                                     | Successful data                                                                       |
+| -------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------- |
+| GET `/api/v1/health`       | None                                      | available:true, actual verified RPC readiness/latest ledger, limitations and boundary |
+| GET `/api/v1/capabilities` | None                                      | Actual versions, supported envelopes/operations/assets/categories,16 rules and limits |
+| POST `/api/v1/decode`      | `{xdr,network?:"TESTNET"}`                | boundary and structural transaction (hash, operations, signatures, limits)            |
+| POST `/api/v1/simulate`    | `{xdr,network?:"TESTNET"}`                | boundary and normalized actual simulation                                             |
+| POST `/api/v1/analyze`     | `{xdr,intent,policy?,network?:"TESTNET"}` | boundary, advisory report, simulation and intelligence                                |
+
+POST bodies are strict JSON objects, maximum110000 actual bytes; decoded XDR maximum65536 bytes (or stricter configured limit). Signed envelopes are structural-decode-only. Intent schema1.1 is independently declared with exact integer-string financial values; policy reuses actual supported restrictive engine controls. Unknown input fields, fabricated verdicts/artifacts, invalid XDR/network/intent/policy are rejected. Public report omits signing eligibility, wallet context and internal report ID; engineReportFingerprint is opaque correlation, never authorization. Boundary is always `{mode:"ANALYSIS_ONLY",executionEnabled:false,artifact:null}`.
+
+Valid findings/failed/restore/inconclusive simulations remain domain data with actual status and evidence. Transport/schema errors use structured4xx/5xx; rate rejection429 has Retry-After60. Public process-local quota:2 concurrent,20 starts/minute shared across callers. It is neither distributed nor per-IP protection. Response limit2097152 bytes; SDK default timeout45s without retries. Existing RPC timeout/freshness controls still apply.
+
+OPTIONS is deliberately supported only here. Exact allowed origins come from `XORN_DEVELOPER_ORIGINS` (comma-separated HTTPS origins or HTTP loopback), plus same-origin; requests omit credentials. Unknown origins fail403, invalid allowlist configuration503 for origin-bearing requests, unsupported preflight methods/headers400. No-Origin Node clients remain public. No wildcard, credentialed browser access or CORS expansion to execution routes. API console and type/schema references: [SDK](sdk-reference.md), [integration guide](integration-guide.md), `/developers`.
+
 All endpoints are Testnet-only and no-store. Read/review services remain public; Phase 8 execution endpoints require authenticated short-lived review artifacts and verified source signatures, not a browser eligibility assertion. No user-login system is introduced. Success uses `{success:true, requestId, schemaVersion:"1.0", data, limitations}`. Existing top-level domain fields remain alongside `data` for backward compatibility; new consumers should use `data`. The typed client rejects malformed or unsupported API envelopes instead of interpreting their legacy top-level fields as success. `X-Request-Id` matches the generated UUID. Never treat a nested eligibility boolean or report hash as an authenticated approval. Review modes use the unified top-level issuance eligibility.
 
 Errors use `{success:false, requestId, schemaVersion:"1.0", error:{code,message,retryable,action?}}`. High-risk/blocked reports are successful API responses with a blocked domain outcome, not server exceptions. Degraded health uses HTTP 503. Unknown internal errors use 500 without stacks. JSON POST bodies reject extra fields and caller RPC URLs. The limits and process-local quota scope are in [backend orchestration](backend-orchestration.md).

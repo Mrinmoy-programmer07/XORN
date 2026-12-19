@@ -1,6 +1,6 @@
 # Security rules, version 1.0
 
-All sixteen checks run deterministically. Missing evidence yields INCONCLUSIVE. Every FAIL/INCONCLUSIVE blocks future signing-review eligibility. Confirmed high findings remain visible when other checks are incomplete. Policy restrictions intersect independent intent; they never replace or weaken it. See [engine](security-engine.md) for precedence and trust boundaries.
+All sixteen checks run deterministically. Missing essential evidence yields INCONCLUSIVE; XORN-009 explicitly fails any non-SUCCESS simulation outcome. Every FAIL/INCONCLUSIVE blocks future signing-review eligibility. Confirmed high findings remain visible when other checks are incomplete. Policy restrictions intersect independent intent; they never replace or weaken it. See [engine](security-engine.md) for precedence and trust boundaries.
 
 | Rule     | Default severity | Comparison and evidence                                                                                                                                                                                                                                                                           |
 | -------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

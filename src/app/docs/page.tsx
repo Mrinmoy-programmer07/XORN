@@ -14,6 +14,7 @@ export default function DocumentationPage() {
           <a href="#stellar">Stellar integration</a>
           <a href="#security">Security boundaries</a>
           <a href="#health">Application health</a>
+          <a href="#developer-sdk">Developer SDK</a>
         </nav>
       </aside>
       <article className="docs-copy">
@@ -45,17 +46,18 @@ export default function DocumentationPage() {
             independent intent verification, deterministic policies and security
             reports. Phase 7 adds unified server review, authenticated
             short-lived artifacts and exact prepared-transaction validation.
-            Inspector remains inspection-only. Demonstration contracts and the
-            SDK remain planned. The <Link href="/playground">playground</Link>{" "}
-            runs six wallet-free, unsigned Testnet scenarios with real analysis
-            and no execution authorization. Secure transactions now connects
-            Varial and displays supported Testnet balances. Phase 8 adds native
-            XLM SAC envelope signing, trusted signature validation and
-            separately approved Testnet submission, confirmation and receipts.
-            Activity contains local metadata; Settings offers restrictive policy
-            and connection preferences. Developer Hub remains planned. The
-            global wallet control requests public account access; execution
-            requires two separate approvals in Transactions.
+            Inspector remains inspection-only. Custom demonstration contracts
+            remain deferred. The <Link href="/playground">playground</Link> runs
+            six wallet-free, unsigned Testnet scenarios with real analysis and
+            no execution authorization. Secure transactions now connects Varial
+            and displays supported Testnet balances. Phase 8 adds native XLM SAC
+            envelope signing, trusted signature validation and separately
+            approved Testnet submission, confirmation and receipts. Activity
+            contains local metadata; Settings offers restrictive policy and
+            connection preferences. Developer Hub exposes the standalone
+            analysis SDK and live API console. The global wallet control
+            requests public account access; execution requires two separate
+            approvals in Transactions.
           </p>
         </section>
         <section id="architecture">
@@ -64,8 +66,9 @@ export default function DocumentationPage() {
             The implemented review pipeline separates transaction decoding,
             simulation, supported asset and authorization intelligence,
             independent intent verification, policy evaluation, and report
-            generation. Core logic will remain independent of React and API
-            handlers so a future SDK can reuse it.
+            generation. Core logic remains independent of React and API
+            handlers. The SDK uses versioned HTTP endpoints that reuse this
+            pipeline.
           </p>
           <p>
             The repository’s <code>IMPLEMENTATION.md</code> tracks Phase 1.1 and
@@ -93,8 +96,8 @@ export default function DocumentationPage() {
             Signatures are counted, not verified. A supplied Testnet context
             determines the transaction hash; unsigned XDR does not independently
             identify its network. Supported unsigned native XLM SAC transfers
-            can be simulated separately. No signing, submission or full security
-            analysis is available.
+            can be simulated and reviewed separately. The decoding endpoint does
+            not sign, submit or issue security verdicts.
           </p>
           <p>
             <a href="/api/stellar/health">GET /api/stellar/health</a>{" "}
@@ -118,18 +121,19 @@ export default function DocumentationPage() {
           <p>
             Drafts expire after five minutes; simulation evidence expires after
             sixty seconds or transaction expiry, whichever comes first.
-            Preparation has a separate unsigned XDR/hash and requires future
-            security review. Fees, requested authorizations, diagnostics and
-            available raw ledger changes are evidence, never a safety verdict.
+            Preparation has a separate unsigned XDR/hash and requires a fresh
+            security review before signing. Fees, requested authorizations,
+            diagnostics and available raw ledger changes are evidence, never a
+            safety verdict.
           </p>
         </section>
         <section id="security">
           <h2>Security boundaries</h2>
           <ul>
-            <li>Stellar Testnet only for the initial MVP.</li>
+            <li>Stellar Testnet exclusively, permanently.</li>
             <li>
               No private keys or recovery phrases. No automatic signing or
-              automatic submission. Future wallet signing and Testnet submission
+              automatic submission. Wallet signing and Testnet submission
               require explicit user authorization.
             </li>
             <li>
@@ -170,6 +174,21 @@ export default function DocumentationPage() {
             application; it does not verify Stellar RPC connectivity. Stellar
             connectivity is reported separately at{" "}
             <code>/api/stellar/health</code>.
+          </p>
+        </section>
+        <section id="developer-sdk">
+          <h2>Developer SDK and versioned analysis API</h2>
+          <p>
+            The unpublished MIT @xorn/sdk package exposes wallet-independent
+            health, capabilities, decode, simulate and analyze methods through
+            analysis-only /api/v1 endpoints. No execution eligibility or
+            authenticated artifact is returned.
+          </p>
+          <p>
+            <Link href="/developers">Developer Hub and live API console</Link>{" "}
+            and <Link href="/developers/source">SDK source</Link>. Repository
+            references: docs/sdk-reference.md, docs/integration-guide.md and
+            packages/sdk/README.md.
           </p>
         </section>
       </article>

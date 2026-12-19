@@ -3,25 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "XORN — Know what you sign, before you sign.",
+  "description": "XORN \u2014 Know what you sign, before you sign.",
   "engines": {
     "node": ">=24.0.0 <25",
     "npm": ">=11 <12"
   },
   "scripts": {
-    "predev": "node scripts/prepare-next.mjs",
+    "predev": "npm run sdk:build && node scripts/prepare-next.mjs",
     "dev": "next dev --webpack",
-    "prebuild": "node scripts/prepare-next.mjs",
+    "prebuild": "npm run sdk:build && node scripts/prepare-next.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
-    "pretypecheck": "node scripts/prepare-next.mjs",
+    "pretypecheck": "npm run sdk:build && node scripts/prepare-next.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:stellar:live": "vitest run --config vitest.live.config.ts"
+    "test:stellar:live": "vitest run --config vitest.live.config.ts",
+    "sdk:sync": "node scripts/sync-sdk-contracts.mjs",
+    "sdk:check": "node scripts/sync-sdk-contracts.mjs --check",
+    "sdk:build": "npm run sdk:check && npm run build --workspace @xorn/sdk",
+    "sdk:test": "npm run test --workspace @xorn/sdk",
+    "sdk:pack": "node scripts/pack-sdk.mjs"
   },
   "overrides": {
     "@stellar/varial-sdk": {
@@ -66,5 +71,9 @@
     "typescript": "5.9.3",
     "vite": "7.3.8",
     "vitest": "5.1.2"
-  }
+  },
+  "license": "MIT",
+  "workspaces": [
+    "packages/sdk"
+  ]
 }

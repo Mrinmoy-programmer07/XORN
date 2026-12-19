@@ -4,9 +4,13 @@
 
 Desktop-first, open-source transaction security and intent verification workspace for Stellar and Soroban. Built for **Stellar Build Your Bridge · Open / Builder Tools**. Permanent MVP network: **Stellar Testnet only**, across all development phases.
 
+XORN is also reusable developer infrastructure: the MIT `@xorn/sdk` HTTP client, versioned analysis-only APIs and a working [Developer Hub](http://localhost:3000/developers). See the [SDK reference](docs/sdk-reference.md), [integration guide](docs/integration-guide.md) and [examples](examples/README.md). The package is locally packable and unpublished.
+
+Phase 11 assessment: **PARTIAL PASS**. Current-build manual Varial execution is a release blocker; historical execution evidence and automated tests do not replace that gate. See [audit](docs/security-audit.md), [release readiness](docs/release-readiness.md) and [test matrix](docs/test-matrix.md).
+
 ## Development status
 
-Phases 1 and 1.1 are complete. Phase 2 implements read-only Stellar Testnet RPC/account services, checksum-aware address validation, exact amount utilities, real structural XDR decoding and a functional Transaction Inspector. Phase 3 adds Varial public-account connection, Testnet enforcement, session monitoring and real supported classic balances. Phase 4 implements verified native XLM SAC unsigned transfers, independent intent capture, real Testnet simulation and separately hashed unsigned preparation. Phase 5 adds supported predicted transfer intelligence, native balance corroboration, exact gross/net totals, requested authorization trees, diagnostics and coverage. Phase 6 implements sixteen deterministic checks, independently declared intent verification, restrictive policies, security reports and fail-closed future signing-review eligibility. Phase 7 adds unified build/review orchestration, authenticated short-lived server artifacts and exact prepared-transaction integrity/freshness validation. Inspector remains inspection-only and never issues execution authorization. Phase 8 adds separately approved native XLM SAC signing/submission, network confirmation, receipts and local metadata activity. Manual signing, separately approved submission, confirmation and wallet/Activity refresh were verified; deployment and funding are not implemented. Decoding is not a safety verdict. See [Stellar integration](docs/stellar-integration.md) for supported operations, limits and source references.
+Phases 1 and 1.1 are complete. Phase 2 implements read-only Stellar Testnet RPC/account services, checksum-aware address validation, exact amount utilities, real structural XDR decoding and a functional Transaction Inspector. Phase 3 adds Varial public-account connection, Testnet enforcement, session monitoring and real supported classic balances. Phase 4 implements verified native XLM SAC unsigned transfers, independent intent capture, real Testnet simulation and separately hashed unsigned preparation. Phase 5 adds supported predicted transfer intelligence, native balance corroboration, exact gross/net totals, requested authorization trees, diagnostics and coverage. Phase 6 implements sixteen deterministic checks, independently declared intent verification, restrictive policies, security reports and fail-closed future signing-review eligibility. Phase 7 adds unified build/review orchestration, authenticated short-lived server artifacts and exact prepared-transaction integrity/freshness validation. Inspector remains inspection-only and never issues execution authorization. Phase 8 adds separately approved native XLM SAC signing/submission, network confirmation, receipts and local metadata activity. Historical December 18 signing, separately approved submission, confirmation and wallet/Activity refresh were verified; current-build manual execution certification remains pending; deployment and funding are not implemented. Decoding is not a safety verdict. See [Stellar integration](docs/stellar-integration.md) for supported operations, limits and source references.
 
 ## Run locally
 
@@ -26,9 +30,9 @@ Open the local URL printed by Next.js (normally http://localhost:3000). No envir
 | `/inspector`                     | Wallet-free structural decoder plus eligible unsigned native SAC simulation; signed/classic inspection only  |
 | `/scanner`                       | HTTP 308 redirect to `/inspector` (query preserved)                                                          |
 | `/playground`                    | Security Playground; six wallet-free, simulation-only Testnet scenarios                                      |
-| `/developers`                    | Developer Hub; read-only APIs available, security API implemented; SDK planned                               |
+| `/developers`                    | Developer Hub; versioned analysis APIs, standalone local SDK and live API console                            |
 | `/docs`                          | Current scope, architecture and security boundaries                                                          |
-| `/settings`                      | Testnet configuration explanation; no editable/saved settings                                                |
+| `/settings`                      | Testnet configuration explanation; restrictive session policy and connection preferences                     |
 | `/api/health`                    | Uncached application liveness; no RPC check                                                                  |
 | `/api/stellar/health`            | Real RPC health, Testnet identity and latest ledger                                                          |
 | `/api/stellar/account`           | GET: validated public account and supported classic totals, Testnet only                                     |
@@ -58,7 +62,7 @@ npm run test
 npm run build
 ```
 
-`npm run test:watch` starts interactive tests; `npm run format` applies formatting. Unit tests are offline. CI uses `npm ci`, then lint, typecheck, format check, tests and build. Deployment is not configured.
+`npm run test:watch` starts interactive tests; `npm run format` applies formatting. Unit tests are offline. CI uses `npm ci`, then lint, typecheck, format check, application tests, standalone SDK tests/pack and build. Deployment is not configured.
 
 Type checking runs `next typegen` before TypeScript so a fresh checkout validates App Router route contracts without needing a prior build. Next.js regenerates `next-env.d.ts` and `.next/types`; both are local generated files, excluded from version control. The Windows compiler preparation also runs before type checking.
 
@@ -90,7 +94,7 @@ Secure Transactions connects Varial and supports the reviewed native XLM SAC wor
 
 Never provide a private key or recovery phrase. XORN supports narrowly scoped native XLM SAC signing and submission on Testnet. Wallet signing and submission require separate explicit user authorization, an unchanged reviewed transaction and fail-closed execution gates. Automatic signing/submission is prohibited. Simulation will be a prediction, not a guarantee. `NO_FLAGS` will never mean guaranteed safe. Unsupported/incomplete evidence must remain inconclusive.
 
-XORN is intended to be open source. A license has not yet been selected by the owner; no third-party reuse grant is asserted for project code until that decision is made. Installed dependencies retain their respective licenses.
+XORN and its SDK use the owner-selected [MIT license](LICENSE). Installed dependencies retain their respective licenses.
 
 See [security engine](docs/security-engine.md), [all security rules](docs/security-rules.md) and [independent intent verification](docs/intent-verification.md) for Phase 6 scope, canonical fingerprints, API and freshness.
 
@@ -114,4 +118,10 @@ A Git-ignored `.env.local` review key was generated locally for this development
 
 Open `/playground` without connecting a wallet. Six predefined scenarios build unsigned native XLM SAC transactions, use real Testnet simulation and the existing intent/security engines, and compare expected teaching targets with actual outcomes. No signatures, submission, visitor balances or execution artifacts. Preserve the configured lime/cyan glass interface.
 
-Operator setup: [Testnet accounts and environment](docs/testnet-setup.md). Scenario/API boundaries: [Playground](docs/playground.md). Three-minute walkthrough: [demo guide](docs/demo-guide.md). Actual command and network evidence: [IMPLEMENTATION.md](IMPLEMENTATION.md). Optional recorded replay and custom contracts are deferred; Phase 10 has not started.
+Operator setup: [Testnet accounts and environment](docs/testnet-setup.md). Scenario/API boundaries: [Playground](docs/playground.md). Three-minute walkthrough: [demo guide](docs/demo-guide.md). Actual command and network evidence: [IMPLEMENTATION.md](IMPLEMENTATION.md). Optional recorded replay and custom contracts are deferred; Phase 10 adds the read-only SDK and public analysis toolkit. Phase 11 audit results and release blockers are recorded in [release readiness](docs/release-readiness.md).
+
+## Phase 10 developer infrastructure
+
+Build/test/pack: `npm run sdk:build`, `npm run sdk:test`, `npm run sdk:pack`. Install the resulting `.impeccable/review/xorn-sdk-0.1.0.tgz` in an independent ESM project. The package has only Zod at runtime, no application or wallet dependency. Methods: health, getCapabilities, decode, simulate and analyze. Only Stellar Testnet is accepted. All public reports are advisory and omit execution artifacts and eligibility. No npm publication is authorized. [MIT license](LICENSE).
+
+Developer API CORS is opt-in for exact origins using `XORN_DEVELOPER_ORIGINS`; execution endpoints are excluded. The shared process-local developer quota is two concurrent requests and twenty starts/minute, not distributed or per-IP protection. Actual offline, package and live results are in [IMPLEMENTATION.md](IMPLEMENTATION.md).

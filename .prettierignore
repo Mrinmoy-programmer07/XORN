@@ -6,3 +6,5 @@ package-lock.json
 .codex
 .impeccable
 next-env.d.ts
+
+packages/sdk/dist

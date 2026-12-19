@@ -2474,3 +2474,111 @@ h3 {
     grid-row: 1;
   }
 }
+
+.developer-hub {
+  padding-top: 36px;
+}
+.developer-hub .page-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+.developer-hub > section {
+  margin-block: 2.5rem;
+  min-width: 0;
+}
+.developer-hub h2 {
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+.developer-hub h3 {
+  font-size: 1.15rem;
+  margin-block: 1.5rem 0.75rem;
+}
+.developer-hub p {
+  max-width: 74ch;
+  line-height: 1.7;
+  margin-block: 0.75rem;
+}
+.developer-hub pre {
+  padding: 1rem 1.25rem;
+  background: #101d16;
+  border-radius: 12px;
+  max-height: 32rem;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  font-size: 0.88rem;
+}
+.developer-hub details {
+  border-bottom: 1px solid #c6deb22a;
+  padding-block: 0.8rem;
+}
+.developer-hub summary {
+  cursor: pointer;
+  padding-block: 0.5rem;
+}
+.developer-hub nav {
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.developer-console {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #14211bb8;
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px #0003;
+}
+.developer-fields {
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
+}
+.developer-fields legend {
+  margin-bottom: 1rem;
+  color: #cee8ba;
+}
+.developer-fields label {
+  display: block;
+  margin-top: 0.7rem;
+}
+.developer-fields select,
+.developer-fields textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #385044;
+  background: #0c1711;
+  color: #ecf5e4;
+  padding: 0.8rem;
+  border-radius: 10px;
+}
+.developer-fields textarea {
+  font-family: var(--font-mono, monospace);
+  resize: vertical;
+  line-height: 1.6;
+}
+.developer-fields:disabled {
+  opacity: 0.65;
+}
+.developer-json-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.developer-json-fields > div {
+  min-width: 0;
+}
+.developer-console .actions {
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.developer-hub ul {
+  padding-left: 1.5rem;
+  line-height: 1.8;
+}
+@media (max-width: 760px) {
+  .developer-json-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

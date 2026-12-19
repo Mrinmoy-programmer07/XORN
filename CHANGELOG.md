@@ -1,5 +1,37 @@
 # Changelog
 
+## Unreleased - Final pre-submission code review
+
+- Reverified actual execution/artifact/verdict/network/financial and public SDK/Playground boundaries; no new confirmed release-blocking code issue, source or dependency change.
+- Independently reproduced the prior verdict flaw against HEAD/current code and documented meaningful security-critical regression coverage. Fresh574 application tests,37 SDK tests,21 live read-only Testnet checks, lint/typecheck/format/build/pack and dependency audit pass.
+- Retained PARTIAL PASS: current-build manual Varial execution and populated browser/accessibility gates remain pending, with deployment prerequisites documented. No signing, submission, deployment or Phase12 work.
+
+## Unreleased - Phase 11 final audit and release readiness
+
+- Hardened pure verdict aggregation: require the exact16 mandatory rule IDs and reject unsupported NOT_APPLICABLE outcomes while preserving known high-risk/failure precedence. Existing execution gates already rejected incomplete coverage; no execution bypass is claimed. Added18 actual-engine regression cases.
+- Fixed Docs SDK section placement, added its navigation anchor and corrected obsolete planned-workflow/SDK/execution statements. Preserved lime/cyan liquid glass and previous scope.
+- Added security-audit, release-readiness and rule/regression test-matrix reports; aligned instructions/spec/security/manual verification docs. Current-release Varial execution is an explicit release blocker, separate from historical confirmed transfer evidence.
+- Final application574 tests/42 files, SDK37, live read-only Testnet21 tests/8 files, lint/typecheck/format/build pass. Clean source-only npm installation/build/tests and SDK archive/isolated live consumer verification passed; all6 Playground outcomes matched. No new signing, broadcast, deployment, npm publication, commit or Phase12 work.
+- Assessment PARTIAL PASS: manual current-build extension execution and populated UI/accessibility/browser verification remain pending. This Codex review is not professional certification or a safety guarantee.
+
+## Unreleased - Phase 10 independent technical, security and developer experience review
+
+- Fixed unsupported analysis being rejected as HTTP400 when no simulation hash exists. Public contracts now preserve the existing engine's UNSUPPORTED/SIMULATION_FAILED advisory outcome, missing evidence and null prepared payload/artifact without weakening observed-simulation identity checks.
+- Fixed API console pending-state lock on SDK configuration failure; structured errors now pass through cleanup and controls recover. Added regression coverage.
+- Reject contradictory SDK readiness and operation/signature counts. Added stalled response-stream timeout/context/cancellation coverage and unsupported classic-payment engine/SDK bridge coverage.
+- Independently built/tested/packed a source-only SDK copy outside the workspace, inspected its33-file archive and installed it into a separate ESM/TypeScript/Node-only consumer. All five method exports/types work, private subpaths and execution methods are unavailable, and Zod remains the sole runtime dependency.
+- Application556 tests/41 files, standalone SDK37 tests, live Testnet21 tests/8 files and lint/typecheck/format/build pass. Isolated genuine payment/Soroban/verdict/CLI examples returned NO_FLAGS; production probes verified actual shared concurrency/rate429 behavior. No signing, submission, npm publication or Phase11 work.
+- Assessment PARTIAL PASS: actual populated-console/clipboard/keyboard/browser-matrix certification remains unavailable. Full findings, ledgers/hashes, commands and limitations are recorded in IMPLEMENTATION.md.
+
+## Unreleased - Phase 10 developer SDK and integration toolkit
+
+- Added standalone unpublished MIT `@xorn/sdk` ESM package with five typed read-only methods, checked portable schema snapshots, bounded HTTP/JSON, cancellation/timeouts, structured errors and no retries or wallet/execution dependencies.
+- Added versioned Testnet-only health/capabilities/decode/simulate/analyze APIs reusing existing engines. Public reports omit execution eligibility, wallet context and artifacts. Exact-origin analysis-only CORS and honest process-local quotas preserve the Phase8 execution boundary.
+- Replaced Developer Hub placeholder with actual quickstart/reference/policy/rule documentation, same-origin SDK console, validated copy examples and fixed public source browser. Preserved lime/cyan liquid glass. Added payment, Soroban, verdict and Node CLI examples; user selected MIT licensing.
+- Added regression coverage for public schemas/origins/bounds/signed-presence rejection and malformed/oversized/tampered SDK responses, including a whitespace-only XDR correction. Application555 tests/41 files and standalone SDK33 tests pass; lint/typecheck/format/build and isolated package installation/import/types pass. CI now tests and packs the SDK.
+- Live Testnet21 tests/8 files pass, including SDK matching/excessive/recipient analysis, all six Playground scenarios and existing read-only execution checks. Runnable examples returned actual NO_FLAGS; no new signing/submission/publication/deployment occurred.
+- Overall verification remains PARTIAL PASS for uncaptured populated-console/keyboard/clipboard/browser-matrix certification. Independent finish review: ship at supplied resting-render/source scope. Full evidence and limitations recorded in IMPLEMENTATION.md. Phase11 not started.
+
 ## Unreleased - Phase 9 independent technical, security and usability review
 
 - Assessment: PARTIAL PASS overall; all six genuine live scenarios matched targets, full read-only Testnet suite 20/20 and offline suite 539/539 across 38 files passed. Lint/typecheck/format/build passed; final formatting result and actual ledgers/hashes are recorded in IMPLEMENTATION.md. Populated browser/keyboard verification remains open.

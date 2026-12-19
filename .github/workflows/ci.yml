@@ -30,6 +30,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run format:check
       - run: npm run test
+      - run: npm run sdk:test
+      - run: npm run sdk:pack
       - run: npm run build
         env:
           NEXT_TELEMETRY_DISABLED: 1

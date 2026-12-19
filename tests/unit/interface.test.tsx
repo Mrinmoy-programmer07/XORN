@@ -1,6 +1,7 @@
 import { render as baseRender, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+vi.mock("server-only", () => ({}));
 import Home from "@/app/page";
 import InspectorPage from "@/app/inspector/page";
 import { WalletProvider } from "@/providers/wallet-provider";
@@ -38,23 +39,23 @@ describe("foundation interface", () => {
     ).toBeVisible();
   });
 
-  it.each([
-    [DevelopersPage, "Developer Hub", /A reusable SDK remains planned/],
-  ] as const)(
-    "renders the %s route as an honest development state",
-    (Page, heading, limitation) => {
-      render(<Page />);
-      expect(
-        screen.getByRole("heading", { level: 1, name: heading }),
-      ).toBeVisible();
-      expect(
-        screen.getByRole("heading", { name: "In development" }),
-      ).toBeVisible();
-      expect(screen.getByText(limitation)).toBeVisible();
-      expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
-      expect(screen.queryByRole("button")).not.toBeInTheDocument();
-    },
-  );
+  it("renders the functional Developer Hub with read-only versioned endpoints", () => {
+    render(<DevelopersPage />);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Developer Hub" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("heading", { name: "Use the local SDK" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: "Execute read-only request" }),
+    ).toBeVisible();
+    expect(
+      screen.queryByRole("button", {
+        name: /sign transaction|submit transaction/i,
+      }),
+    ).not.toBeInTheDocument();
+  });
   it("offers restrictive settings without integrity bypasses", () => {
     render(<SettingsPage />);
     expect(
@@ -146,7 +147,7 @@ describe("foundation interface", () => {
     const user = userEvent.setup();
     render(<WorkflowSculpture />);
     const controls = screen.getByRole("group", {
-      name: "Explore the planned workflow",
+      name: "Explore the review workflow",
     });
     const evidence = within(controls).getByRole("button", { name: /Evidence/ });
     await user.click(evidence);
@@ -163,6 +164,6 @@ describe("foundation interface", () => {
       screen.getByRole("heading", { name: "Make the differences visible." }),
     ).toBeVisible();
     expect(screen.getByText(/No result will guarantee safety/)).toBeVisible();
-    expect(screen.getByText("Planned workflow")).toBeVisible();
+    expect(screen.getByText("Review workflow")).toBeVisible();
   });
 });
