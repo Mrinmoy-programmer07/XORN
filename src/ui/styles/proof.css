@@ -415,6 +415,16 @@ body.px-body ::selection {
   line-height: 0.9;
   text-transform: uppercase;
   text-wrap: balance;
+  overflow-wrap: break-word;
+}
+/* On phones the legacy 44px title cannot fit single long words such as
+   DOCUMENTATION (about nine font-sizes wide), so it scales to the content
+   width and never exceeds the original size. */
+@media (max-width: 560px) {
+  .px-legacy .page-title,
+  .px-legacy h1 {
+    font-size: min(2.75rem, calc((100vw - 2 * var(--px-gutter)) / 9.4));
+  }
 }
 .px-legacy h2,
 .px-legacy h3 {

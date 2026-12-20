@@ -1,196 +1,369 @@
-# XORN - Transaction Security Infrastructure for Stellar
+# XORN — Transaction Security for Stellar
 
 **Know what you sign, before you sign.**
 
-Stellar Testnet only | Varial Wallet | Soroban | Open / Builder Tools | MIT
+XORN decodes a Stellar transaction, simulates it on Testnet and compares what it would really do with what you independently said you meant, before anything is signed.
 
-## Project overview
+**[Open the live app → xorn.vercel.app](https://xorn.vercel.app)**
 
-XORN is a desktop-first workspace and developer toolkit for inspecting Stellar transactions, simulating supported Soroban behavior and comparing the evidence with independently declared intent. Users can explore the Inspector, Playground, Developer Hub and registry without a wallet or developer account.
+Stellar Testnet only · Soroban · Varial Wallet · TypeScript SDK · MIT
 
-**Release status: PARTIAL PASS.** [Public application](https://xorn.vercel.app): account-owned Vercel production deployment verified by real HTTPS API/SDK/Playground checks and a separately approved Varial transfer with independently confirmed receipt. Remaining interactive/accessibility checks, video and committed registry demonstration are documented in [release readiness](docs/release-readiness.md) and [machine-readable status](docs/release-status.json).
+![XORN overview: the headline beside a compact comparison of independent intent against an illustrative simulation](docs/screenshots/overview.png)
+
+## Contents
+
+- [At a glance](#at-a-glance)
+- [The problem](#the-problem)
+- [How XORN solves it](#how-xorn-solves-it)
+- [Features](#features)
+- [Screenshots](#screenshots)
+- [Smart contract](#smart-contract)
+- [System architecture](#system-architecture)
+- [Security rules](#security-rules)
+- [Developer API and SDK](#developer-api-and-sdk)
+- [Technology stack](#technology-stack)
+- [Run it locally](#run-it-locally)
+- [Testing](#testing)
+- [Security model and limitations](#security-model-and-limitations)
+- [Project status](#project-status)
+- [Hackathon](#hackathon)
+- [License](#license)
+
+## At a glance
+
+|                            |                                                                                                                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live application           | [https://xorn.vercel.app](https://xorn.vercel.app)                                                                                                                      |
+| Network                    | Stellar **Testnet** only (Mainnet and other networks are rejected)                                                                                                      |
+| Registry contract          | [`CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE`](https://stellar.expert/explorer/testnet/contract/CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE) |
+| Confirmed wallet transfer  | [`c19f2a24…541a5a`](https://stellar.expert/explorer/testnet/tx/c19f2a24763987b8ae5b9750a2f17e286c9a61cf93b22d805d067ca3ff541a5a) (ledger 6347670)                       |
+| Registry demo registration | [`3345c48f…7dbbd4`](https://stellar.expert/explorer/testnet/tx/3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4) (ledger 6352546)                       |
+| Wallet                     | [Varial](https://varialwallet.com/) (public account access, explicit signing)                                                                                           |
+| Source                     | [github.com/Mrinmoy-programmer07/XORN](https://github.com/Mrinmoy-programmer07/XORN)                                                                                    |
+
+You can explore the Inspector, Playground, Developer Hub and registry lookup without a wallet or an account.
 
 ## The problem
 
-A signature can authorize more than its description suggests. Raw XDR, nested authorization requests, token amounts and resource fees are hard to interpret. Successful simulation alone does not show that a transaction matches what a user intended.
+A wallet prompt shows a summary, but a signature authorizes the whole transaction. Raw XDR, nested Soroban authorization requests, token amounts and resource fees are hard to read, and a successful simulation alone does not tell you whether the transaction does what you intended. A changed recipient or an extra zero on the amount can look identical in a signing prompt.
 
-## Our solution
+## How XORN solves it
 
-Capture expectations separately, inspect the actual payload, simulate through a verified Testnet RPC and evaluate deterministic evidence-backed rules. Explain discrepancies and uncertainty before requesting a wallet signature. Signing and submission require two separate explicit approvals, with server-side validation of the exact reviewed body.
+1. **Declare intent independently.** You state the recipient, asset, exact amount and limits yourself. XORN never fills these in from the transaction.
+2. **Inspect the real payload.** XORN decodes the unsigned XDR and checks network, asset and account identity.
+3. **Simulate on Testnet.** A verified Stellar RPC runs the transaction. Failed, missing or unsupported results are reported as they are, never guessed.
+4. **Compare evidence with intent.** Sixteen deterministic rules check asset movement, recipients, authorization, fees, integrity and freshness.
+5. **Sign only what was reviewed.** If the review is eligible, you approve signing in Varial. The server verifies the signed body matches the reviewed one.
+6. **Submit separately.** Submission is a second, separate approval. XORN then tracks the transaction until the network confirms it and shows a receipt.
 
-## Key features
+A `NO_FLAGS` result means nothing was detected within the supported scope. It is never a safety guarantee.
 
-- Wallet-free structural XDR inspection with explicit unsupported coverage.
-- Verified native XLM SAC unsigned construction, exact base-unit amounts and real simulation.
-- Corroborated movement evidence, requested authorization trees, diagnostic/resource-fee context.
-- Sixteen deterministic intent/security checks, immutable intent snapshots and fail-closed eligibility.
-- Authenticated short-lived reviews; exact signed-body/signature/account/freshness enforcement.
-- Narrow native-XLM Testnet execution, actual confirmation, receipts and bounded metadata Activity.
-- Six predefined live, simulation-only Playground scenarios using operator-controlled public accounts.
-- Unpublished standalone TypeScript SDK, versioned advisory API, examples and live API console.
-- Deployed Soroban registry with author-authorized fingerprint records and read-only website verification.
+## Features
 
-## How XORN works
+**Secure Transactions** (wallet required)
 
-1. Declare source, recipient, asset, exact amount, outflow/fee limits and permitted scope independently.
-2. Construct or decode unsigned XDR and verify Testnet/network/asset identity.
-3. Obtain real simulation evidence; retain failed, missing, unsupported and restoration outcomes honestly.
-4. Compare movement, authorization, fee, identity, integrity and freshness evidence with intent/policy.
-5. If the supported review is eligible, explicitly approve Varial signing of that exact payload.
-6. Validate the returned signature/body server-side, then separately approve Testnet submission.
-7. Track the original hash until network-confirmed evidence is available; show receipts and refresh balances.
+- Unsigned native XLM transfers through the verified Stellar Asset Contract, with exact base-unit amounts.
+- Real Testnet simulation, asset movement, requested authorization trees and resource-fee context.
+- Fail-closed eligibility: missing, stale, unsupported or failed evidence blocks signing.
+- Two separate approvals: Varial signs, then you approve Testnet submission. Confirmation, receipt and local Activity follow.
 
-NO_FLAGS means no detected flags within supported scope. It never guarantees safety or future execution.
+**Transaction Inspector** (no wallet)
 
-## System architecture
+- Paste any Base64 envelope to see its source, sequence, fee, hash, signatures and operations.
+- Optional simulation and security analysis against expectations you enter separately.
 
-```mermaid
-flowchart TD
-  Intent["Independent user intent and restrictive policy"] --> Builder["Unsigned transaction preparation"]
-  Wallet["Varial public account / Testnet validation"] --> Builder
-  Builder --> Simulation["Verified Testnet RPC simulation"]
-  Simulation --> Evidence["Asset movement / requested authorization / diagnostics"]
-  Intent --> Rules["Deterministic intent validation and 16 security rules"]
-  Evidence --> Rules
-  Rules --> Gate{"Complete, fresh, supported NO_FLAGS review?"}
-  Gate -->|No| Blocked["Blocked or inconclusive; explain evidence"]
-  Gate -->|Yes| Artifact["Server-authenticated exact-payload review"]
-  Artifact --> Approval1["Explicit user signing approval"]
-  Approval1 --> Varial["Varial signature only"]
-  Varial --> Signed["Server verifies exact body, signature, account and freshness"]
-  Signed --> Approval2["Separate explicit submission approval"]
-  Approval2 --> Submit["Dedicated Testnet RPC submission"]
-  Submit --> Confirm["Network confirmation / receipt / Activity"]
-  Rules -.-> Public["Analysis-only API and standalone SDK"]
-  Registry["User-authorized CLI fingerprint registry"] -.-> Read["Read-only website lookup; never execution permission"]
-```
+**Security Playground** (no wallet)
 
-Next.js routes/components remain thin; domain engines do not depend on React or HTTP handlers. Read-only, simulation and gated execution adapters are separate. [Architecture](docs/architecture.md) | [security model](docs/security-model.md) | [execution lifecycle](docs/secure-execution.md).
+- Six predefined scenarios run live on Testnet: matching intent, excessive amount, changed recipient, unexpected authorization, failed simulation and tampered review.
+- Each run shows the expected outcome next to the actual live verdict. The Playground never signs or submits.
+
+**Developer Hub**
+
+- Versioned, analysis-only HTTP API and a standalone TypeScript SDK.
+- A live API console and the SDK source, viewable in the browser.
+
+**Security Registry**
+
+- A Soroban contract where an author can register a report fingerprint.
+- Read-only lookup on the website (Settings → Security Registry).
 
 ## Screenshots
 
-Actual local production-build captures; startup/empty states, not fabricated security findings or public-host wallet evidence. Capture details: [screenshots](docs/screenshots/README.md).
+All screenshots were taken from the live site at [xorn.vercel.app](https://xorn.vercel.app) on December 20, 2026. The Inspector shows a locally built unsigned transaction, and the Playground and registry results are real Testnet responses.
 
-<details>
-<summary>Overview | 1440px desktop</summary>
+| Transaction Inspector                                                                                                      | Security Playground                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| ![Inspector showing a decoded 1.5 XLM payment: source, sequence, fee, hash and operations](docs/screenshots/inspector.png) | ![Playground live run on Testnet: expected NO FLAGS, actual NO FLAGS at ledger 6352668](docs/screenshots/playground.png) |
+| Decodes an unsigned envelope without a wallet.                                                                             | A live scenario: expected and actual verdicts side by side.                                                              |
 
-![XORN overview startup state](docs/screenshots/overview.png)
+| Security Registry lookup                                                                                            | Anatomy of a review                                                                              |
+| ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| ![Settings registry lookup reporting REGISTERED for the demo author and fingerprint](docs/screenshots/registry.png) | ![Overview section explaining the six layers of a review](docs/screenshots/overview-anatomy.png) |
+| The demo registration, verified on Testnet.                                                                         | The six layers every review passes through.                                                      |
 
-</details>
+| Secure Transactions                                                                                    | Developer Hub                                                             |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| ![Transactions page prompting to connect Varial to Stellar Testnet](docs/screenshots/transactions.png) | ![Developer Hub with the SDK quickstart](docs/screenshots/developers.png) |
+| Connect Varial to build and review a transfer.                                                         | SDK quickstart, API reference and live console.                           |
 
-<details>
-<summary>Wallet-free Inspector | 1440px desktop</summary>
+| Collapsed sidebar                                                                                                                | Mobile                                                                                                                                                                                                   |
+| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Inspector with the sidebar collapsed to an icon rail and content using the full width](docs/screenshots/sidebar-collapsed.png) | <img src="docs/screenshots/mobile-overview.png" alt="Overview on a 390px phone" width="190"> <img src="docs/screenshots/mobile-menu.png" alt="Mobile navigation menu open on the Inspector" width="190"> |
+| The sidebar retracts; the page refits.                                                                                           | Overview and the navigation menu at 390px.                                                                                                                                                               |
 
-![XORN wallet-free Inspector](docs/screenshots/inspector.png)
+## Smart contract
 
-</details>
-
-<details>
-<summary>Developer Hub and verified registry identity | 1280px desktop</summary>
-
-![XORN Developer Hub](docs/screenshots/developers.png)
-
-</details>
-
-## Stellar and Soroban integration
-
-The official Stellar SDK is pinned at17.5.0. RPC/Horizon are restricted to official public Testnet endpoints and actual RPC identity is checked. Networks.TESTNET determines construction/hashing/signature context; unsigned XDR cannot identify its own network.
-
-Full analysis/execution is limited to one direct native XLM SAC transfer between standard G-accounts, with matching source-account authorization and one supported master-key signature. Fees, amounts and comparisons use exact integer strings/BigInt; native precision is seven decimals. Broader structural decoding does not grant broader execution support. [Integration details](docs/stellar-integration.md).
-
-## Varial Wallet integration
-
-The official @stellar/varial-sdk7.0.0 provides public-account permission, account/network monitoring and explicitly approved envelope signing. Credentials remain inside the extension. Connection is not signing approval; signing is not submission approval. Changes/expiry invalidate pending reviews. Inspector/Playground/SDK/registry lookup never require wallet access.
-
-Install the Varial desktop extension and switch to Stellar Testnet for Secure Transactions. [Wallet behavior and manual checks](docs/wallet-integration.md) | [manual verification](docs/manual-wallet-testing.md). The user verified public-host connection/balances/reconnect, eligible review, separate signing/submission and matching Activity/balance refresh. The approved 20-base-unit transfer was independently confirmed at ledger 6347670; remaining rejection/expiry/cross-browser checks are distinguished from this successful path.
-
-## Deployed smart contract address
-
-**XORN Security Attestation Registry | Stellar Testnet**
+**XORN Security Attestation Registry — Stellar Testnet**
 
 ```text
 CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE
 ```
 
-[View contract](https://stellar.expert/explorer/testnet/contract/CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE) | [creation transaction](https://stellar.expert/explorer/testnet/tx/09007859d1fba12570f749220951af8b5e3052b60c7bf4dd009c42a4f3aa80bd) | [public manifest](contracts/xorn-registry/deployments/testnet.json) | [Rust source](contracts/xorn-registry/src/lib.rs).
+| Field                   | Value                                                                                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Explorer                | [stellar.expert](https://stellar.expert/explorer/testnet/contract/CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE)                                              |
+| Creation transaction    | [`09007859…0bd`](https://stellar.expert/explorer/testnet/tx/09007859d1fba12570f749220951af8b5e3052b60c7bf4dd009c42a4f3aa80bd) · ledger 6334957 · 2026-12-19 16:40:40 UTC |
+| Wasm upload transaction | [`92073468…06df`](https://stellar.expert/explorer/testnet/tx/9207346868d4f95d99ead1cb17c9c976f4a9bcef97376c54900f7c60dcc406df)                                           |
+| Wasm SHA-256            | `e6b431da9ceb3c0fad708ede0e3fe53d304772bfa968b4f83e88aff2ea02104a` (3,532 bytes, verified byte-for-byte against the local build)                                         |
+| Schema version          | 1                                                                                                                                                                        |
+| Source                  | [`contracts/xorn-registry/src/lib.rs`](contracts/xorn-registry/src/lib.rs) · [deployment manifest](contracts/xorn-registry/deployments/testnet.json)                     |
+| Toolchain               | Rust 1.100.1, Soroban SDK 30.1.0, Stellar CLI 30.1.0, target `wasm32v1-none`                                                                                             |
 
-Schema1, deployment ledger6334957,2026-12-19T16:40:40Z. Independently fetched3532-byte Wasm SHA-256: `e6b431da9ceb3c0fad708ede0e3fe53d304772bfa968b4f83e88aff2ea02104a`.
+**Methods**
 
-register_review requires native author authorization and stores a persistent author/fingerprint pair; duplicates preserve the original record. Public get_review/verify_review/version methods have no author requirement. Records can archive; TTL/rent, restoration and Testnet resets affect availability. Website lookup reports absent-or-archived as unknown.
+| Method                                 | Who can call                       | What it does                                                                                              |
+| -------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `register_review(author, fingerprint)` | The author (native `require_auth`) | Stores a persistent author + 32-byte fingerprint record. A duplicate keeps the original record unchanged. |
+| `get_review(author, fingerprint)`      | Anyone                             | Returns the stored record, if present.                                                                    |
+| `verify_review(author, fingerprint)`   | Anyone                             | Returns whether the pair is registered.                                                                   |
+| `version()`                            | Anyone                             | Returns the schema version.                                                                               |
 
-Any author can register a fingerprint under their own authorized address. This records authorship/registration, **not XORN endorsement, report truth or transaction safety**. It never bypasses execution controls. Registration on the website is unsupported; separately approved developer CLI registration remains outside the transfer-only wallet pipeline. [Registry semantics](docs/security-registry.md) | [reset/redeployment runbook](docs/contract-deployment.md).
+The contract has no admin, upgrade or token functions. Only the author and fingerprint go on-chain; the report itself stays off-chain.
+
+**Demo registration.** Fingerprint `8d6b8cc4…c316f` is registered under author `GDGEDPM2…6TQM` in transaction [`3345c48f…7dbbd4`](https://stellar.expert/explorer/testnet/tx/3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4) at ledger 6352546. The live site reports it as `REGISTERED`.
+
+A registration records who registered a fingerprint and when. It is **not** an XORN endorsement, proof that the report is true, or permission to execute anything. Records can be archived under Testnet rent rules, and Testnet can be reset. See [registry semantics](docs/security-registry.md) and the [deployment runbook](docs/contract-deployment.md).
+
+## System architecture
+
+### Components
+
+```mermaid
+flowchart LR
+  subgraph Browser["Browser (Next.js client)"]
+    UI["UI shell and pages<br/>src/ui, src/components"]
+    WP["Wallet provider<br/>@stellar/varial-sdk"]
+  end
+  subgraph Server["Next.js API routes on Vercel"]
+    HTTP["HTTP adapters<br/>src/server"]
+    Core["Domain engines<br/>src/core"]
+  end
+  subgraph Stellar["Stellar Testnet"]
+    RPC["Soroban RPC"]
+    Horizon["Horizon"]
+    Registry["Registry contract"]
+  end
+  Varial["Varial extension"]
+  SDK["@xorn/sdk<br/>packages/sdk"]
+  CLI["Author's Stellar CLI"]
+
+  UI --> HTTP
+  WP <--> Varial
+  UI --> WP
+  HTTP --> Core
+  Core --> RPC
+  Core --> Horizon
+  Core -->|read only| Registry
+  SDK -->|/api/v1| HTTP
+  CLI -->|register_review| Registry
+```
+
+- **Domain engines (`src/core`)** contain all decoding, simulation, analysis and rule logic. They do not depend on React, Next.js or HTTP, so the same engine serves the website, the public API and the SDK.
+- **HTTP adapters (`src/server`)** validate every request with Zod, enforce Testnet, apply quotas and call the engines. Read-only, simulation and execution adapters are separate modules.
+- **Pages and components (`src/app`, `src/ui`, `src/components`)** stay thin and only present results.
+- **The SDK (`packages/sdk`)** talks to the versioned `/api/v1` endpoints and has no signing or submission methods.
+- **Registry writes** happen only through the author's own CLI. The application can only read the contract.
+
+### Review and execution pipeline
+
+```mermaid
+flowchart TD
+  Intent["Independent intent and restrictive policy"] --> Builder["Unsigned transaction preparation"]
+  Wallet["Varial public account and Testnet check"] --> Builder
+  Builder --> Simulation["Verified Testnet RPC simulation"]
+  Simulation --> Evidence["Asset movement, requested authorization, diagnostics"]
+  Intent --> Rules["Intent validation and 16 security rules"]
+  Evidence --> Rules
+  Rules --> Gate{"Complete, fresh, supported, no flags?"}
+  Gate -->|No| Blocked["Blocked or inconclusive, with the evidence explained"]
+  Gate -->|Yes| Artifact["Server-authenticated review of the exact payload"]
+  Artifact --> Approval1["Approval 1: sign in Varial"]
+  Approval1 --> Signed["Server verifies body, signature, account and freshness"]
+  Signed --> Approval2["Approval 2: submit to Testnet"]
+  Approval2 --> Confirm["Network confirmation, receipt and Activity"]
+  Rules -.-> Public["Analysis-only API and SDK"]
+```
+
+### Signing and submission sequence
+
+```mermaid
+sequenceDiagram
+  actor User
+  participant App as XORN app
+  participant API as XORN API
+  participant RPC as Stellar Testnet RPC
+  participant Varial
+  User->>App: Declare recipient, amount and limits
+  App->>API: Build and review
+  API->>RPC: Simulate unsigned transaction
+  RPC-->>API: Simulation evidence
+  API-->>App: Verdict and short-lived review artifact
+  User->>App: Approve signing
+  App->>Varial: Sign the exact reviewed envelope
+  Varial-->>App: Signed envelope
+  App->>API: Validate signed body, signature and freshness
+  User->>App: Approve submission
+  App->>API: Submit
+  API->>RPC: sendTransaction, then poll status
+  RPC-->>API: Confirmed result
+  API-->>App: Receipt
+```
+
+Any change to the account, network, transaction, intent or policy, or a stale simulation, invalidates the review and any pending approval.
+
+### Repository layout
+
+```text
+src/
+  app/            Next.js routes and API route handlers
+  core/           Domain engines: stellar, transactions, simulation, analysis, security, registry, playground
+  server/         HTTP adapters for each API area
+  ui/             Current interface: shell, overview, motion, 3D intro
+  components/     Feature components used by the Inspector, Transactions, Playground, Developer Hub and Settings
+  hooks/          Client hooks for simulation, analysis and review
+  providers/      Wallet and execution state providers
+  config/         Environment and registry configuration
+packages/sdk/     @xorn/sdk TypeScript client
+contracts/        xorn-registry Soroban contract (Rust) and deployment manifest
+examples/         Runnable SDK examples
+tests/            Offline unit tests and opt-in live Testnet tests
+docs/             Architecture, security, API, deployment and release documents
+scripts/          SDK sync and pack, deployment smoke test, stylesheet generator
+```
+
+More detail: [architecture](docs/architecture.md) · [security model](docs/security-model.md) · [secure execution](docs/secure-execution.md) · [simulation engine](docs/simulation-engine.md) · [transaction lifecycle](docs/transaction-lifecycle.md).
+
+## Security rules
+
+| ID       | Rule                                      |
+| -------- | ----------------------------------------- |
+| XORN-001 | Excessive or mismatched asset outflow     |
+| XORN-002 | Unexpected recipient                      |
+| XORN-003 | Unexpected asset                          |
+| XORN-004 | Unexpected requested authorization        |
+| XORN-005 | Unexpected observed contract              |
+| XORN-006 | Unexpected token approval                 |
+| XORN-007 | Excessive transaction fee                 |
+| XORN-008 | Network mismatch                          |
+| XORN-009 | Failed or unavailable simulation          |
+| XORN-010 | Incomplete essential evidence             |
+| XORN-011 | Stale simulation                          |
+| XORN-012 | Transaction integrity mismatch            |
+| XORN-013 | Unexpected source account                 |
+| XORN-014 | Unsupported transaction behavior          |
+| XORN-015 | Expired or invalid transaction and intent |
+| XORN-016 | Missing independent intent                |
+
+Rules are deterministic and evidence-bound. The verdict is one of `NO_FLAGS`, `WARNING`, `HIGH_RISK`, `SIMULATION_FAILED` or `INCONCLUSIVE`; anything other than `NO_FLAGS` blocks execution. See [security rules](docs/security-rules.md) and [security engine](docs/security-engine.md).
 
 ## Developer API and SDK
 
-The MIT @xorn/sdk0.1.0 package is ESM/TypeScript, locally packable and unpublished. Zod is its sole runtime dependency; no React/Next/Varial dependency or execution method. Build/pack locally:
+The public API is analysis-only: it never issues execution artifacts and has no signing or submission endpoint.
+
+| Endpoint                    | Purpose                                        |
+| --------------------------- | ---------------------------------------------- |
+| `GET /api/v1/health`        | API and RPC readiness                          |
+| `GET /api/v1/capabilities`  | Versions, supported scope and rule definitions |
+| `POST /api/v1/decode`       | Structural decoding                            |
+| `POST /api/v1/simulate`     | Unsigned Testnet simulation                    |
+| `POST /api/v1/analyze`      | Intent and security analysis                   |
+| `GET /api/registry/info`    | Verified registry identity and availability    |
+| `POST /api/registry/verify` | Look up an author and fingerprint              |
+
+Try it:
+
+```sh
+curl https://xorn.vercel.app/api/v1/health
+```
+
+The `@xorn/sdk` 0.1.0 package (ESM, TypeScript, MIT) wraps these endpoints. It is not published to npm yet; build and pack it from this repository:
 
 ```sh
 npm run sdk:build
-npm run sdk:test
 npm run sdk:pack
 ```
 
-Install the resulting .impeccable/review/xorn-sdk-0.1.0.tgz in an independent application. Five advisory methods: health, getCapabilities, decode, simulate, analyze. Amounts are decimal base-unit strings; intent is supplied independently. Reports expose no execution artifact.
+```ts
+import { XornClient } from "@xorn/sdk";
 
-| Endpoint                  | Purpose                                               |
-| ------------------------- | ----------------------------------------------------- |
-| GET /api/v1/health        | Public API/RPC readiness                              |
-| GET /api/v1/capabilities  | Versions, supported scope and actual rule definitions |
-| POST /api/v1/decode       | Structural decoding                                   |
-| POST /api/v1/simulate     | Supported unsigned Testnet simulation                 |
-| POST /api/v1/analyze      | Existing intent/security engine, analysis-only        |
-| GET /api/registry/info    | Verified registry identity/version/availability       |
-| POST /api/registry/verify | Strict public author/fingerprint lookup               |
+const xorn = new XornClient({
+  baseUrl: "https://xorn.vercel.app",
+  network: "TESTNET",
+});
+const result = await xorn.analyze({
+  xdr: unsignedXdr,
+  network: "TESTNET",
+  intent: independentlyDeclaredIntent,
+});
+console.log(result.report.verdict);
+```
 
-[API reference](docs/api-reference.md) | [SDK reference](docs/sdk-reference.md) | [integration guide](docs/integration-guide.md) | [runnable examples](examples/README.md). /developers contains a same-origin console; /developers/source exposes fixed public SDK source files. Public quotas are process-local, not distributed/per-IP protection.
+Amounts are decimal base-unit strings. Browser calls from other origins are blocked unless listed in `XORN_DEVELOPER_ORIGINS`. See the [API reference](docs/api-reference.md), [SDK reference](docs/sdk-reference.md), [integration guide](docs/integration-guide.md) and [examples](examples/README.md).
 
 ## Technology stack
 
-Next.js16.5.1 App Router, React19.3.1, strict TypeScript5.9.3, Tailwind4, shared UI components, Geist, Lucide, React Three Fiber/Three.js, Zod4.6.7, Stellar SDK17.5.0 and Varial SDK7.0.0. Vitest/Testing Library, ESLint and Prettier. Registry: Rust1.100.1, Soroban SDK30.1.0, Stellar CLI30.1.0, wasm32v1-none. Application runtime: Node 24/npm11.
+| Area           | Technology                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| Application    | Next.js 16.5.1 (App Router), React 19.3.1, TypeScript 5.9.3 (strict)                                |
+| Styling and UI | Tailwind CSS 4.3.5, Base UI, Lucide icons, Mona Sans                                                |
+| Motion and 3D  | GSAP 3.15.1, Lenis 1.3.32, Three.js 0.187, React Three Fiber 9.8.2, Drei 10.7.9 (presentation only) |
+| Validation     | Zod 4.6.7                                                                                           |
+| Stellar        | `@stellar/stellar-sdk` 17.5.0, `@stellar/varial-sdk` 7.0.0, Soroban RPC and Horizon (Testnet)       |
+| Contract       | Rust 1.100.1, Soroban SDK 30.1.0                                                                    |
+| Testing        | Vitest 5.1.2, Testing Library, ESLint, Prettier                                                     |
+| Hosting        | Vercel, Node 24                                                                                     |
 
-## Local installation
+## Run it locally
+
+Requires Node 24 and npm 11.
 
 ```sh
 git clone https://github.com/Mrinmoy-programmer07/XORN.git
 cd XORN
 npm ci
-```
-
-Copy .env.example to ignored .env.local (`Copy-Item .env.example .env.local` in PowerShell or `cp .env.example .env.local` in a POSIX shell), then run:
-
-```sh
+cp .env.example .env.local     # PowerShell: Copy-Item .env.example .env.local
 npm run dev
 ```
 
-Use the URL printed by Next.js. Production rehearsal: `npm run build` then `npm start`. /scanner permanently redirects to /inspector. Eight destinations: Overview, Transactions, Inspector, Activity, Playground, Developer Hub, Documentation and Settings. No wallet/developer account is needed for read-only exploration. The latest prepared release changes remain local until an explicitly authorized push; verify repository revision before reproducing them.
+Open the URL Next.js prints. `.env.example` already contains the public Testnet endpoints, the registry address and the public demo accounts, so read-only features work immediately.
 
-## Environment variables
+**Optional:** to enable Secure Transactions, set `XORN_REVIEW_SECRET` in `.env.local` to 32 random bytes in base64url. It is the only sensitive value; never commit it or prefix it with `NEXT_PUBLIC_`.
 
-Only XORN_REVIEW_SECRET is sensitive; create it locally from 32 cryptographically random bytes and set it as a server-only production secret. Never prefix it NEXT_PUBLIC, commit it or put CLI/wallet credentials in application configuration. Missing/invalid secret disables review artifacts while preserving read-only functionality.
+```sh
+node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
+```
 
-| Variable                                                   | Value / purpose                                                                      |
-| ---------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| XORN_NETWORK                                               | TESTNET only; default TESTNET                                                        |
-| STELLAR_RPC_URL                                            | https://soroban-testnet.stellar.org only                                             |
-| STELLAR_HORIZON_URL                                        | https://horizon-testnet.stellar.org only                                             |
-| STELLAR_REQUEST_TIMEOUT_MS                                 | 8000 default;100-30000                                                               |
-| STELLAR_MAX_XDR_BYTES                                      | 65536 default;1024-65536                                                             |
-| XORN_REVIEW_SECRET                                         | Server-only canonical base64url encoding of 32 random bytes; shared across instances |
-| XORN_REGISTRY_CONTRACT_ID                                  | Verified C-address above; required for registry UI/API availability                  |
-| XORN_DEMO_SOURCE_ADDRESS                                   | Operator-controlled funded public Testnet source                                     |
-| XORN_DEMO_RECIPIENT_ADDRESS                                | Operator-controlled intended public Testnet recipient                                |
-| XORN_DEMO_ALTERNATE_RECIPIENT_ADDRESS                      | Third controlled Testnet address for mismatch scenario                               |
-| XORN_DEMO_TOKEN_CONTRACT                                   | Verified native XLM SAC, CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC    |
-| XORN_DEVELOPER_ORIGINS                                     | Optional exact HTTPS analysis CORS origins; unset for same-origin browsers           |
-| STELLAR_TEST_ACCOUNT / STELLAR_TEST_RECIPIENT              | Optional public live-test inputs; not application signing accounts                   |
-| STELLAR_TEST_TRANSACTION_HASH                              | Optional genuine retained confirmation for read-only live receipt test               |
-| XORN_TEST_BASE_URL                                         | Explicit backend origin for opt-in live tests                                        |
-| XORN_SDK_LIVE / XORN_PLAYGROUND_LIVE / XORN_REGISTRY_LIVE  | 1 enables corresponding read-only live checks                                        |
-| XORN_REGISTRY_PROBE                                        | 1 enables unsigned registration simulation; never commits a record                   |
-| XORN_REGISTRY_TEST_AUTHOR / XORN_REGISTRY_TEST_FINGERPRINT | Public already-registered pair for optional positive live lookup                     |
-| XORN_DEMO_AUTH_CONTRACT                                    | Unused reserved educational configuration; not required or executed                  |
+| Variable                                               | Purpose                                                                                       |
+| ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `XORN_NETWORK`                                         | `TESTNET` (the only accepted value)                                                           |
+| `STELLAR_RPC_URL` / `STELLAR_HORIZON_URL`              | Official Testnet endpoints                                                                    |
+| `STELLAR_REQUEST_TIMEOUT_MS` / `STELLAR_MAX_XDR_BYTES` | Request timeout and XDR size limit                                                            |
+| `XORN_REVIEW_SECRET`                                   | Server-only key for review artifacts. Without it, execution is disabled and reads still work. |
+| `XORN_REGISTRY_CONTRACT_ID`                            | The registry address above                                                                    |
+| `XORN_DEMO_*`                                          | Public Testnet accounts used by the Playground                                                |
+| `XORN_DEVELOPER_ORIGINS`                               | Optional allowed origins for browser API calls                                                |
 
-Public demo values are supplied in .env.example. Operators must verify funding/availability; XORN never funds/restores automatically. Application liveness is /api/health; actual RPC readiness is /api/stellar/health. [Vercel environment/deployment instructions](docs/DEPLOYMENT.md).
+The full list, including opt-in live-test variables, is in [`.env.example`](.env.example) and the [deployment guide](docs/DEPLOYMENT.md).
 
 ## Testing
 
@@ -198,32 +371,60 @@ Public demo values are supplied in .env.example. Operators must verify funding/a
 npm run lint
 npm run typecheck
 npm run format:check
-npm run test
+npm run test          # offline unit tests
 npm run sdk:test
-npm run sdk:pack
 npm run build
 ```
 
-Registry from contracts/xorn-registry: `cargo test --locked`, `cargo fmt --check`, `stellar contract build --manifest-path Cargo.toml --out-dir target/wasm`. Included Cargo.lock and pinned toolchain make dependencies reproducible. No signing credentials are needed for tests/build.
+Contract tests, from `contracts/xorn-registry`:
 
-Live network checks require explicit public inputs/flags above: `npm run test:stellar:live`. They do not sign or submit. Public-host smoke: `npm run test:deployment -- https://YOUR_VERIFIED_ORIGIN`; local rehearsal requires `http://localhost:3101 --local` and is labeled LOCAL_REHEARSAL, never public deployment proof. [Regression/rule matrix](docs/test-matrix.md) | [actual verification history](IMPLEMENTATION.md).
+```sh
+cargo test --locked
+cargo fmt --check
+```
+
+Live checks against Testnet are opt-in and never sign or submit:
+
+```sh
+npm run test:stellar:live                              # needs the live-test variables in .env.example
+npm run test:deployment -- https://xorn.vercel.app     # public smoke test of a deployment
+```
+
+Latest results (December 20, 2026): 599 unit tests, 37 SDK tests, the production build and `npm audit` (0 vulnerabilities) pass. Against the live site, the smoke test passes and the live suites pass, including all six Playground scenarios and the registry lookup. See the [test matrix](docs/test-matrix.md) and [verification history](IMPLEMENTATION.md).
 
 ## Security model and limitations
 
-XORN is a Testnet assistant, not a complete smart contract auditor or guaranteed security system. Successful simulation and NO_FLAGS do not guarantee safety/execution. Requested authorization is not a grant or complete trace. Missing, stale, unsupported or incomplete evidence blocks the supported execution workflow.
+- **Testnet only.** Mainnet, Futurenet and custom networks are rejected.
+- **No keys.** XORN never requests or stores private keys or recovery phrases. Varial holds credentials; XORN only receives the public account and signed envelopes you approve.
+- **Two explicit approvals.** Signing and submission are separate decisions. No visual control replaces either one.
+- **Narrow execution scope.** Only a direct native XLM transfer between standard accounts with a single master-key signature can be executed. Everything else can be inspected but not executed.
+- **Fail closed.** Missing, stale, unsupported or failed evidence blocks execution.
+- **Not a guarantee.** `NO_FLAGS` is not a safety guarantee, requested authorization is not a complete execution trace, and XORN is not a complete smart contract auditor.
+- **Not a firewall.** XORN does not intercept transactions from other applications.
+- **Quotas are per server instance.** Public rate limits are not shared across Vercel instances; a public launch should add platform-level abuse protection.
 
-Only one direct native transfer/source-master signing flow is executable. Signed envelopes/artifacts stay in memory; Activity stores bounded untrusted metadata, not signed XDR. Accounts/balances and receipts are verified against trusted providers; provider/host/browser trust remains. Server artifacts are reusable until expiry, not durable single-use authorizations. Quotas/deduplication are process-local; public deployment needs infrastructure abuse/retention/time/HTTPS review.
+Details: [security model](docs/security-model.md) · [security audit](docs/security-audit.md) · [release readiness](docs/release-readiness.md).
 
-Limited source/history/client-bundle scans found no flagged secrets; this is not proof every credential is absent. Prior Codex reviews are not independent professional certification. Successful public-host Varial execution and network confirmation do not certify every browser/expiry/rejection path. Interactive accessibility and actual registry registration remain separately tracked. [Audit](docs/security-audit.md) | [release readiness](docs/release-readiness.md).
+## Project status
 
-## Live deployment
+Live on Testnet at [xorn.vercel.app](https://xorn.vercel.app). Verified so far:
 
-**Live: [https://xorn.vercel.app](https://xorn.vercel.app).** Deployed to the user-owned Vercel project on December 20, 2026 with Node 24, a remote lockfile install, workspace SDK prebuild and Node API routes. Public HTTPS smoke passed without cookies, credentials or a protection bypass. All six actual Playground scenarios, genuine SDK analysis and unsigned review/tag/body/intent gates passed. Separately approved Varial transaction [c19f2a24…541a5a](https://stellar.expert/explorer/testnet/tx/c19f2a24763987b8ae5b9750a2f17e286c9a61cf93b22d805d067ca3ff541a5a) is independently confirmed at ledger 6347670: 20 base units, charged fee 6942 stroops, matching committed native event. The user confirmed approving 20 base units, Activity and balance refresh. See [deployment runbook](docs/DEPLOYMENT.md) and [actual evidence](IMPLEMENTATION.md).
+- the public deployment and its read-only smoke test;
+- a real Varial-signed transfer, confirmed on-chain at ledger 6347670;
+- the registry contract and its demo registration.
 
-## Hackathon information
+Still open:
 
-Project: XORN. Track: Open / Builder Tools. Event: Stellar Build Your Bridge, as specified by the project brief; no unverified deadline/eligibility claim. [Three-minute demo](docs/DEMO.md) | [submission material](docs/HACKATHON_SUBMISSION.md). Public source: [Mrinmoy-programmer07/XORN](https://github.com/Mrinmoy-programmer07/XORN). Demo video URL remains pending; the public application URL above is verified. Registration/submission of the hackathon entry is not performed automatically.
+- manual wallet failure-path and accessibility checks;
+- platform-level abuse protection;
+- the demo video.
 
-## License and credits
+The machine-readable status is in [`docs/release-status.json`](docs/release-status.json).
 
-MIT; see [LICENSE](LICENSE). Built with official Stellar/Soroban/Varial tooling and the open-source libraries listed in package.json/Cargo.lock. The project retains its existing lime/cyan liquid-glass identity, self-hosted Geist type and React artwork. No paid service or additional wallet integration is required. Dependency names acknowledge their authors and do not imply endorsement.
+## Hackathon
+
+XORN was built for **Stellar Build Your Bridge**, Open / Builder Tools track. See the [three-minute demo script](docs/DEMO.md) and the [submission notes](docs/HACKATHON_SUBMISSION.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE). Built with the official Stellar, Soroban and Varial tooling and the open-source libraries listed in `package.json` and `Cargo.lock`.

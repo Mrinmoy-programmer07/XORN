@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased - Registry demo registration verified
+
+- The user executed the one approved Testnet `register_review` from their own CLI identity (transaction `3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4`, ledger 6352546). Verified read-only via direct RPC, the public `REGISTERED` API response and the live registry suite (3 passed, 1 skipped probe). Release status, the registration runbook, release readiness and submission notes updated; the approval is now used.
+
+## Unreleased - Live redesign deployment and mobile title fix
+
+- Deployed the rebuilt frontend to https://xorn.vercel.app (user-authorized) and ran a read-only live test pass: route/API/header checks, deployment smoke, live Testnet suites (26 passed, 1 skipped; registry demo entry absent), and browser checks of intro, skip link, sidebar, wallet popup, hero card, Inspector, Playground and registry lookup at desktop and phone widths.
+- Fixed legacy page titles overflowing on phones (DOCUMENTATION/TRANSACTIONS clipped and caused sideways scroll at 320-390px): below 560px they scale to the content width, capped at the original 44px, with a break-word fallback. Redeployed and verified 0px horizontal overflow on all routes at 320/360/390/560/768px.
+- `.vercelignore` now also excludes `.claude/` and `.vscode/`.
+
 ## Unreleased - Dead-code cleanup and production readiness check
 
 - Removed code unreachable from any route, config or script: legacy shell (`src/components/layout/*`), legacy overview (`src/components/overview/*`), legacy `WalletDropdown`, unused `src/core/analysis/index.ts` and `src/core/stellar/index.ts` barrels, `src/ui/three/float-cards.tsx`, the unused `evidenceModeSchema`, the unreferenced `public/images/xorn-liquid-chrome.webp` and the unused `@fontsource/geist` dependency.

@@ -23,3 +23,5 @@ wallets/
 *.tgz
 *.log
 *.tsbuildinfo
+.claude/
+.vscode/

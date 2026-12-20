@@ -47,7 +47,7 @@ Official Stellar SDK, Testnet RPC/Horizon, Soroban native XLM Stellar Asset Cont
 
 ## Evidence and readiness
 
-Use [IMPLEMENTATION.md](../IMPLEMENTATION.md), [release readiness](release-readiness.md) and [test matrix](test-matrix.md) for commands actually run, live observations and remaining gates. Existing screenshots are explicitly local captures. Actual registration was simulated unsigned but not committed; there is no demo registration transaction to claim. Public source was already accessible, but the prepared working-tree changes remain unpushed. A submitted repository link must point to the reviewed revision after a separately authorized push.
+Use [IMPLEMENTATION.md](../IMPLEMENTATION.md), [release readiness](release-readiness.md) and [test matrix](test-matrix.md) for commands actually run, live observations and remaining gates. Existing screenshots are explicitly local captures. The approved demo registration is committed and verified: transaction `3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4` (ledger 6352546) registered the approved author/fingerprint pair, and the public site reports it as REGISTERED. Public source was already accessible, but the prepared working-tree changes remain unpushed. A submitted repository link must point to the reviewed revision after a separately authorized push.
 
 ## Future roadmap
 

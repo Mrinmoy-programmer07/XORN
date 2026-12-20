@@ -13,3 +13,4 @@ packages/sdk/dist
 contracts/**/target
 contracts/**/test_snapshots
 contracts/**/Cargo.lock
+.vscode

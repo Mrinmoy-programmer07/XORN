@@ -7,7 +7,7 @@
   "publicSmokeStatus": "PASSED_READ_ONLY",
   "demoVideoUrl": null,
   "registryContractId": "CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE",
-  "registryRegistrationTransactionHash": null,
+  "registryRegistrationTransactionHash": "3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4",
   "manualWalletProductionVerification": "USER_CONFIRMED_AND_RPC_VERIFIED_SUCCESS",
   "releaseCommit": null,
   "releaseTag": null,
@@ -30,10 +30,15 @@
     "userConfirmedActivityAndBalance": true
   },
   "registryDemoRegistration": {
-    "status": "APPROVED_MANUAL_EXECUTION_PENDING",
+    "status": "REGISTERED_AND_VERIFIED",
     "author": "GDGEDPM2LD5QX3KNIWIHB7OU63R3D5TEIJEZGJTPR44XQSBUZR6N6TQM",
     "fingerprint": "8d6b8cc468e8ddc9329d4e3861f642f100805ba8d61ef52bd4b3dbca150c316f",
-    "reportLedger": 6347747
+    "reportLedger": 6347747,
+    "transactionHash": "3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4",
+    "registeredLedger": 6352546,
+    "registeredAt": "2026-12-20T17:06:26Z",
+    "verification": "Direct RPC: SUCCESS, single register_review invoke on the registry with the approved author/fingerprint, source signature valid; return record matches. Public https://xorn.vercel.app/api/registry/verify returns REGISTERED; live registry suite 3 passed / 1 skipped (probe).",
+    "verifiedAt": "2026-12-20T17:09:00Z"
   },
   "publicLiveVerification": {
     "passed": 26,

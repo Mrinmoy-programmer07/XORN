@@ -1,6 +1,6 @@
-# Approved registry demonstration: manual step pending
+# Approved registry demonstration: registered and verified
 
-The user approved **one** Testnet registration of the exact pair below on December 20, 2026, then reported execution pending. No committed record or registration transaction is claimed. Do not submit duplicates or register another report under this approval.
+The user approved **one** Testnet registration of the exact pair below on December 20, 2026 and executed it manually from their own CLI identity. Transaction `3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4` succeeded at ledger 6352546 (2026-12-20T17:06:26Z). It was independently verified read-only: direct RPC shows a single `register_review` invoke on the registry with exactly the approved author and fingerprint, signed by the author, returning record ledger 6352546 / schema 1; the public `POST /api/registry/verify` on https://xorn.vercel.app returns `REGISTERED` with matching fields; and the live registry suite passed (3 passed, 1 skipped probe). **The approval is now used. Do not run the command below again** or register another report under it. Registration records authorship only; it does not certify safety or permit execution.
 
 | Field                     | Approved value                                                                             |
 | ------------------------- | ------------------------------------------------------------------------------------------ |
