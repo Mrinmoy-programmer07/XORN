@@ -1,0 +1,133 @@
+// Converts the legacy dark stylesheet (src/app/xorn.css) into the "Proof"
+// palette, so unmigrated routes match the new world without editing their
+// components. Run: node scripts/legacy-skin.mjs
+// Output: src/ui/styles/legacy-skin.css (generated; do not edit by hand).
+import { readFileSync, writeFileSync } from "node:fs";
+
+const INK = [11, 11, 11];
+const CARD = [251, 250, 247];
+const PAPER = [244, 242, 238];
+const HAIR = [220, 217, 210];
+const ASH = [150, 148, 144];
+const GRAPHITE = [98, 98, 98];
+const SIGNAL = [240, 78, 15];
+const SIGNAL_TEXT = [184, 58, 10];
+const ALARM = [196, 29, 19];
+const CAUTION = [168, 74, 12];
+
+const hex = (c) =>
+  "#" + c.map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+
+function parse(token) {
+  if (token.startsWith("#")) {
+    let h = token.slice(1);
+    if (h.length <= 4) h = [...h].map((ch) => ch + ch).join("");
+    const n = [0, 2, 4, 6].map((i) => parseInt(h.slice(i, i + 2) || "ff", 16));
+    return { rgb: n.slice(0, 3), a: n[3] / 255 };
+  }
+  const m = token.match(
+    /rgba?\(\s*([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)(?:\s*[/,]\s*([\d.]+%?))?\s*\)/,
+  );
+  if (!m) return null;
+  let a = 1;
+  if (m[4]) a = m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+  return { rgb: [m[1], m[2], m[3]].map(Number), a };
+}
+
+function hsl([r, g, b]) {
+  const [R, G, B] = [r / 255, g / 255, b / 255];
+  const max = Math.max(R, G, B);
+  const min = Math.min(R, G, B);
+  const l = (max + min) / 2;
+  const d = max - min;
+  if (!d) return { h: 0, s: 0, l };
+  const s = d / (1 - Math.abs(2 * l - 1));
+  let h;
+  if (max === R) h = ((G - B) / d) % 6;
+  else if (max === G) h = (B - R) / d + 2;
+  else h = (R - G) / d + 4;
+  return { h: (h * 60 + 360) % 360, s, l };
+}
+
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+
+function mapColor({ rgb, a }, prop) {
+  const shadow = /shadow/.test(prop);
+  const { h, s, l } = hsl(rgb);
+  if (shadow) {
+    // Shadows stay neutral and soft; coloured glows disappear.
+    if (s > 0.35 && l > 0.45) return { rgb: INK, a: 0 };
+    return { rgb: INK, a: Math.min(a, 0.35) * 0.6 };
+  }
+  if (s > 0.45 && l > 0.35) {
+    if (h >= 55 && h <= 110) {
+      // The old lime accent: solid fills become ink (Proof's action
+      // colour), faint fills a grey wash, text and rules the orange signal.
+      if (/^(--ring|outline)/.test(prop)) return { rgb: SIGNAL, a };
+      if (/^--(sidebar-)?primary$|^background/.test(prop))
+        return a >= 0.5 ? { rgb: INK, a } : { rgb: INK, a: a * 0.6 };
+      if (/^border/.test(prop))
+        return a >= 0.5
+          ? { rgb: SIGNAL, a }
+          : { rgb: INK, a: Math.max(a, 0.12) };
+      return { rgb: SIGNAL_TEXT, a };
+    }
+    if (h < 22 || h >= 330) return { rgb: ALARM, a }; // reds
+    if (h >= 22 && h < 55) return { rgb: CAUTION, a }; // ambers
+  }
+  // Neutrals: dark surfaces become paper (raised ones whiter), mid tones
+  // become hairlines, light text becomes ink (brightest = darkest).
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  if (l <= 0.22) return { rgb: mix(PAPER, CARD, clamp((l - 0.02) / 0.18)), a };
+  if (l <= 0.5) return { rgb: mix(HAIR, ASH, clamp((l - 0.22) / 0.28)), a };
+  return { rgb: mix(GRAPHITE, INK, clamp((l - 0.62) / 0.33)), a };
+}
+
+function emit({ rgb, a }) {
+  if (a >= 0.999) return hex(rgb);
+  return `rgb(${rgb.map(Math.round).join(" ")} / ${+(a * 100).toFixed(1)}%)`;
+}
+
+const COLOR = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)/g;
+
+// Glass washes are gradients. Proof has none: an opaque gradient becomes
+// its first solid colour, a translucent one disappears.
+function flattenGradients(value, prop) {
+  const solid = (value.match(COLOR) ?? [])
+    .map((token) => [token, parse(token)])
+    .find(([, parsed]) => parsed && parsed.a >= 0.5);
+  if (prop === "background-image") return "none";
+  return solid ? solid[0] : "transparent";
+}
+
+let css = readFileSync("src/app/xorn.css", "utf8");
+css = css.replace(/([a-z-]+)\s*:\s*([^;{}]+);/g, (whole, prop, value) => {
+  let next = value.replace(COLOR, (token) => {
+    const parsed = parse(token);
+    return parsed ? emit(mapColor(parsed, prop)) : token;
+  });
+  if (/^background(-image)?$/.test(prop) && /gradient\(/.test(next))
+    next = flattenGradients(next, prop);
+  if (prop === "font-family" && /Geist/.test(next) && !/mono/i.test(next))
+    next = '"Mona Sans", system-ui, sans-serif';
+  if (prop === "color-scheme") next = "light";
+  if (/^border(-[a-z-]+)?-radius$/.test(prop))
+    next = next.replace(/\b(\d+(?:\.\d+)?)(px|rem)\b/g, (m, n, unit) => {
+      const px = unit === "rem" ? n * 16 : +n;
+      return px >= 999 || px <= 4 ? m : "4px";
+    });
+  if (prop === "--radius") next = "0.25rem";
+  return `${prop}: ${next};`;
+});
+// The decorative colour washes behind the old dark page are not carried over.
+css = css.replace(
+  /body::before\s*\{[^}]*\}/,
+  "body::before {\n  display: none;\n}",
+);
+
+writeFileSync(
+  "src/ui/styles/legacy-skin.css",
+  `/* GENERATED by scripts/legacy-skin.mjs from src/app/xorn.css. Do not edit. */\n` +
+    css,
+);
+console.log("wrote src/ui/styles/legacy-skin.css");

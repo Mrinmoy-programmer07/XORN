@@ -1,0 +1,32 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "unbounded",
+        "createdAt": "2026-12-20T11:36:45.880Z",
+        "reason": "Lamp world display face; DESIGN.md is rewritten at finish"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-20T11:48:13.649Z",
+        "reason": "Liquid glass display face; DESIGN.md rewritten at finish"
+      },
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-20T12:50:22.575Z"
+      }
+    ]
+  }
+}

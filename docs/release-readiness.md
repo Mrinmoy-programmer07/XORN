@@ -1,4 +1,29 @@
-# Phase 11 release readiness
+# XORN release readiness
+
+## Current Phase 12 gate - 2026-12-20
+
+**PARTIAL PASS: public deployment and approved Varial execution verified; remaining gates below.** This section supersedes historical phase/deployment notes below. Account-owned production site: [https://xorn.vercel.app](https://xorn.vercel.app). Real unauthenticated HTTPS route/API/SDK/registry smoke passed; no cookies, provider login or protection bypass were used. [Machine-readable status](release-status.json) contains the actual origin and deployment ID.
+
+The remote Vercel build passed its clean lockfile install, workspace SDK prebuild, Next compile/type check and Node function creation with Node 24. Production has only official Testnet configuration and the actual registry. A new cryptographically random server-only review secret was privately configured as a provider sensitive variable, without printing or locally persisting it. Existing local configuration was preserved; Vercel added an ignored local OIDC token. No wallet/CLI signing identity was uploaded.
+
+Actual verification: 587 offline application tests / 45 files, 37 SDK tests and packed package, 14 Rust tests plus formatting, lint/typecheck/format/local production build. Registry reverified at ledger 6347500 / 2026-12-20T10:06:01.177Z with exact code/schema/deployment transaction. Source/history heuristic scans: 364 text files / six commits, zero hits; 68 browser chunks, no server-secret identifier. This is bounded evidence, not comprehensive certification.
+
+All six Playground cases ran through the actual public HTTP API and matched at 6347607-6347608. Genuine compiled SDK HTTP decode/simulate/matching/excessive/recipient analysis passed. Actual public unsigned review at 6347609 passed authentication/source presign checks and rejected a changed tag (400) and changed body/intent (409). Focused public deployment tests: 2/2 pass. A first test expectation incorrectly required 400 for binding conflicts and was corrected to assert exact documented codes/status; a subsequent rapid broad rerun hit the retained 12/minute Playground quota. Full-suite results and any final rerun are recorded honestly in IMPLEMENTATION.md. In-process adapter checks are distinguished from public-host checks, and none signs/submits. A committed registry demo record remains unapproved; unsigned register/get/verify simulation is not a stored attestation.
+
+The 20-section README, deployment runbook, demo/submission material, screenshots/provenance and shared registry address/copy/explorer are prepared. Captured 24 desktop images at 1280/1440/1920 and inspected nine representative startup/empty renders covering all eight destinations, including the later Playground/Activity follow-up. These do not establish every control, clipboard, extension or accessibility state.
+
+Final cooldown rerun: **26 passed / 1 skipped / 10 files**, 36.59s, start 2026-12-20T10:19:09Z. All six public HTTP scenarios matched at 6347659; genuine unsigned review/source/tag/body/intent checks passed at 6347660. The quota was retained. Subsequent separately approved Varial transfer c19f2a24763987b8ae5b9750a2f17e286c9a61cf93b22d805d067ca3ff541a5a is independently confirmed at 6347670 / 10:20:06Z: user-approved 20 base units, fee 6942 stroops, exact source/master signature and matching committed native event. Public receipt matches direct RPC. The user confirmed Activity and balance refresh. The suggested test was 2 base units; the user explicitly confirmed approving 20, so this run is accurately recorded as 20. Manual user observations are distinct from automated verification.
+
+Remaining gates:
+
+1. Public-host Varial connection, balances, disconnect/reconnect, review, signing and separately approved submission now have actual successful-path evidence. Remaining live rejection/expiry/network-change/manual accessibility checks are not inferred from this success; offline regressions remain separate evidence.
+2. Complete populated interface/keyboard/accessibility and provider outage checks. Review host logging/retention/clock/edge-abuse operations. Function duration is bounded at 60 seconds; application quotas/deduplication are process-local and artifacts are not durable single-use authorizations.
+3. Supply an actual video URL when recorded. The user separately approved one manual registry registration of fingerprint 8d6b8cc468e8ddc9329d4e3861f642f100805ba8d61ef52bd4b3dbca150c316f from the real simulation at 6347747 under deployed author GDGEDPM2LD5QX3KNIWIHB7OU63R3D5TEIJEZGJTPR44XQSBUZR6N6TQM. It remains pending independent committed-state verification; no duplicate or further registration is authorized.
+4. Meet release requirements before the conditional final commit/v1.0.0 tag; obtain separate authorization for push/release publication. Public GitHub exists, but current prepared changes remain uncommitted/unpushed. Deployment used the local working tree; no Git integration was connected.
+
+The user performed the separately approved signing/submission; the assistant only read/verified network evidence. No assistant signing/broadcast, funding or registry registration occurred. No mock result is counted as chain confirmation. Phase 12 remains incomplete. See [implementation](../IMPLEMENTATION.md), [deployment](DEPLOYMENT.md), [demo](DEMO.md) and [submission](HACKATHON_SUBMISSION.md).
+
+## Historical Phase 11 readiness
 
 **PARTIAL PASS ? external execution release blocked pending current-build manual Varial verification.** Read-only Testnet inspection, simulation, analysis, Playground and SDK workflows passed the checks below. This is a local release-candidate review, not deployment or professional certification. Phase 12 is not authorized.
 
@@ -100,3 +125,17 @@ Fresh results: application574 tests/42 files, SDK37, lint/typecheck/format/build
 Actual rebuilt production routes, health/capabilities and favicon returned200; scanner query-preserving308; negative network/approval/Playground inputs400; untrusted analysis Origin403. Packed SDK remains33 files with Zod-only runtime dependency and no execution API/server-secret references. Existing localhost3000 was preserved; temporary3101 stopped after checks.
 
 Current-release manual Varial signing, separate submission, confirmation/receipt/balance refresh and populated cross-browser/accessibility gates remain pending. No new transfer was authorized or executed. These are release blockers/verification limitations, not claimed passing checks. Host setup still needs the Node24/shared random server secret/Testnet-only endpoint/HTTPS/clock/logging/edge controls above. No deployment or Phase12 work.
+
+## Phase 11.1 predeployment readiness (historical)
+
+**PARTIAL PASS / deployment pending.** Contract, fingerprints, read-only API/client/UI and tests are implemented.14 Rust native tests, Wasm/fmt and587 application tests pass; SDK37, lint/typecheck/format/production build pass. Actual live results and pending/skipped registry verification are distinguished in IMPLEMENTATION.md. No deployed address is claimed.
+
+The exact prepared3532-byte Wasm SHA-256 is e6b431da9ceb3c0fad708ede0e3fe53d304772bfa968b4f83e88aff2ea02104a. The user approved exact-Wasm deployment and selected manual execution; a privately configured developer CLI identity and actual deployment are still pending. Afterwards independently fetch/hash the code, read version/instance and update the public manifest and XORN_REGISTRY_CONTRACT_ID. Demo registration needs separate approval and real record verification. [Runbook](contract-deployment.md) and [contract semantics](security-registry.md).
+
+Until then Settings correctly reports NOT_CONFIGURED and no registration evidence; two positive chain integration checks are skipped. No optional registry wallet execution is introduced. The prior manual Varial execution/interactive browser/host-deployment gates still apply to the application; registry existence cannot clear them. Phase12 remains unauthorized.
+
+## Phase 11.1 verified deployment follow-up
+
+Contract `CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE` is now VERIFIED on Testnet, creation transaction `09007859d1fba12570f749220951af8b5e3052b60c7bf4dd009c42a4f3aa80bd`, ledger6334957 at2026-12-19T16:40:40Z. User manually signed/submitted deployment; independent read-only checks matched RPC passphrase, transaction success/body/return address, instance Schema1 and actual Wasm bytes/hash. Local public configuration and manifest updated. Demo registration remains unapproved; positive registered-record verification remains pending, distinct from actual contract availability/version verification. Previous predeployment notes are historical; prior manual Varial/host/browser release gates are unchanged.
+
+Post-deployment app checks: registry/info AVAILABLE/version1/exact Wasm at6335023; fresh587 tests plus lint/typecheck/format/build pass. Focused live registry2 pass/1 skipped: only unapproved demo-record retrieval remains skipped. Actual empty-key lookup is ABSENT_OR_ARCHIVED/unknown, not a false success. Initial-loading desktop/mobile captures do not certify settled registered-state UI or clipboard behavior. No assistant blockchain write or Phase12 work.

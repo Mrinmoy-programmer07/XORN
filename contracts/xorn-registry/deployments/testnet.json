@@ -1,0 +1,17 @@
+{
+  "contractName": "XORN Security Attestation Registry",
+  "network": "TESTNET",
+  "schemaVersion": 1,
+  "status": "VERIFIED",
+  "contractId": "CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE",
+  "deploymentTransactionHash": "09007859d1fba12570f749220951af8b5e3052b60c7bf4dd009c42a4f3aa80bd",
+  "wasmSha256": "e6b431da9ceb3c0fad708ede0e3fe53d304772bfa968b4f83e88aff2ea02104a",
+  "deployerPublicAddress": "GDGEDPM2LD5QX3KNIWIHB7OU63R3D5TEIJEZGJTPR44XQSBUZR6N6TQM",
+  "deploymentLedger": 6334957,
+  "deploymentTimestamp": "2026-12-19T16:40:40.000Z",
+  "explorerUrl": "https://stellar.expert/explorer/testnet/contract/CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE",
+  "verification": "Verified official Testnet RPC identity, successful upload/creation, returned contract ID, instance schema and byte-for-byte Wasm SHA-256.",
+  "uploadTransactionHash": "9207346868d4f95d99ead1cb17c9c976f4a9bcef97376c54900f7c60dcc406df",
+  "verifiedAt": "2026-12-19T16:42:20.860Z",
+  "verificationLedger": 6334976
+}

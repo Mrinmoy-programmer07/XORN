@@ -12,6 +12,7 @@ export default defineConfig([
     "coverage/**",
     "next-env.d.ts",
     ".agents/**",
+    ".claude/**",
     ".codex/**",
     ".impeccable/**",
   ]),

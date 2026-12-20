@@ -7,6 +7,7 @@ import {
 } from "@/hooks/use-policy-preferences";
 import { nativeContractId } from "@/core/transactions/input";
 import { ActivityList } from "@/components/activity/activity-list";
+import { SecurityRegistry } from "@/components/registry/security-registry";
 export function SettingsWorkspace() {
   const policy = usePolicyPreferences(),
     wallet = useWallet();
@@ -104,6 +105,7 @@ export function SettingsWorkspace() {
         <p>Current wallet: {wallet.state.status}</p>
         {notice && <p role="status">{notice}</p>}
       </section>
+      <SecurityRegistry />
       <h2>Local activity management</h2>
       <ActivityList />
     </div>

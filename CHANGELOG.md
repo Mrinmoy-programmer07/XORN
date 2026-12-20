@@ -1,5 +1,94 @@
 # Changelog
 
+## Unreleased - Dead-code cleanup and production readiness check
+
+- Removed code unreachable from any route, config or script: legacy shell (`src/components/layout/*`), legacy overview (`src/components/overview/*`), legacy `WalletDropdown`, unused `src/core/analysis/index.ts` and `src/core/stellar/index.ts` barrels, `src/ui/three/float-cards.tsx`, the unused `evidenceModeSchema`, the unreferenced `public/images/xorn-liquid-chrome.webp` and the unused `@fontsource/geist` dependency.
+- Pruned 252 dead rules from `src/app/xorn.css` (regenerated `legacy-skin.css`) and 12 rules plus three unused keyframes from `proof.css`. Stylesheet total fell from 7,149 to 4,461 lines.
+- Removed tests that covered only deleted components; wallet install-guidance tests now target the current header control, whose connected chip gained a descriptive accessible name.
+- Lint, typecheck, 599 tests, 37 SDK tests, `sdk:check`, production build and `npm audit` (0 vulnerabilities) pass.
+
+## Unreleased - Compact hero comparison
+
+- Replaced the Overview's WebGL magnifier lens and stacked comparison form with a compact intent-versus-illustrative-simulation table (outflow, recipient, network), verdict strip and example tabs. Height drops from roughly 900px to 444px at 1440px wide.
+- Examples advance every 5s with a countdown bar; motion pauses on hover, focus, the pause control, off-screen, hidden tab and reduced motion. Content remains illustrative; no engine, wallet or network calls.
+- The card lifts on hover and keyboard focus (rises 6px up-left, hard shadow grows to 14px, header icon turns signal orange); the lift is skipped under reduced motion. Deleted the unused `src/ui/three/xray-lens.tsx`.
+- Lint, typecheck, 605 tests and production build pass; four pre-existing formatting failures remain untouched.
+
+## Unreleased - Binary-to-text headline
+
+- Replaced the headline fade with a bounded 0/1-to-letter decoding effect. Fixed letter slots preserve word spacing and wrapping; reduced motion and assistive technology receive the complete readable headline. Right-side component unchanged.
+- Added regression coverage for completion, accessible naming, intro timing, reduced motion and cleanup.
+
+## Unreleased - Headline text animation
+
+- Added a brief, staggered fade/clarify entrance to “Know what you sign, before you sign.” Reduced motion shows static text; the right-side component is unchanged.
+
+## Unreleased - Header and Contents clarity follow-up
+
+- Made wallet Details visibly labelled, kept header utilities readable on mobile, and made header density follow workspace width.
+- Added a visible Contents/Hide row, aligned navigation icons and labels, and kept accessible names when retracted. The content grid uses the width released by the sidebar.
+- Refreshed the stale localhost:3000 development shell; HTTP now confirms current markup. Lint, typecheck, 602 tests and build pass; four unrelated formatting failures remain. See IMPLEMENTATION.md for browser-verification limits.
+
+## Unreleased - Header wallet control and sidebar refit
+
+- Joined Connect Wallet and its details trigger into one control with a status dot; the details popup now shows a plain-language status (shared with the sidebar panel), install guidance with Retry detection, a Connect action, and Disconnect only when a session exists. No signing, submission or wallet-logic change.
+- Retracting the sidebar now hands the freed width to Inspector and Transactions content (lifted their legacy 1180px/1050px caps inside the shell).
+- Lint, typecheck, 602 tests and production build pass; four pre-existing formatting failures remain untouched.
+
+## Unreleased - Interactive comparison lens
+
+- Replaced the static right-side hero with an animated comparison aperture and selectable matching, excessive-amount and changed-recipient examples. Independent intent remains separate from illustrative predictions; matching fields never guarantee safety.
+- Added keyboard-accessible controls, live findings, motion pause/resume, off-screen/hidden-tab pausing and reduced-motion support. No scroll pinning or overlapping content.
+- Lint, typecheck, 601 tests and build pass; desktop/mobile default-state captures inspected. Motion recording remains blocked by the page-idle check; four pre-existing formatting failures remain untouched.
+
+## Unreleased - Static hero and sidebar reflow fix
+
+- Replaced the scroll-driven hero with a static intent/evidence comparison table. Removed hero pinning, stacked overlays and its scroll control so content resizes with the sidebar.
+- Removed headline splitting/scrambling and clipping; container-based typography and normal-flow text prevent overlap. Desktop/mobile captures show complete headline and readable comparison content.
+- Lint, typecheck, 600 tests and build pass. Full formatting still flags four unrelated files; interactive sidebar recording remains limited by the page-idle check.
+
+## Unreleased - Scroll-driven transaction review illustration
+
+- Replaced the Overview's right-side floating WebGL cards with an accessible React illustration of unsigned payload, independent intent, simulation evidence and mismatch findings.
+- Added reversible scroll-driven expansion, desktop pinning, mobile reflow and an expanded reduced-motion/no-JavaScript fallback using the existing GSAP stack. Example content is explicitly illustrative and never grants execution approval.
+- Updated interface regression coverage. Lint, typecheck, 600 tests and production build pass; motion recording remains blocked by the page-idle check and full formatting by four pre-existing files. See IMPLEMENTATION.md for verification limits.
+
+## Unreleased - Grid and button alignment
+
+- Aligned desktop mode cards with equal-width columns and shared content rows; retained stacked mobile layouts.
+- Aligned scenario descriptions, outcomes and actions; removed continuous rail tilt/float and placed carousel controls in normal flow.
+- Standardized action-group alignment and button padding/line height in the current UI stylesheet. Lint, typecheck, 600 tests and production build pass; full formatting remains blocked by four untouched files listed in IMPLEMENTATION.md.
+
+## Unreleased - Glass Vault redesign stage 0
+
+- Defined the Glass Vault design system in DESIGN.md and its Impeccable sidecar; authorized the staged presentation-only redesign in AGENTS.md. No UI, domain or execution behaviour changed.
+- Added project design tooling (Impeccable, taste and caveman skills); excluded .claude from Prettier and ESLint and its local settings from Git.
+
+## Unreleased — Phase 12 production and hackathon preparation
+
+- Registry misconfiguration (invalid `XORN_REGISTRY_CONTRACT_ID` or mismatched deployment manifest) now raises a generic internal error instead of being reported as a transient `UNAVAILABLE` outage. Network/evidence failures are unchanged and still fail closed. Added a regression test (588 application tests pass).
+
+- User completed public-host Varial signing and separately approved submission. Independently confirmed c19f2a24763987b8ae5b9750a2f17e286c9a61cf93b22d805d067ca3ff541a5a at ledger 6347670: the user confirmed approving 20 base units, matching committed native event, fee 6942 stroops, source-master signature and matching public receipt; Activity/balance refresh user-confirmed. Earlier pending-execution notes below describe the preceding checkpoint.
+
+- Final public-host Testnet rerun after quota cooldown: 26 passed / 1 skipped / 10 files; all six actual HTTP scenarios and genuine unsigned review/source/tag/body/intent checks pass. Automated checks never opened a wallet, signed or broadcast.
+
+- Prepared Vercel Node 24/Next.js deployment and upload exclusions, plus a read-only public-host smoke command. Deployed the account-owned production site https://xorn.vercel.app and verified its public HTTP routes/APIs/SDK/registry. Current-host native transfer verification is recorded above; no final release claim, commit/tag or push.
+- Reverified the actual Testnet registry code/schema/creation transaction; shared its address/copy/explorer display across Developer Hub, Docs and Registry. Added an opt-in unsigned registration simulation, explicitly separate from a committed record.
+- Finalized the 20-section README, architecture diagram, deployment runbook, three-minute demo, submission draft, local screenshots/provenance and machine-readable readiness status. Preserved the lime/cyan interface, Testnet-only restrictions and existing execution gates.
+- Verified 587 application tests, 37 SDK tests/packed package, 14 Rust contract tests and local production checks. Initial local-backed Testnet suite: 24 passed / 1 record lookup skipped; final public-host suite: 26 passed / 1 skipped. Added HTTPS-only live checks for every public Playground scenario and genuine unsigned review/tag/body/intent enforcement. The user separately approved one actual report fingerprint registration; committed verification remains pending. Full evidence, initial test-status correction, quota-limited rerun and remaining manual gates are recorded in IMPLEMENTATION.md.
+
+## Unreleased - Phase 11.1 verified Testnet deployment
+
+- Independently verified the user's manual deployment at `CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE`, creation transaction `09007859d1fba12570f749220951af8b5e3052b60c7bf4dd009c42a4f3aa80bd`, ledger6334957. Actual on-chain3532-byte Wasm hash exactly matches the approved artifact; Schema1/version1 verified.
+- Verified live application registry availability/version (2 live checks pass; unapproved demo retrieval skipped),587 offline regressions and lint/typecheck/format/build. Updated public deployment manifest, local public registry configuration and current documentation. Website integration remains read-only; no assistant signing/submission or registry registration occurred. Demo registration requires separate approval.
+
+## Unreleased - Phase 11.1 Soroban Security Attestation Registry
+
+- Added pinned Testnet-only Rust/Soroban registry with author authorization, independent persistent pair keys, immutable idempotent duplicates, structured events and bounded TTL.14 official native contract tests pass;3532-byte Wasm built/hashed.
+- Added versioned canonical report fingerprints and read-only registry code/schema/record validation through existing RPC, two bounded APIs and Settings. Registry existence never grants execution eligibility; native XLM signing scope unchanged.
+- Added13 application regression tests (587 total), conditional real-registry integration tests and a non-deploying Rust CI job. SDK37, lint/typecheck/format/build pass; live/pending verification recorded in IMPLEMENTATION.md.
+- Deployment remains PENDING with no contract address/transaction. Exact-Wasm deployment approved; user selected manual execution and still needs a private CLI identity. Demo registration requires separate approval. No keys, signing/submission, funding, deployment, commit, publication or Phase12 action performed.
+
 ## Unreleased - Final pre-submission code review
 
 - Reverified actual execution/artifact/verdict/network/financial and public SDK/Playground boundaries; no new confirmed release-blocking code issue, source or dependency change.

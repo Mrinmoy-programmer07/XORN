@@ -1,0 +1,105 @@
+{
+  "title": "Pick a look for XORN",
+  "question": "Glass and liquid is fixed. The roll assigned the Water Clock. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Water clock",
+      "kicker": "THE ROLL",
+      "lineage": "clepsydra water clocks and lab glass vessels",
+      "thesis": "Clear glass vessels that fill with evidence and slowly drain as the review goes stale.",
+      "palette": ["#e7edef", "#10232e", "#2a78b0", "#d99a3a"],
+      "materials": ["frosted borosilicate glass", "moving water", "brass ledger marks"],
+      "viewport": "A tall glass vessel centre-stage: its water rises as Testnet ledgers tick live, the headline sits etched on the glass, and Connect Varial is the brass tap at its foot.",
+      "risk": "Light frosted ground is unusual for crypto; if the water motion is timid it reads as a weather widget.",
+      "raised": [
+        {"from": "challenger-rietveld", "raise": "Every glass pane shows its seam: each reading names where its evidence came from."},
+        {"from": "challenger-botanical", "raise": "Every review stage is shown at the same vessel scale on one shared baseline, so stages compare directly."},
+        {"from": "challenger-drum", "raise": "One always-visible 'now' marker: the current Testnet ledger runs as the clock's pulse."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Spirit level",
+      "kicker": "IMPECCABLE'S PICK",
+      "lineage": "builders' bubble levels",
+      "thesis": "A glass vial of bright liquid whose bubble only centres when what you meant matches what the transaction does.",
+      "palette": ["#c9ced3", "#1a1d21", "#c6e04a", "#ffffff"],
+      "materials": ["machined aluminium", "acrylic vial", "fluorescent fluid"],
+      "viewport": "A long horizontal vial spans the screen; drag the intent slider and watch the bubble drift off-centre on a mismatch.",
+      "risk": "Familiar metaphor; the yellow-green fluid edges toward the neon look you want to avoid."
+    },
+    {
+      "id": "challenger-chord",
+      "kind": "challenger",
+      "catalogId": "generative-art-computational-color-chord-counterpoint",
+      "label": "Silk overlap",
+      "verdict": "competitive",
+      "lineage": "translucent silk canopies",
+      "thesis": "Your intent and the simulation are two coloured glass sheets; where they overlap cleanly, they agree.",
+      "palette": ["#f7f6f2", "#2b3a8c", "#b3473a", "#e8a922"],
+      "materials": ["translucent coloured glass", "bright open ground"],
+      "viewport": "Two translucent bands slide across a bright field and lock into one chord when intent matches evidence.",
+      "case": "Fuses well: overlap is literally the intent-vs-simulation diff. Loses on audience: judges read it as art before product.",
+      "risk": "Colour overlap must never be the only signal for a verdict."
+    },
+    {
+      "id": "challenger-rietveld",
+      "kind": "challenger",
+      "catalogId": "design-canon-rietveld-sliding-house",
+      "label": "Sliding planes",
+      "verdict": "declined",
+      "case": "Primary-colour planes fight the glass-and-liquid brief.",
+      "kept": "Honest visible joints."
+    },
+    {
+      "id": "challenger-botanical",
+      "kind": "challenger",
+      "catalogId": "editorial-sequence-montage-botanical-folio-season",
+      "label": "Botanical folio",
+      "verdict": "declined",
+      "case": "Cream plates and engraved serif miss both the brief and the judges.",
+      "kept": "Fixed-scale sequence on one baseline."
+    },
+    {
+      "id": "challenger-drum",
+      "kind": "challenger",
+      "catalogId": "signals-instruments-drum-machine-step-row",
+      "label": "Step row",
+      "verdict": "declined",
+      "case": "Hardware costume; not glass or liquid.",
+      "kept": "A chase light that always says where 'now' is."
+    },
+    {
+      "id": "challenger-sun",
+      "kind": "challenger",
+      "catalogId": "light-shadow-caustics-indoor-weather-sun",
+      "label": "Indoor sun",
+      "verdict": "declined",
+      "case": "Amber duotone flattens verdict colours that must stay distinct.",
+      "kept": "One single light source across the whole page."
+    },
+    {
+      "id": "challenger-zine",
+      "kind": "challenger",
+      "catalogId": "hand-drawn-zine-explainer",
+      "label": "Napkin zine",
+      "verdict": "declined",
+      "case": "Too casual for a security tool judges must trust.",
+      "kept": "Draw-on diagrams that teach one step at a time."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A dark crypto dashboard with frosted cards and one glowing accent colour, done very cleanly.",
+    "palette": ["#07090c", "#e6edf3", "#7c5cff"],
+    "materials": ["frosted cards", "soft glow"],
+    "viewport": "Big headline left, glowing 3D blob right, Connect Wallet button, feature cards below.",
+    "risk": "Looks like every Web3 site, which you said would feel wrong."
+  }
+}

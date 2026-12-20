@@ -8,7 +8,7 @@ import {
   WalletProvider,
   fetchWalletAccount,
 } from "@/providers/wallet-provider";
-import { WalletDropdown } from "@/components/wallet/wallet-dropdown";
+import { WalletControl } from "@/ui/shell/wallet-control";
 import { TransactionWalletWorkspace } from "@/components/wallet/transaction-wallet-workspace";
 import InspectorPage from "@/app/inspector/page";
 import { SOURCE } from "../fixtures/stellar";
@@ -41,7 +41,7 @@ describe("global wallet interface", () => {
     vi.mocked(adapter.installed).mockResolvedValue(false);
     render(
       <WalletProvider adapter={adapter}>
-        <WalletDropdown />
+        <WalletControl />
       </WalletProvider>,
     );
     const user = userEvent.setup();
@@ -157,7 +157,7 @@ describe("global wallet interface", () => {
     const read = vi.fn().mockResolvedValue(walletAccount());
     render(
       <WalletProvider adapter={walletAdapter()} accountReader={read}>
-        <WalletDropdown />
+        <WalletControl />
       </WalletProvider>,
     );
     await user.click(
@@ -176,7 +176,7 @@ describe("global wallet interface", () => {
     const tree = (route: React.ReactNode) => (
       <StrictMode>
         <WalletProvider adapter={adapter} accountReader={read}>
-          <WalletDropdown />
+          <WalletControl />
           {route}
         </WalletProvider>
       </StrictMode>

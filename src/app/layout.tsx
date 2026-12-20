@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
-import "@fontsource/geist/400.css";
-import "@fontsource/geist/500.css";
-import "@fontsource/geist/600.css";
-import "@fontsource/geist/700.css";
 import "./globals.css";
-import "./xorn.css";
-import { SiteHeader } from "@/components/layout/site-header";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteSidebar } from "@/components/layout/site-sidebar";
+import "@/ui/styles/legacy-skin.css";
+import "lenis/dist/lenis.css";
+import "@/ui/styles/proof.css";
+import { AppShell } from "@/ui/shell/app-shell";
 import { WalletProvider } from "@/providers/wallet-provider";
 import { ExecutionProvider } from "@/providers/execution-provider";
 
@@ -17,34 +13,30 @@ export const metadata: Metadata = {
     template: "%s | XORN",
   },
   description:
-    "Desktop-first Stellar Testnet workspace with Varial public account connectivity and structural transaction inspection.",
+    "Stellar Testnet transaction inspection, simulation and independent intent verification with explicit Varial approval.",
   applicationName: "XORN",
   icons: { icon: "/icon.svg" },
 };
+
+const introGate = `try{if(localStorage.getItem("xorn:sidebar")==="collapsed"){document.documentElement.dataset.sidebar="collapsed"}}catch(e){}try{if(!/[?&]nointro(=|&|$)/.test(location.search)&&!sessionStorage.getItem("xorn:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&document.createElement("canvas").getContext("webgl")){document.documentElement.dataset.intro="1"}}catch(e){}`;
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        {/* Decides before first paint whether the once-per-session intro
+            plays, so the page never flashes underneath it. */}
+        <script dangerouslySetInnerHTML={{ __html: introGate }} />
+      </head>
+      <body className="px-body">
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
         <WalletProvider>
           <ExecutionProvider>
-            <div className="workspace">
-              <SiteHeader />
-              <SiteSidebar />
-              <main
-                id="main-content"
-                tabIndex={-1}
-                className="shell main-content"
-              >
-                {children}
-              </main>
-              <SiteFooter />
-            </div>
+            <AppShell>{children}</AppShell>
           </ExecutionProvider>
         </WalletProvider>
       </body>

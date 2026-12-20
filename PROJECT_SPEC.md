@@ -82,3 +82,11 @@ The secure form consumes a single build-and-review pipeline. Actual simulation e
 ## Phase 10 reusable developer infrastructure
 
 The standalone MIT `@xorn/sdk` ESM package calls five `/api/v1` analysis endpoints. Existing Testnet simulation and deterministic rules are authoritative; the package only validates contracts and transports requests. Public analysis has no signing eligibility, wallet assertion or execution artifact. Intent remains independently declared and all amounts remain base-unit strings. The Developer Hub provides actual method/reference/policy documentation and an explicit same-origin console. Local packaging, isolated installation, offline tests and real Testnet integration are required; publication is not authorized. See docs/sdk-reference.md and docs/integration-guide.md.
+
+## Phase 11.1 user-authored security registry
+
+A minimal Rust Soroban registry stores persistent author/fingerprint records after native author authorization. The website adds read-only identity/version/record verification through Settings and fixed-schema registry APIs, with no execution artifacts or wallet signing. On-chain existence never endorses a report or relaxes transaction rules. Deployment and demonstration registration require explicit approval and a developer-managed CLI identity; pending deployment is not a genuine contract address. See docs/security-registry.md and docs/contract-deployment.md. Phase 12 remains unauthorized.
+
+## Phase 12 production and hackathon preparation
+
+Authorized scope: bounded production fixes, Vercel configuration/public HTTPS deployment, verified registry identity across documentation/interfaces, release documentation/screenshots, public read-only smoke checks and hackathon materials. Keep Testnet/Varial/execution gates unchanged. Account authorization, public-host Varial verification and separately approved signing/submission/registry registration are explicit manual gates when unavailable. Never mark local rehearsal as public deployment. Final release commit/tag are conditional on all acceptance criteria; no push, visibility change or release publication is authorized.

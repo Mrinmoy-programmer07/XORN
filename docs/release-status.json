@@ -1,0 +1,49 @@
+{
+  "phase": "12",
+  "status": "PARTIAL_PASS",
+  "network": "TESTNET",
+  "repositoryUrl": "https://github.com/Mrinmoy-programmer07/XORN",
+  "liveApplicationUrl": "https://xorn.vercel.app",
+  "publicSmokeStatus": "PASSED_READ_ONLY",
+  "demoVideoUrl": null,
+  "registryContractId": "CBVQYBECWUP55K3Z4JRE6GHD3FDRY7QHSZ3M73NLUZT2RKFFUZFNKSLE",
+  "registryRegistrationTransactionHash": null,
+  "manualWalletProductionVerification": "USER_CONFIRMED_AND_RPC_VERIFIED_SUCCESS",
+  "releaseCommit": null,
+  "releaseTag": null,
+  "deploymentProvider": "Vercel",
+  "deploymentType": "ACCOUNT_OWNED_PRODUCTION",
+  "deploymentId": "dpl_7YePv6F61wPCPpvHxick76iVS3Vt",
+  "registryVerifiedAt": "2026-12-20T10:06:01.177Z",
+  "registryVerificationLedger": 6347500,
+  "manualWalletReadOnlyVerification": "USER_CONFIRMED_CONNECTION_BALANCE_DISCONNECT_RECONNECT",
+  "manualWalletReviewVerification": "USER_CONFIRMED_ELIGIBLE",
+  "confirmedTransaction": {
+    "hash": "c19f2a24763987b8ae5b9750a2f17e286c9a61cf93b22d805d067ca3ff541a5a",
+    "ledger": 6347670,
+    "closedAt": "2026-12-20T10:20:06.000Z",
+    "amountBaseUnits": "20",
+    "feeChargedStroops": "6942",
+    "preparedFeeCapStroops": "11817",
+    "directRpcAndPublicReceiptVerified": true,
+    "userConfirmedApproved20": true,
+    "userConfirmedActivityAndBalance": true
+  },
+  "registryDemoRegistration": {
+    "status": "APPROVED_MANUAL_EXECUTION_PENDING",
+    "author": "GDGEDPM2LD5QX3KNIWIHB7OU63R3D5TEIJEZGJTPR44XQSBUZR6N6TQM",
+    "fingerprint": "8d6b8cc468e8ddc9329d4e3861f642f100805ba8d61ef52bd4b3dbca150c316f",
+    "reportLedger": 6347747
+  },
+  "publicLiveVerification": {
+    "passed": 26,
+    "skipped": 1,
+    "files": 10,
+    "startedAt": "2026-12-20T10:19:09Z",
+    "durationSeconds": 36.59,
+    "publicPlaygroundLedger": 6347659,
+    "publicUnsignedReviewLedger": 6347660,
+    "signed": false,
+    "submitted": false
+  }
+}

@@ -1,3 +1,4 @@
+import { RegistryDeployment } from "@/components/registry/registry-deployment";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -15,6 +16,7 @@ export default function DocumentationPage() {
           <a href="#security">Security boundaries</a>
           <a href="#health">Application health</a>
           <a href="#developer-sdk">Developer SDK</a>
+          <a href="#registry-deployment">Security Registry</a>
         </nav>
       </aside>
       <article className="docs-copy">
@@ -46,8 +48,12 @@ export default function DocumentationPage() {
             independent intent verification, deterministic policies and security
             reports. Phase 7 adds unified server review, authenticated
             short-lived artifacts and exact prepared-transaction validation.
-            Inspector remains inspection-only. Custom demonstration contracts
-            remain deferred. The <Link href="/playground">playground</Link> runs
+            Inspector remains inspection-only. Phase 11.1 adds a custom
+            user-authored Security Registry deployed on Testnet;{" "}
+            <Link href="/settings#security-registry">
+              registry verification
+            </Link>{" "}
+            is read-only. The <Link href="/playground">playground</Link> runs
             six wallet-free, unsigned Testnet scenarios with real analysis and
             no execution authorization. Secure transactions now connects Varial
             and displays supported Testnet balances. Phase 8 adds native XLM SAC
@@ -191,6 +197,7 @@ export default function DocumentationPage() {
             packages/sdk/README.md.
           </p>
         </section>
+        <RegistryDeployment />
       </article>
     </div>
   );

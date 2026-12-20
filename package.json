@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "XORN \u2014 Know what you sign, before you sign.",
+  "description": "XORN — Know what you sign, before you sign.",
   "engines": {
     "node": ">=24.0.0 <25",
     "npm": ">=11 <12"
@@ -26,7 +26,8 @@
     "sdk:check": "node scripts/sync-sdk-contracts.mjs --check",
     "sdk:build": "npm run sdk:check && npm run build --workspace @xorn/sdk",
     "sdk:test": "npm run test --workspace @xorn/sdk",
-    "sdk:pack": "node scripts/pack-sdk.mjs"
+    "sdk:pack": "node scripts/pack-sdk.mjs",
+    "test:deployment": "node scripts/smoke-deployment.mjs"
   },
   "overrides": {
     "@stellar/varial-sdk": {
@@ -36,12 +37,15 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@fontsource/geist": "5.3.1",
+    "@gsap/react": "2.1.2",
+    "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@stellar/stellar-sdk": "17.5.0",
     "@stellar/varial-sdk": "7.0.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "gsap": "3.15.1",
+    "lenis": "1.3.32",
     "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",

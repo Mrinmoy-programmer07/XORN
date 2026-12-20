@@ -17,11 +17,6 @@ export const runRequestSchema = z.strictObject({
   scenarioId: scenarioIdSchema,
   evidenceMode: z.literal("LIVE_TESTNET").default("LIVE_TESTNET"),
 });
-export const evidenceModeSchema = z.enum([
-  "LIVE_TESTNET",
-  "RECORDED_TESTNET",
-  "TEST_FIXTURE",
-]);
 export const scenarios = [
   {
     id: "legitimate-payment",

@@ -40,3 +40,7 @@ wallets/
 
 packages/sdk/dist/
 *.tgz
+contracts/**/target/
+contracts/**/test_snapshots/
+.vercel
+.claude/settings.local.json

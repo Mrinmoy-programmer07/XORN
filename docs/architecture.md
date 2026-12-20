@@ -159,3 +159,13 @@ Core execution models/scope/signature checks, trusted source signing-account rea
 ## Phase 9 simulation-only Playground
 
 Phase 9 adds a separate wallet-free Playground service. Strict predefined IDs and server-controlled public accounts feed the existing unsigned builder and security analysis service. No review issuer, wallet context or execution adapter is available. Immutable expectations precede construction; expected outcomes are display metadata only. See [Playground architecture](playground.md).
+
+## Phase 11.1 registry boundary
+
+`contracts/xorn-registry` is a separate pinned Rust/Soroban package. Its contract authorizes author-specific persistent registrations only; it has no token, update, admin or arbitrary call interface. The independent `src/core/registry` reader reuses the existing Soroban reader and fixed ledger keys, verifies Testnet RPC identity, compiled Wasm identity and stored schema, and exposes only info/version/get/verify. It never simulates, prepares, signs or submits. Server routes `/api/registry/info` and `/api/registry/verify` use bounded existing HTTP guards. Settings hosts the wallet-independent lookup UI. No changes to security rules, authenticated review artifacts, public SDK or native XLM execution eligibility.
+
+## Phase 12 hosting boundary
+
+Vercel configuration builds the existing Next application from the repository root using the lockfile and SDK workspace prebuild. Node 24 functions retain existing server-only crypto/RPC boundaries; no Edge runtime, database, new signing adapter or security engine is added. The review secret is a shared server-only provider variable, never browser configuration. Upload exclusions keep local environment/credential/agent/build material out of source uploads. Public demo accounts and the verified registry ID are public configuration, not wallet identities used for signing.
+
+Developer Hub and Docs render historical verified registry manifest evidence with a shared address/copy/explorer component; Settings independently checks current availability. The deployment smoke script performs real HTTP reads and invalid-input probes, not wallet approval or blockchain writes. The separate opt-in live registry probe simulates an unsigned registration and confirms no record was committed; it is not part of the application registry reader. Deployment ownership, HTTPS/clock/logging/edge quotas and current-host manual wallet checks remain operational release gates. See [deployment](DEPLOYMENT.md) and [release status](release-status.json).

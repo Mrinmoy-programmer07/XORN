@@ -1,0 +1,52 @@
+{
+  "title": "Pick a look for XORN",
+  "question": "Glass and liquid is fixed. New hand: the roll assigned the Lava lamp. Keep it, take an alternate, or re-roll again.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Lava lamp",
+      "kicker": "THE ROLL",
+      "lineage": "1960s glass lava lamps",
+      "thesis": "Soft blobs of warm liquid rise in a glass lamp and only merge into one shape when what you meant matches what the transaction does.",
+      "palette": ["#d8d1c4", "#1e2a2f", "#1f7a78", "#ef7b45"],
+      "materials": ["tall tapered glass", "slow molten wax", "brushed chrome cap"],
+      "viewport": "A tall glass lamp stands beside the headline; two blobs, Intent and Evidence, drift up and fuse on a match. Your cursor warms the liquid. Connect Varial sits on the chrome base.",
+      "risk": "Can read retro-kitsch if the wax is cartoony; motion must stay slow and calm.",
+      "raised": [
+        {"from": "challenger-vu", "raise": "Blobs move with real mass and damping, never snapping; motion is physics, not decoration."},
+        {"from": "challenger-cathode", "raise": "Stale evidence keeps a fading afterglow; missing evidence stays dark, never filled in."},
+        {"from": "challenger-signal", "raise": "Unavailable checks visibly cloud the glass instead of looking empty or fine."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Soap bubble",
+      "kicker": "IMPECCABLE'S PICK",
+      "lineage": "thin-film soap bubbles",
+      "thesis": "Every reviewed transaction is a shimmering soap bubble; change anything and it pops, so you review again.",
+      "palette": ["#eef1f4", "#14202b", "#6fc3df", "#f0b45c"],
+      "materials": ["iridescent thin film", "clear glass", "pale daylight ground"],
+      "viewport": "A large iridescent bubble floats over a pale page holding the transaction summary; hover bends its rainbow film, edit the amount and it pops.",
+      "risk": "Iridescent rainbow sheen is common in glass UI; easy to look like a stock 3D blob."
+    },
+    {"id": "challenger-vu", "kind": "challenger", "catalogId": "signals-instruments-vu-meter-bridge", "label": "Meter bridge", "verdict": "declined", "case": "Ivory dials behind glass are close, but it's not liquid and reads audio gear.", "kept": "Honest motion with mass and damping."},
+    {"id": "challenger-cathode", "kind": "challenger", "catalogId": "operate-b-struck-cathode-gauze", "label": "Glowing tubes", "verdict": "declined", "case": "Orange glow on blue-black is the neon-on-dark look you ruled out.", "kept": "Stale states keep a decaying afterglow."},
+    {"id": "challenger-silk", "kind": "challenger", "catalogId": "design-canon-factory-silkscreen-loft", "label": "Silkscreen loft", "verdict": "declined", "case": "Pop-art prints fight the glass brief and a security tool's trust.", "kept": "None worth borrowing."},
+    {"id": "challenger-signal", "kind": "challenger", "catalogId": "digital-design-canon-emergency-signal-degradation", "label": "Broken signal", "verdict": "declined", "case": "Glitch and alarm would make every page feel like an error.", "kept": "Unavailable things visibly degrade."},
+    {"id": "challenger-quote", "kind": "challenger", "catalogId": "textiles-weave-drape-fashion-industrial-quote-grammar", "label": "Hazard tags", "verdict": "declined", "case": "Streetwear costume, no glass or liquid.", "kept": "Literal plain labels."},
+    {"id": "challenger-city", "kind": "challenger", "catalogId": "dream-surreal-impossible-worlds-sleeping-city-fold", "label": "Sleeping city", "verdict": "declined", "case": "Dreamy quilt map hides the product.", "kept": "Nothing for this surface."}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "The usual",
+    "thesis": "A dark crypto dashboard with frosted cards and one glowing accent colour, done very cleanly.",
+    "palette": ["#07090c", "#e6edf3", "#7c5cff"],
+    "materials": ["frosted cards", "soft glow"],
+    "viewport": "Big headline left, glowing 3D blob right, Connect Wallet button, feature cards below.",
+    "risk": "Looks like every Web3 site, which you said would feel wrong."
+  }
+}

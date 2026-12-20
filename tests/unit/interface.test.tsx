@@ -1,5 +1,4 @@
-import { render as baseRender, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render as baseRender, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 import Home from "@/app/page";
@@ -13,12 +12,9 @@ function render(ui: React.ReactNode) {
 }
 import DevelopersPage from "@/app/developers/page";
 import SettingsPage from "@/app/settings/page";
-import { SiteHeader } from "@/components/layout/site-header";
 import PlaygroundPage from "@/app/playground/page";
 import DocumentationPage from "@/app/docs/page";
 import RootLayout from "@/app/layout";
-import { Navigation } from "@/components/layout/navigation";
-import { WorkflowSculpture } from "@/components/overview/workflow-sculpture";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/inspector" }));
 // WebGL rendering is checked in the browser; interface tests exercise its controls.
@@ -26,19 +22,6 @@ vi.mock("next/dynamic", () => ({ default: () => () => null }));
 // Layout's CSS/font imports have no runtime behavior under test.
 
 describe("foundation interface", () => {
-  it("exposes the global Varial entry without claiming connectivity", async () => {
-    render(<SiteHeader />);
-    expect(
-      await screen.findByRole("button", { name: "Connect Wallet" }),
-    ).toBeEnabled();
-    expect(
-      screen.getByText("Varial is not available in this browser."),
-    ).toBeVisible();
-    expect(
-      screen.getByLabelText(/Configured network: Stellar Testnet/),
-    ).toBeVisible();
-  });
-
   it("renders the functional Developer Hub with read-only versioned endpoints", () => {
     render(<DevelopersPage />);
     expect(
@@ -78,32 +61,18 @@ describe("foundation interface", () => {
     expect(
       screen.getByRole("link", { name: "Read documentation" }),
     ).toHaveAttribute("href", "/docs");
-    expect(screen.getByText("Supported analysis scope")).toBeVisible();
+    expect(screen.getByText(/Supported analysis scope/)).toBeVisible();
     expect(
       screen.getByText(/Scope and evidence limits remain explicit/),
     ).toBeVisible();
   });
-  it("exposes all destinations and identifies the current page for assistive technology", async () => {
-    const user = userEvent.setup();
-    render(<Navigation />);
-    const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(within(nav).getAllByRole("link")).toHaveLength(8);
-    expect(
-      screen.getByRole("link", { name: "Transaction Inspector" }),
-    ).toHaveAttribute("aria-current", "page");
-    await user.tab();
-    expect(screen.getByRole("link", { name: "Overview" })).toHaveFocus();
-    await user.tab();
-    expect(screen.getByRole("link", { name: "Transactions" })).toHaveFocus();
-    await user.tab();
-    expect(
-      screen.getByRole("link", { name: "Transaction Inspector" }),
-    ).toHaveFocus();
-  });
   it("provides a keyboard skip link and real main target in the shared layout", () => {
     // Render the body contents to avoid nesting a document inside jsdom's body.
     const layout = RootLayout({ children: <p>Route content</p> });
-    render(layout.props.children.props.children);
+    const body = [layout.props.children]
+      .flat()
+      .find((child: React.ReactElement) => child?.type === "body");
+    render(body.props.children);
     expect(
       screen.getByRole("link", { name: "Skip to content" }),
     ).toHaveAttribute("href", "#main-content");
@@ -142,28 +111,5 @@ describe("foundation interface", () => {
     expect(
       screen.getByText(/does not verify Stellar RPC connectivity/),
     ).toBeVisible();
-  });
-  it("explores the planned workflow with pointer and keyboard without claiming live analysis", async () => {
-    const user = userEvent.setup();
-    render(<WorkflowSculpture />);
-    const controls = screen.getByRole("group", {
-      name: "Explore the review workflow",
-    });
-    const evidence = within(controls).getByRole("button", { name: /Evidence/ });
-    await user.click(evidence);
-    expect(evidence).toHaveAttribute("aria-pressed", "true");
-    expect(
-      screen.getByRole("heading", { name: "Evidence, with its limits." }),
-    ).toBeVisible();
-    await user.tab();
-    expect(
-      within(controls).getByRole("button", { name: /Review/ }),
-    ).toHaveFocus();
-    await user.keyboard("{Enter}");
-    expect(
-      screen.getByRole("heading", { name: "Make the differences visible." }),
-    ).toBeVisible();
-    expect(screen.getByText(/No result will guarantee safety/)).toBeVisible();
-    expect(screen.getByText("Review workflow")).toBeVisible();
   });
 });

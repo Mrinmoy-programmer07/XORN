@@ -3,8 +3,13 @@ node_modules
 coverage
 package-lock.json
 .agents
+.claude
 .codex
 .impeccable
 next-env.d.ts
 
 packages/sdk/dist
+.vercel
+contracts/**/target
+contracts/**/test_snapshots
+contracts/**/Cargo.lock

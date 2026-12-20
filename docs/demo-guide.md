@@ -1,4 +1,6 @@
-# Three-minute judge walkthrough
+# Phase 9 Playground walkthrough (historical)
+
+For the current full-product demonstration, use [DEMO.md](DEMO.md). This guide records the narrower Phase 9 walkthrough.
 
 Prerequisite: the operator completes [Testnet setup](testnet-setup.md) and checks `/api/playground/health`. No visitor registration, extension installation, wallet connection or funding is needed. Keep the default lime/cyan appearance; global Varial controls are optional and unrelated to the examples.
 
@@ -10,4 +12,4 @@ Prerequisite: the operator completes [Testnet setup](testnet-setup.md) and check
 
 If live prerequisites fail, show the real error and setup instructions. Do not describe a teaching target as an actual result, use screenshots as fresh evidence, or substitute synthetic tests for the network. A baseline-invalid tampering example is inconclusive about that comparison. Old evidence remains a dated observation and never authorizes execution.
 
-The six successful real simulation observations from 2026-12-18 are recorded in IMPLEMENTATION.md. No new blockchain transaction was signed or submitted during Phase 9. Optional recorded replay, custom Rust contracts, deployment and advanced authorization remain deferred. Phase 10 has not started.
+The six successful real simulation observations from 2026-12-18 are recorded in IMPLEMENTATION.md. No new blockchain transaction was signed or submitted during Phase 9. Optional recorded replay, custom Rust contracts, deployment and advanced authorization remain deferred. This is a historical Phase 9 record; later SDK and release work is documented in IMPLEMENTATION.md.

@@ -1,3 +1,4 @@
+import { RegistryDeployment } from "@/components/registry/registry-deployment";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ApiConsole } from "@/components/developers/api-console";
@@ -164,6 +165,7 @@ const result = await xorn.analyze({
           distributed nor per-IP protection. The SDK has no automatic retries.
         </p>
       </section>
+      <RegistryDeployment />
       <section>
         <h2>Integration toolkit</h2>
         <ul>
@@ -185,7 +187,10 @@ const result = await xorn.analyze({
           </li>
         </ul>
         <p>
-          <Link href="/developers/source">Browse SDK source</Link> /{" "}
+          <Link href="/settings#security-registry">
+            Read-only Security Registry
+          </Link>
+          . <Link href="/developers/source">Browse SDK source</Link> /{" "}
           <code>packages/sdk/</code>.{" "}
           <a href="/api/v1/capabilities">Inspect public capabilities JSON</a>.{" "}
           <Link href="/docs#developer-sdk">Technical documentation</Link>.{" "}
