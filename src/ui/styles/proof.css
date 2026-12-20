@@ -1902,3 +1902,17 @@ html[data-intro] .px-intro,
     transition: none;
   }
 }
+
+/* ---------- Verdict colours on converted legacy routes ---------- */
+/* The generated skin maps the old lime "complete" accent to the signal
+   (action) colour, which made NO_FLAGS look like a warning. Verdict colour
+   never comes from the action colour: NO_FLAGS is neutral ink (not green,
+   since it is not a safety guarantee); blocked stays alarm red and
+   incomplete keeps its caution tone. */
+.px-legacy .security-complete {
+  color: var(--px-ink);
+  background: var(--px-card);
+}
+.px-legacy .playground-result-heading > strong {
+  color: var(--px-ink);
+}

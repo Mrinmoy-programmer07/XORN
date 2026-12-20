@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased - Neutral NO_FLAGS verdict colour
+
+- NO_FLAGS security reviews and the Playground "Matches/Differs teaching target" label rendered in the orange action colour, because the generated legacy skin maps the old lime accent to the signal colour. They now use neutral ink (not green, since NO_FLAGS is not a safety guarantee); HIGH_RISK/SIMULATION_FAILED remain alarm red. Verified with live Testnet Playground runs locally.
+
 ## Unreleased - Registry demo registration verified
 
 - The user executed the one approved Testnet `register_review` from their own CLI identity (transaction `3345c48f73f80e8eac764fb2af4da6d092f5151d94d2c99f2adf7649377dbbd4`, ledger 6352546). Verified read-only via direct RPC, the public `REGISTERED` API response and the live registry suite (3 passed, 1 skipped probe). Release status, the registration runbook, release readiness and submission notes updated; the approval is now used.
