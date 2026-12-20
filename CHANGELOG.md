@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased - Demo video link
+
+- Added the narrated demo video (https://www.youtube.com/watch?v=nJDMGG4dFvU) to the README, the Overview hero ("Watch the demo video", opens YouTube in a new tab) and the release records (`docs/release-status.json`, submission notes, release readiness, test matrix). The URL lives in `appConfig.demoVideoUrl`. No video files were added to the repository.
+
 ## Unreleased - Neutral NO_FLAGS verdict colour
 
 - NO_FLAGS security reviews and the Playground "Matches/Differs teaching target" label rendered in the orange action colour, because the generated legacy skin maps the old lime accent to the signal colour. They now use neutral ink (not green, since NO_FLAGS is not a safety guarantee); HIGH_RISK/SIMULATION_FAILED remain alarm red. Verified with live Testnet Playground runs locally.

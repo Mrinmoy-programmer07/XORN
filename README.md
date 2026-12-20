@@ -4,7 +4,9 @@
 
 XORN decodes a Stellar transaction, simulates it on Testnet and compares what it would really do with what you independently said you meant, before anything is signed.
 
-**[Open the live app → xorn.vercel.app](https://xorn.vercel.app)**
+**[Open the live app → xorn.vercel.app](https://xorn.vercel.app)** · **[Watch the demo video on YouTube](https://www.youtube.com/watch?v=nJDMGG4dFvU)**
+
+[![XORN demo with narration on YouTube](https://i.ytimg.com/vi/nJDMGG4dFvU/hqdefault.jpg)](https://www.youtube.com/watch?v=nJDMGG4dFvU)
 
 Stellar Testnet only · Soroban · Varial Wallet · TypeScript SDK · MIT
 
@@ -411,19 +413,19 @@ Live on Testnet at [xorn.vercel.app](https://xorn.vercel.app). Verified so far:
 
 - the public deployment and its read-only smoke test;
 - a real Varial-signed transfer, confirmed on-chain at ledger 6347670;
-- the registry contract and its demo registration.
+- the registry contract and its demo registration;
+- the narrated demo video, published on [YouTube](https://www.youtube.com/watch?v=nJDMGG4dFvU).
 
 Still open:
 
 - manual wallet failure-path and accessibility checks;
-- platform-level abuse protection;
-- the demo video.
+- platform-level abuse protection.
 
 The machine-readable status is in [`docs/release-status.json`](docs/release-status.json).
 
 ## Hackathon
 
-XORN was built for **Stellar Build Your Bridge**, Open / Builder Tools track. See the [three-minute demo script](docs/DEMO.md) and the [submission notes](docs/HACKATHON_SUBMISSION.md).
+XORN was built for **Stellar Build Your Bridge**, Open / Builder Tools track. Watch the [demo video](https://www.youtube.com/watch?v=nJDMGG4dFvU), and see the [three-minute demo script](docs/DEMO.md) and the [submission notes](docs/HACKATHON_SUBMISSION.md).
 
 ## License
 

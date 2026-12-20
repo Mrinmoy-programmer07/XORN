@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, LoaderCircle, Wallet } from "lucide-react";
+import { appConfig } from "@/config/app";
 import { useWallet } from "@/providers/wallet-provider";
 import { LoadingValue } from "@/ui/components/loading-value";
 import { VerificationScene } from "./verification-scene";
@@ -99,6 +100,14 @@ export function Hero() {
           <Link href="/docs" className="px-link">
             Read documentation
           </Link>
+          <a
+            href={appConfig.demoVideoUrl}
+            className="px-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch the demo video
+          </a>
         </div>
         {state.error && state.status !== "CONNECTED" && (
           <p className="px-alarm-text">{state.error.message}</p>

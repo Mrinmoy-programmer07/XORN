@@ -61,6 +61,12 @@ describe("foundation interface", () => {
     expect(
       screen.getByRole("link", { name: "Read documentation" }),
     ).toHaveAttribute("href", "/docs");
+    const demo = screen.getByRole("link", { name: "Watch the demo video" });
+    expect(demo).toHaveAttribute(
+      "href",
+      "https://www.youtube.com/watch?v=nJDMGG4dFvU",
+    );
+    expect(demo).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText(/Supported analysis scope/)).toBeVisible();
     expect(
       screen.getByText(/Scope and evidence limits remain explicit/),

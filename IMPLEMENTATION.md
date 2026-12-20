@@ -1,5 +1,9 @@
 # XORN implementation progress
 
+## Demo video link - 2026-12-20
+
+The user published the narrated demo at https://www.youtube.com/watch?v=nJDMGG4dFvU (oEmbed confirms the title "XORN demo with narration"). It is linked from the README, the Overview hero (external link with `rel="noopener noreferrer"`, URL in `appConfig.demoVideoUrl`) and the release records; `demoVideoUrl` in `docs/release-status.json` is set and the release-readiness video gate is closed. Generated video files are kept outside the repository. A unit test asserts the hero link target and rel.
+
 ## Neutral NO_FLAGS verdict colour - 2026-12-20
 
 Found in the README screenshots: `.security-complete` (NO_FLAGS) and `.playground-result-heading > strong` rendered `#b83a0a`, the signal/action text colour, because `scripts/legacy-skin.mjs` maps the old lime accent to SIGNAL_TEXT. AGENTS.md requires verdict colour never come from the action colour. `proof.css` now overrides both inside `.px-legacy` with ink text and card background; legacy components and the generated skin are untouched. Verified on the local dev server with real Testnet Playground runs: NO_FLAGS review and match label compute `rgb(11, 11, 11)`; the HIGH_RISK review still computes alarm `rgb(196, 29, 19)`.

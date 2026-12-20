@@ -1,6 +1,6 @@
 # XORN submission material
 
-Status: **draft, Phase 12 PARTIAL PASS**. Public deployment, real analysis and a separately approved Varial transfer/confirmation passed. Remaining interactive checks, committed registry demonstration and video are tracked in the release record. This file does not submit an entry or publish a release.
+Status: **draft, Phase 12 PARTIAL PASS**. Public deployment, real analysis and a separately approved Varial transfer/confirmation passed. Remaining interactive checks are tracked in the release record. This file does not submit an entry or publish a release.
 
 | Field                  | Verified value / current status                                                                                                   |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -16,7 +16,7 @@ Status: **draft, Phase 12 PARTIAL PASS**. Public deployment, real analysis and a
 | Wasm SHA-256           | e6b431da9ceb3c0fad708ede0e3fe53d304772bfa968b4f83e88aff2ea02104a                                                                  |
 | Creation transaction   | 09007859d1fba12570f749220951af8b5e3052b60c7bf4dd009c42a4f3aa80bd                                                                  |
 | Creation ledger / time | 6334957 / 2026-12-19T16:40:40Z                                                                                                    |
-| Demo video URL         | Pending; no video uploaded or fabricated URL                                                                                      |
+| Demo video URL         | https://www.youtube.com/watch?v=nJDMGG4dFvU                                                                                       |
 | License                | MIT                                                                                                                               |
 
 ## Description
