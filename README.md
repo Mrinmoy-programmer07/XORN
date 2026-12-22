@@ -29,6 +29,7 @@ Stellar Testnet only · Soroban · Varial Wallet · TypeScript SDK · MIT
 - [Security model and limitations](#security-model-and-limitations)
 - [Project status](#project-status)
 - [Hackathon](#hackathon)
+- [Author](#author)
 - [License](#license)
 
 ## At a glance
@@ -426,6 +427,10 @@ The machine-readable status is in [`docs/release-status.json`](docs/release-stat
 ## Hackathon
 
 XORN was built for **Stellar Build Your Bridge**, Open / Builder Tools track. Watch the [demo video](https://www.youtube.com/watch?v=nJDMGG4dFvU), and see the [three-minute demo script](docs/DEMO.md) and the [submission notes](docs/HACKATHON_SUBMISSION.md).
+
+## Author
+
+Built by [@Mrinmoy-programmer07](https://github.com/Mrinmoy-programmer07).
 
 ## License
 
